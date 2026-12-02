@@ -2,6 +2,7 @@
 """Retain compact run-level evidence, never events/cells or raw logs."""
 import hashlib
 import json
+import math
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -16,6 +17,7 @@ def main():
     output={'schema_version':1,'scope':'Selected run-level receipts; raw event/hit/observer/map/log files remain local and ignored.',
             'runs':{},'serial_mt':{},'excluded_attempts':[
                 'Initial material-table and DDSim callback probes failed; retained locally.',
+                'Batch handoff cleanup interrupted first electron-validation attempt before any completed receipt/readback; retained as electron-validation-interrupted-run. Full rerun uses identical input and seed; no selection/tuning.',
                 'Initial electron24 serial/MT separately dated manifests failed strict source identity despite identical saved rows; successful v2 pair uses one manifest.']}
     for species in ('electron','pion'):
         for name in ('angular','calibration','validation','cut0.7','cut0.07','serial1-v2','serial12-v2'):
@@ -36,7 +38,19 @@ def main():
             output['runs'][label]=row
         proof=BASE/(species+'-serial-mt.json');j=load(proof);assert j['status']=='PASS'and not j['mismatched_events']
         output['serial_mt'][species]=dict(j,source_sha256=sha(proof))
-    path=ROOT/'docs/validation/fcal50/controls/runs.json';path.write_text(json.dumps(output,indent=2,allow_nan=False)+'\n')
+    config=ROOT/'tools/forward_calorimeter/inputs.json';half_width=load(config)['module']['half_seam_half_angle_deg']
+    zeros={'scope':'Post-run descriptive zero/seam association only; no event selection, crack efficiency or geometry change.',
+           'seam_centres_deg':[-90,90],'seam_half_width_deg':half_width,'geometry_input_sha256':sha(config),'cohorts':{}}
+    for species in ('electron','pion'):
+        path=BASE/(species+'-angular-run');rows=[json.loads(line)for line in(path/'event-summary.jsonl').read_text().splitlines()]
+        counts={f'{a}/{b}':0 for a in ('inside','outside')for b in ('zero','positive')}
+        assert sha(config)==output['runs'][species+'-angular']['sample']['geometry_source_sha256']['tools/forward_calorimeter/inputs.json']
+        for row in rows:
+            distance=min(abs((math.degrees(row['phi'])-centre+180)%360-180)for centre in (-90,90))
+            counts[('inside'if distance<half_width else'outside')+'/'+('zero'if row['signal_GeV']==0 else'positive')]+=1
+        zeros['cohorts'][species]=dict(counts=counts,event_summary_sha256=load(path/'readback.json')['event_summary_sha256'])
+    (ROOT/'docs/validation/fcal50/controls/zero-seams.json').write_text(json.dumps(zeros,indent=2)+'\n')
+    path=ROOT/'docs/validation/fcal50/controls/runs.json' ;path.write_text(json.dumps(output,indent=2,allow_nan=False)+'\n')
     print('Curated14complete run receipts and2exact serial/MT comparisons:',path)
 
 if __name__=='__main__':main()

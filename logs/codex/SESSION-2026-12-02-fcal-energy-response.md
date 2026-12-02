@@ -90,6 +90,10 @@ build/fcal-response/controls-v2.log, production commands production.log.
 
 Before production analysis, the coordinator detected a purely numerical guard issue using retained24eventcontrols:7/24saved e/pi directions reconstructed from different-mass momenta differ by at most4.4e-16eta/2.2e-16phi. Exact generated directions are identical. Analysis now binds the actual truth-input ledger bytes to its sample manifest and compares an exact generated event/eta/phi fingerprint; saved/native truth audits remain unchanged. No tolerance was relaxed, statistical formula changed, sample regenerated or transport producer/library modified. Thirteen analysis tests and actual cross-species control input fingerprints pass.
 
+The coordinator verified24logical CPUs and64GiB memory before overlapping two independent cohorts. The original batch parent was deliberately handed off withSIGTERM (orchestration exit143), intending to leave its active transport child running. Unified execution cleanup also terminated that child: the coordinator verified its disappearance and absence of any completed transport receipt/readback. This orchestration mistake was acknowledged to the user. The entire incomplete output was retained as electron-validation-interrupted-run with interruption.json; the full10000eventcohort was rerun at the original successful-run location from the SAME already-prepared input and transport seed12202621. No response result was used to change the protocol or select a seed. A bounded two-slot local supervisor audits that rerun and invokes the same committed --job recipe for pion cohorts. No sample was reused across independent roles or producer/library changed. Source commands/logs and selected handoff receipt remain local under build/fcal-response. The default committed sequential recipe reproduces the same cohorts and policies.
+
+DraftPR162 was created with enhancement/campaign:calorimeters labels. GitHub connector write returned403; authenticatedghfallback succeeded. Initial PR tracking lacked its stable ID and failed project validation; the ID was added and validation rerun successfully. Visible child snapshots retain selected assistant messages and operation counts; peer interactions are not treated as child-spawn relationships. Initial assignment prompts not exposed by app turn snapshots remain represented by prepared assignment contracts.
+
 ## Accounting
 
 [Usage inventory](../usage/USAGE-2026-12-02-fcal-specialists.json) retains only
@@ -189,3 +193,31 @@ separate assignment files there; exact final review revision remains explicit.
   "deliverable": "Revision-specific protocol/statistical findings and actual tests; no engineering/design acceptance.",
   "completion": "Bounded prospective method assessed, blockers and limitations returned."
 }
+
+## Completed production and result freeze
+
+All six cohorts and all14successful production/control runreadbacks passed:
+44,000production +896controls. Fixed deposition SD/mean is8.7902678%electron
+[8.6455542,8.9287839]% and23.0155185%pi-minus [22.6528269,23.3849517]%
+(pointwise95%two-sample1000draw bootstrap). Effectivef0.00143679743 /
+0.00400644120; held-outmeanT1.00035345 /0.99340304. Scalar scaling leavesCV
+unchanged. Angular inclusiveCV55.9465961%/22.7248569%;24zeros/species all lie
+inside the original +/-90degree,+/-0.2degree seams. This post-run descriptive
+association does not select events or establish fine crack efficiency.
+
+All44kcohort engine begin/endseed observations are unique within cohorts; no
+cross-cohort endseed sharing observed. This is not a full random-state proof.
+All native step/native energy closures are exactly0; per-cell persistence
+errors remain within the frozen float tolerances. Complete rawdata stay ignored.
+Both native libraries and all four transport producers remain unchanged.
+
+Thirteen analysis +ten transport +seven geometry tests passed again. Three PNGs
+were visually inspected with native image tools: all axes, legends, labels and
+stats panels are readable. Independent render-only replay produces all9PNG,
+PDF andSVG exports plus render manifest byte-identically. Matplotlib emitted
+fontconfig cache-location warnings within the sandbox but rendering and replay
+passed; no external cache permission or package installation was needed.
+
+Hosted build,unrooted andtoken-site checks pass at7c37c70d; final result/metadata
+push will trigger current-head checks. Exact final-result PhysVal assessment
+follows on the frozen artifact commit; it is not yet represented as passed.
