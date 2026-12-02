@@ -221,3 +221,23 @@ passed; no external cache permission or package installation was needed.
 Hosted build,unrooted andtoken-site checks pass at7c37c70d; final result/metadata
 push will trigger current-head checks. Exact final-result PhysVal assessment
 follows on the frozen artifact commit; it is not yet represented as passed.
+
+## Independent final assessment and closeout
+
+FCAL-PhysVal-results-20261202 independently assessed exact8ded943521b0315ab81b5e527008a1b44eb18410,
+rebuilding every1000draw angular/fixed/cut interval andcovariance, complete
+14receipt/input/worker/protocol/source/library bindings, zero/seam association
+andobservedseeds. MaximumCI discrepancy9.05e-15, angularcovariance1.46e-17.
+All13analysis tests pass. ThreePNGs inspected;9export hashesverified. No
+blockingfinding withinrawquartzprototype scope, no humanacceptance. Review,
+compactchecks andexact independentlyexecuted script are curated in this directory.
+30totalfocusedFCALtests=7geometry+10transport+13analysis; an earliertracking/
+prepared-PR count32was arithmeticmetadata and corrected, no test changed.
+
+Secondusageinventory USAGE-2026-12-02-fcal-results-reviews.json adds the two
+closed execution/final-result review turns without reattributing earlierowners.
+Combined eightclosedturns:37576596input,145022output,37721618total;37086080cached
+inputsubset. All8selected visible child snapshots are retained inPR162, with
+separate explicit rolemandates andverifiedparentage. Currentparentturn excluded.
+The task is delivered asdraftPR162 withenhancement/campaign:calorimeters labels;
+no ready-state or merge operation is authorized by this study.
