@@ -2,7 +2,7 @@
 
 The user selected the **restored LAr design as the EM working baseline on
 2026-11-18**. [Selection, dimensions and limits](../design/inputs/ECAL-baseline-selection-2026-11-18.md).
-Si–W remains available as a comparison; engineering sign-off is unchanged.
+Si–W remains available as a comparison; engineering sign-off is unchanged. The earlier [2026-11-17 selection](../design/inputs/ECAL-baseline-selection-2026-11-17.md) is retained as historical context; the 2026-11-18 restored-baseline selection supersedes it.
 
 | Option | EM selection | Current integration scope |
 | --- | --- | --- |

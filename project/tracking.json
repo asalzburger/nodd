@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-19",
+  "updated": "2026-12-02",
   "note": "Curated register. Stage B architecture is active. PR #4\u2019s envelope baseline has explicit human approval and is merged; its documents still declare DRAFT and no formal sign-off record exists. Role ownership does not imply active agents. Chore PRs and infrastructure chores are excluded from project progress. Pixel-module design dossier opened by human direction in parallel with architecture; final component-method gates remain pending.",
   "stages": [
     {
@@ -4303,7 +4303,7 @@
       "updated": "2026-11-13",
       "next_action": "Review draftPR140 raw response, retained transition losses and electronics/material approximations before any calibrated or technology-selection study.",
       "blocker": null,
-      "disposition": "Full10000primary LAr transport/readback pass with12workers and8354800canonicalhits. Matched raw width17.8428% vs39.2745% staggered and43.0943% originalSiW; zeroLArzeros vs42SiW. Serial/MT24all19027hitsbit-identical;100event native/5mm pilots pass.24plot exports reproduce byte-identically. Independent PhysVal reproduced all estimates, principal bootstrap intervals/covariance and artifact bindings; no P2+ finding; no intrinsic-resolution or technology acceptance.",
+      "disposition": "Full10000primary LAr transport/readback pass with12workers and8354800canonicalhits. Matched raw width17.8428% vs39.2745% staggered and43.0943% originalSiW; zeroLArzeros vs42SiW. Serial/MT24all19027hitsbit-identical;100event native/5mm pilots pass.24plot exports reproduce byte-identically. Independent PhysVal reproduced all estimates, principal bootstrap intervals/covariance and artifact bindings; no P2+ finding; no intrinsic-resolution or technology acceptance. Later TASK-LAR-GAP10K identifies3 positive-step cell-assignment omissions; original values/artifacts stay preserved as saved-H results with an additive completeness annotation, while independent complete-A accounting is separate.",
       "subsystem": "calorimetry and forward interfaces"
     },
     {
@@ -4525,6 +4525,177 @@
       "blocker": null,
       "disposition": "All24000productionevents and200excludedpilotspassfullreadback. Independent2000cal+10000eval/model at50GeVeta0.1phi0.7. Rawmean8.05839GeVLAr/0.782269GeVSiW; correctedSD2.694%[2.639,2.763]/3.219%[3.087,3.405].14tests andindependent18metric/6histogram/fullbootstrap/covariance/renderreviewpass. OnewithinSiWevaluationinternal-seedrepeatretained/disclosed; posthocconservativeuncertaintysensitivitynegligible. No engineering/generaltechnology/reconstructionacceptance.",
       "subsystem": "calorimetry"
+    },
+    {
+      "id": "TASK-LAR-ROUTING-DD4HEP",
+      "title": "Build matched material-preserving DD4hep LAr service routes",
+      "scope": "User-authorized isolated cooling-pipe old/new routing with steel/N2 material conservation, unmaterialised cable/jacket envelopes and separate native context occupancy diagnostics.",
+      "stage": "B",
+      "milestones": [
+        "M1"
+      ],
+      "workstream": "WS-CALO",
+      "role": "Calorimeter technician",
+      "owner": null,
+      "state": "completed",
+      "dependencies": [
+        "TASK-LAR-HADRON-GAP-OPTIONS"
+      ],
+      "deliverables": [
+        "docs/design/inputs/DES-032-routing-dd4hep.md",
+        "prototypes/lar_routing/CMakeLists.txt",
+        "prototypes/lar_routing/LArRouting.cpp",
+        "tools/lar_calorimeter/routing.py",
+        "tools/lar_calorimeter/routing_config.json",
+        "tools/lar_calorimeter/routing_native.py",
+        "tools/lar_calorimeter/routing_context.py",
+        "tools/lar_calorimeter/routing_report.py",
+        "tools/lar_calorimeter/routing_transport.py",
+        "docs/validation/lar-routing-dd4hep/README.md",
+        "docs/validation/lar-routing-dd4hep/results.json"
+      ],
+      "evidence": [
+        "logs/design/SESSION-2026-11-14-lar-routing-dd4hep.md",
+        "docs/validation/lar-routing-dd4hep/results.json",
+        "https://github.com/asalzburger/nodd/pull/143"
+      ],
+      "documents": [
+        "DES-032",
+        "DES-033"
+      ],
+      "updated": "2026-11-14",
+      "next_action": "Maintainer review of draft PR143; sealed ports, cooling-circuit continuation, daughter displacement and external/support/board interfaces remain prerequisites to integrated fit.",
+      "blocker": null,
+      "disposition": "Bounded isolated DD4hep prototype delivered with source-bound old/new conservation, native/G4 checks and separate diagnostic contacts. No integration, response, production or engineering acceptance.",
+      "subsystem": "calorimetry and service interfaces"
+    },
+    {
+      "id": "TASK-LAR-GAP10K",
+      "title": "Measure conditional LAr gap response with matched10k electrons",
+      "scope": "Isolated800-to400mm warm-gap sensitivity by rigid signed complete-endcap translation, unchanged local material/readout/services and fixed barrel; ECAL-only B=0. Exact retained standard10k primaries, source-bound native conservation and full observed A/S/U/H energy/replay verification. No unresolved pipe overlay or integrated interface acceptance.",
+      "stage": "B",
+      "milestones": [
+        "M1"
+      ],
+      "workstream": "WS-CALO",
+      "role": "Calorimeter technician",
+      "owner": null,
+      "state": "completed",
+      "dependencies": [
+        "TASK-LAR-ROUTING-DD4HEP"
+      ],
+      "deliverables": [
+        "docs/validation/lar-gap10k/README.md",
+        "docs/validation/lar-gap10k/protocol.md",
+        "docs/validation/lar-gap10k/observer-protocol.md",
+        "docs/validation/lar-gap10k/readback-addendum.md",
+        "docs/validation/lar-gap10k/environment.json",
+        "docs/validation/lar-gap10k/reproduce.md",
+        "docs/validation/lar-gap10k/summary.json",
+        "docs/validation/lar-gap10k/width-covariance.json",
+        "docs/validation/lar-gap10k/native-validation.json",
+        "docs/validation/lar-gap10k/execution.json",
+        "docs/validation/lar-gap10k/figures/angular-widths.png"
+      ],
+      "evidence": [
+        "logs/design/SESSION-2026-11-14-lar-gap10k.md",
+        "docs/validation/lar-gap10k/execution.json",
+        "https://github.com/asalzburger/nodd/pull/144"
+      ],
+      "documents": [
+        "DES-032",
+        "DES-033"
+      ],
+      "updated": "2026-11-14",
+      "next_action": "Review draftPR144 bounded response evidence; qualify engineered400mm service/forward interfaces and fix canonical cell-assignment separately before readout/production acceptance.",
+      "blocker": null,
+      "disposition": "Both full observed10k runs exit0 and corrected audits PASS: exact saved event/cell/energy/position replay for10000 per geometry, all-cell float32/native energy closure. Complete A/E global width17.8428->13.5559%, fixed999transition44.1838->20.9984%; common tails183->0. Unassigned3/2 steps total1.188391/0.148997MeV, tracked without guard/readout changes. Conditional prototype evidence, no intrinsic-resolution or engineering acceptance. Independent final PhysVal at77745260 reproduced all A/H projection points/U metrics, principal/broad/fine1000 direct-index bootstrap intervals and all84covariance variables with no actionable finding; draftPR144 delivered. Engineering/design acceptance unchanged.",
+      "subsystem": "calorimetry and service interfaces"
+    },
+    {
+      "id": "TASK-EMCAL-FINDINGS",
+      "title": "Synthesize EM calorimeter findings and recommendations in an eight-page PDF",
+      "scope": "Documentation-only historical ODD -> realisticSiW -> ALLEGRO-styleLAr comparison, preserving fixed-point/matched10k/independent20k cohorts and technical qualifications. User directs routing plus400mm gap be treated as merged/adopted working configuration; no GitHub merge or engineering approval inferred. Human PR145 review on2026-11-17 explicitly selects ALLEGRO LAr400mm as nODD ECAL working baseline and requests one four-series SVG, preserving unmatched ODD cohort and full-integration limits.",
+      "stage": "B",
+      "milestones": [
+        "M1"
+      ],
+      "workstream": "WS-PUB",
+      "role": "Publication/documentation office",
+      "owner": null,
+      "state": "completed",
+      "dependencies": [
+        "TASK-LAR-GAP10K",
+        "TASK-LAR10K-RESPONSE-COMPARISON"
+      ],
+      "deliverables": [
+        "docs/publication/emcal-findings/review.pdf",
+        "docs/publication/emcal-findings/build_report.py",
+        "docs/publication/emcal-findings/evidence.json",
+        "docs/publication/emcal-findings/README.md",
+        "docs/publication/emcal-findings/response-comparison.svg",
+        "docs/publication/emcal-findings/response-comparison.json",
+        "docs/design/inputs/ECAL-baseline-selection-2026-11-17.md",
+        "docs/publication/emcal-findings/standalone/nodd-width.svg",
+        "docs/publication/emcal-findings/standalone/nodd-response-distributions.svg",
+        "docs/publication/emcal-findings/standalone/reference-data.json"
+      ],
+      "evidence": [
+        "logs/design/SESSION-2026-11-15-emcal-findings.md",
+        "https://github.com/asalzburger/nodd/pull/145",
+        "https://github.com/asalzburger/nodd/pull/145#issuecomment-6951330371",
+        "logs/design/SESSION-2026-11-17-pr145-review.md",
+        "logs/design/SESSION-2026-11-17-nodd-reference-svgs.md",
+        "logs/codex/SESSION-2026-11-18-pr145-merge-accounting.md",
+        "logs/usage/USAGE-2026-11-18-pr145-parent-closure.json"
+      ],
+      "documents": [
+        "DES-030",
+        "DES-031",
+        "DES-032",
+        "DES-033"
+      ],
+      "updated": "2026-11-18",
+      "next_action": "Merge ready PR145 after its current-head CI passes; preserve the dated report and source receipts. Connected services/collar and combined-union qualification remain separate.",
+      "blocker": null,
+      "disposition": "Eight-page PDF including references, ODD/nODD fixed-point cohort, matched10k geometry comparison, independent20k calibration, vector routing/statistical figures and recommendations. Separate PubDoc/PhysVal exact-source reviews found no actionable issue; finaltwo priority-label shortening is cosmetic, with seven other PDF page streams identical. No new simulation or geometry; adoption convention follows user direction, engineering qualification stays separate. Review response2026-11-17 records the explicit human LAr400 baseline choice and a0.05-wide eta comparison from retained ledgers; ODD remains a labelled fixed-energy reference, no new transport or engineered combined fit. Subsequent user follow-up adds two same-width standaloneSVGs: identical fine nODD-only widths and underlying response distributions in three broad eta bands. Existing report/PDF/provenance remain byte-identical; no new transport/calibration/bootstrap. Merge-readiness follow-up2026-11-18 integrates current main including PR147 without changing any of the16 report files, and closes available coordinator accounting:14 disjoint report/review/standalone turns,87,213,009 observed tokens; active preparation usage unavailable.",
+      "subsystem": "calorimetry documentation and decisions"
+    },
+    {
+      "id": "TASK-ECAL-RAW-ANGULAR",
+      "title": "Compare restored LAr and staggered Si-W raw widths in 15 angular bins",
+      "scope": "User-requested raw ECAL-only resolution comparison with one complete folded Si-W sector and periodic 15% margins; all 10000 matched primaries per model including zeros/tails. No new transport or geometry.",
+      "stage": "B",
+      "milestones": [
+        "M1"
+      ],
+      "workstream": "WS-CALO",
+      "role": "Calorimeter technician",
+      "owner": null,
+      "state": "completed",
+      "dependencies": [
+        "TASK-CALO-BASELINE-RESTORE"
+      ],
+      "deliverables": [
+        "software/analysis/lar_response/raw_angular.py",
+        "docs/validation/ecal-raw-angular/README.md",
+        "docs/validation/ecal-raw-angular/summary.json",
+        "docs/validation/ecal-raw-angular/figures/raw-energy-resolution.png"
+      ],
+      "evidence": [
+        "logs/codex/SESSION-2026-11-19-ecal-raw-angular.md",
+        "logs/codex/SESSION-2026-11-19-ecal-sector-padding.md",
+        "https://github.com/asalzburger/nodd/pull/152"
+      ],
+      "documents": [
+        "DES-032",
+        "DES-033"
+      ],
+      "updated": "2026-12-02",
+      "next_action": "Merge PR152 before PR154/155/156/157 using ordinary merge commits. Retain pointwise uncertainty, prototype and calibration limitations.",
+      "blocker": null,
+      "disposition": "Frozen sample identities, complete central-sector event ownership and paired bootstrap covariance retained. Readiness follow-up restores missing tracking and carries previously approved PR148\u2013151 stack history into main; no new scientific or human approval.",
+      "subsystem": "calorimetry response validation"
     }
   ],
   "documents": [
@@ -6453,29 +6624,29 @@
       "number": 142,
       "title": "Calorimeter: propose LAr side-neck routing and gap mitigation",
       "url": "https://github.com/asalzburger/nodd/pull/142",
-      "state": "open",
-      "head_revision": "9946728006fb61ae081144dcc67e3ca3ea96b797",
-      "merge_commit": null,
-      "merged_at": null,
-      "collected_at": "2026-11-14T11:10:09Z",
+      "state": "merged",
+      "head_revision": "3fca74b70709345a9440b17cf23acb40aab1f945",
+      "merge_commit": "f3ece1d6a6816c8172dfa841d63e5424730e8228",
+      "merged_at": "2026-11-17T14:24:31Z",
+      "collected_at": "2026-11-17T14:57:58Z",
       "task": "TASK-LAR-HADRON-GAP-OPTIONS",
       "documents": [
         "DES-032",
         "DES-033"
       ],
       "category": "project",
-      "scope": "Draft advisory design input: concrete pre-end barrel side necks, straight outer bus and rear service exit; selective readout coarsening and coverage options remain contextual. Unchanged detector geometry and approval state; complete port/bundle/structural/thermal validation open. Requested RZ views now retain fixed-geometry old/new routing and a separately conditional400mm-gap target, pinned reproduction and corrected project palette; no route-fit or engineering acceptance."
+      "scope": "Draft advisory design input: concrete pre-end barrel side necks, straight outer bus and rear service exit; selective readout coarsening and coverage options remain contextual. Unchanged detector geometry and approval state; complete port/bundle/structural/thermal validation open. Requested RZ views now retain fixed-geometry old/new routing and a separately conditional400mm-gap target, pinned reproduction and corrected project palette; no route-fit or engineering acceptance. GitHub merge observed2026-11-17 into main; this metadata alone does not grant engineering acceptance or prove landing on main."
     },
     {
       "id": "PR-148",
       "number": 148,
       "title": "Calorimeter: restore 1.8 mm Pb sampling in the compact LAr prototype",
       "url": "https://github.com/asalzburger/nodd/pull/148",
-      "state": "open",
+      "state": "merged",
       "head_revision": "6416d4cdb0ddba79e1509e3d119ebbd5cc032fc8",
-      "merge_commit": null,
-      "merged_at": null,
-      "collected_at": "2026-11-18T13:38:27Z",
+      "merge_commit": "dcfadd833a6fb6d42f73c0235accf3687abbde87",
+      "merged_at": "2026-11-18T14:57:28Z",
+      "collected_at": "2026-12-02T11:10:23Z",
       "task": "TASK-LAR-COMPACT-HADRON",
       "documents": [
         "DES-026",
@@ -6490,11 +6661,11 @@
       "number": 147,
       "title": "Documentation: render sector gaps from current DD4hep models",
       "url": "https://github.com/asalzburger/nodd/pull/147",
-      "state": "open",
+      "state": "merged",
       "head_revision": "1767d3bc95051742979dac50d8b597e3a9f4b547",
-      "merge_commit": null,
-      "merged_at": null,
-      "collected_at": "2026-11-18T13:38:27Z",
+      "merge_commit": "ea311d72e722e00958a8cb76752895eae35a6fc6",
+      "merged_at": "2026-11-18T14:56:20Z",
+      "collected_at": "2026-11-18T15:52:03Z",
       "task": "TASK-PUB-ECAL-LAYOUT-REVIEW",
       "documents": [
         "DES-030",
@@ -6502,18 +6673,18 @@
         "DES-032"
       ],
       "category": "project",
-      "scope": "Draft documentation from actual current DD4hep placed-volume/sensitivity navigation: matched z=0 Si-W full-sector plus adjacent halves and LAr comparison window. SVG/PNG, hashed provenance, analytic fixture and pinned reproduction; native corridor interpretation only, no transport, geometry change or acceptance. Closed initial parent and separate PhysVal turns recorded once; active parent excluded."
+      "scope": "Draft documentation from actual current DD4hep placed-volume/sensitivity navigation: matched z=0 Si-W full-sector plus adjacent halves and LAr comparison window. SVG/PNG, hashed provenance, analytic fixture and pinned reproduction; native corridor interpretation only, no transport, geometry change or acceptance. Closed initial parent and separate PhysVal turns recorded once; active parent excluded. GitHub merge into main observed2026-11-18; merge status alone grants no engineering or design acceptance."
     },
     {
       "id": "PR-149",
       "number": 149,
       "title": "Documentation: redraw sector views with the restored LAr prototype",
       "url": "https://github.com/asalzburger/nodd/pull/149",
-      "state": "open",
+      "state": "merged",
       "head_revision": "8c7be578c4f3d7eac5e2fbb03baddda7db07673f",
-      "merge_commit": null,
-      "merged_at": null,
-      "collected_at": "2026-11-18T13:38:27Z",
+      "merge_commit": "f7c1f806588c78255d25a029cda1b7844fd403e0",
+      "merged_at": "2026-11-18T14:58:08Z",
+      "collected_at": "2026-12-02T11:10:23Z",
       "task": "TASK-PUB-ECAL-LAYOUT-REVIEW",
       "documents": [
         "DES-030",
@@ -6528,11 +6699,11 @@
       "number": 150,
       "title": "Calorimeter: select restored LAr as the EM working baseline",
       "url": "https://github.com/asalzburger/nodd/pull/150",
-      "state": "open",
+      "state": "merged",
       "head_revision": "e9a0008c9851ea7c8a38ce08b402cd63756c9ca1",
-      "merge_commit": null,
-      "merged_at": null,
-      "collected_at": "2026-11-18T13:38:27Z",
+      "merge_commit": "1c831464f843dde64ca22fa0557c8e1fc08cfa80",
+      "merged_at": "2026-11-18T14:58:41Z",
+      "collected_at": "2026-12-02T11:10:23Z",
       "task": "TASK-CALO-BASELINE-RESTORE",
       "documents": [
         "DES-032",
@@ -6546,11 +6717,11 @@
       "number": 151,
       "title": "Calorimeter: prototype a 400 mm LAr barrel-endcap gap",
       "url": "https://github.com/asalzburger/nodd/pull/151",
-      "state": "open",
-      "head_revision": "9ec2558a8cf30d2e7e7ad5b2d07520ccd0138b95",
-      "merge_commit": null,
-      "merged_at": null,
-      "collected_at": "2026-11-18T13:38:27Z",
+      "state": "merged",
+      "head_revision": "0babd0cfcf6f6094e09583abce3a88bfd5f99e8d",
+      "merge_commit": "43f8a56cc0f7163ff959e262516ae2db7d21e33e",
+      "merged_at": "2026-11-18T14:59:50Z",
+      "collected_at": "2026-12-02T11:10:23Z",
       "task": "TASK-LAR-HADRON-GAP-OPTIONS",
       "documents": [
         "DES-032",
@@ -6558,6 +6729,80 @@
       ],
       "category": "project",
       "scope": "User-requested isolated400mm-gap prototype above restored1m baselinePR150. Complete endcaps move600mm, sampling/material/mass/readout and fixedHCAL context retained. Conditional unconstructed side-egress/annular mixed-bundle reservations; prospective collar conflict preserved. NativeECAL/endcap zero10nm overlaps,405rays,46tests and exact24event1/12worker19568hit controls pass. No engineering/precision acceptance or baseline replacement. Independent SysArch/PhysVal review at9ec2558a plusfcbc6a91 found no material publication blocker; four closed specialist turns recorded once."
+    },
+    {
+      "id": "PR-143",
+      "number": 143,
+      "title": "Calorimeter: add material-preserving DD4hep service routing",
+      "url": "https://github.com/asalzburger/nodd/pull/143",
+      "state": "merged",
+      "head_revision": "8dfa8573f4a3e278db4a882d99a25a0df8109dc5",
+      "merge_commit": "4f763957eb1243a252dbb131e8ee8145c2851953",
+      "merged_at": "2026-11-17T14:24:53Z",
+      "collected_at": "2026-11-17T14:57:58Z",
+      "task": "TASK-LAR-ROUTING-DD4HEP",
+      "documents": [
+        "DES-032",
+        "DES-033"
+      ],
+      "category": "project",
+      "scope": "Draft isolated material-preserving native DD4hep old/new cooling-pipe routes with unmaterialised cable/jacket envelopes; standalone native and Geant4 smoke validation plus separate unchanged-ECAL occupancy contacts. Stacked on PR142; no integrated fit, response, geometry shift or production acceptance. GitHub merge observed2026-11-17 into codex/lar-gap-hadron-options; this metadata alone does not grant engineering acceptance or prove landing on main."
+    },
+    {
+      "id": "PR-144",
+      "number": 144,
+      "title": "Calorimeter: measure 10k electron response with a smaller LAr gap",
+      "url": "https://github.com/asalzburger/nodd/pull/144",
+      "state": "merged",
+      "head_revision": "764da98c659f842ecc61952178d9e714c0eb459e",
+      "merge_commit": "2e86d77efc5c2c6d82a9f3ac3ef9994cedbbda44",
+      "merged_at": "2026-11-17T14:25:20Z",
+      "collected_at": "2026-11-17T14:57:58Z",
+      "task": "TASK-LAR-GAP10K",
+      "documents": [
+        "DES-032",
+        "DES-033"
+      ],
+      "category": "project",
+      "scope": "Draft conditional ECAL-only800-to400mm warm-gap matched10k response, complete sensitive A/S/U and saved-H precision accounting with exact retained replay; native material-region preservation and zero10nm overlaps. Stacked on openPR143; no unresolved pipe overlay, integrated service fit, intrinsic resolution, technology decision or engineering acceptance. GitHub merge observed2026-11-17 into codex/lar-routing-dd4hep; this metadata alone does not grant engineering acceptance or prove landing on main."
+    },
+    {
+      "id": "PR-145",
+      "number": 145,
+      "title": "Calorimeter: summarize EM findings in an eight-page review",
+      "url": "https://github.com/asalzburger/nodd/pull/145",
+      "state": "open",
+      "head_revision": "d8fd70a7ffe08b5df913a17c3fe950b1a835e428",
+      "merge_commit": null,
+      "merged_at": null,
+      "collected_at": "2026-11-18T15:52:03Z",
+      "task": "TASK-EMCAL-FINDINGS",
+      "documents": [
+        "DES-030",
+        "DES-031",
+        "DES-032",
+        "DES-033"
+      ],
+      "category": "project",
+      "scope": "Eight-page source-pinned EM findings PDF with ODD/nODD fixed-point, matched10k and independent20k cohorts, vector service/statistical figures and recommendations. Updated routing/reducedgap treatedmerged/adopted by explicit user direction; no geometry/simulation/GitHub merge or engineering signoff change. Human comment6951330371 selects LAr400mm as nODD ECAL working baseline; review response adds one fine-bin four-series SVG and preserves ODD fixed-cohort and integration limits. Retarget to main for final integration of side-branch merges. Ready-state preparation2026-11-18 merges main ea311d72 and preserves report bytes; records available finalized parent counters in existing owners and retains active-preparation usage as unknown."
+    },
+    {
+      "id": "PR-152",
+      "number": 152,
+      "title": "Calorimeter: compare LAr and Si-W raw resolution versus eta and phi",
+      "url": "https://github.com/asalzburger/nodd/pull/152",
+      "state": "open",
+      "head_revision": "077696b4da7556a31ad02d656dfa3c0141b07543",
+      "merge_commit": null,
+      "merged_at": null,
+      "collected_at": "2026-12-02T11:10:23Z",
+      "task": "TASK-ECAL-RAW-ANGULAR",
+      "documents": [
+        "DES-032",
+        "DES-033"
+      ],
+      "category": "project",
+      "scope": "Raw 15-bin inclusive eta and complete-sector phi comparison; periodic display margins reuse estimates without new statistical events. Merge queue root carries upstream PR148\u2013151 history absent from main; no new transport or engineering sign-off."
     }
   ]
 }
