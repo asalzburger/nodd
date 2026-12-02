@@ -241,3 +241,12 @@ inputsubset. All8selected visible child snapshots are retained inPR162, with
 separate explicit rolemandates andverifiedparentage. Currentparentturn excluded.
 The task is delivered asdraftPR162 withenhancement/campaign:calorimeters labels;
 no ready-state or merge operation is authorized by this study.
+
+Publication verified: open,draft,mergeablePR162 at709201edad7b0910c3d649d03f1c7bb592e564e3;
+completed result body and public discussion snapshot refreshed. Final source /
+artifact paths match independently reviewed8ded9435 byte-for-byte. All required
+local project/session/interaction/software validators and fulltoken-site build
+pass; history audit excludes all raw event/library blobs (largest664489bytes).
+Final metadata push triggers fresh hostedCI; earlier scientific-code head7c37c70d
+had all build/unrooted/token-site checks green. No current-head green result is
+inferred from that earlier run. Final active coordinator usage remains excluded.
