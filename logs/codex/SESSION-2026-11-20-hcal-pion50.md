@@ -93,3 +93,7 @@ SysArch's two minor hardening suggestions were addressed: named50mm service radi
 Final task files, check results and revision links are in the paired JSON. DraftPR155 remains draft, stacked onPR152; the published body includes actual results and scope. Formal integration/engineering and pointing-crack improvements remain later work. All task-local scientific and repository validation passes are recorded; exact token observations remain unavailable.
 
 Local final validators pass: project records110tasks/55documents,304session pairs,125PRledgers, software inventory69components/105families/55reviewed inputs/12pins; token preview builds. Task usage is unobserved. At the last remote snapshot, token-siteCI passed and broad build/unrootedCI jobs were pending; no broad-CI pass is claimed.
+
+## 2026-12-02 accounting correction
+
+Recovered 11 finalized, disjoint turn(s), 95,516,147 observed input+output tokens, from selected usage-only parent/child inventories. Exact visible requests/results and recorded parent assignments establish the bounded owner; parent counters are separate from child streams. Earlier unavailable-counter statements describe the original capture. Models/versions, other-device history and current readiness usage remain unknown. No new simulation or scientific approval. Evidence: `logs/usage/USAGE-2026-12-02-calorimeter-parent-recovery.json`, `logs/usage/USAGE-2026-12-02-calorimeter-child-recovery.json` and this PR’s allowlisted `interactions/pr-0155/turns/` snapshots.
