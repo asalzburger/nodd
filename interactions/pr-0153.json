@@ -7,17 +7,17 @@
     "events": []
   },
   "github": {
-    "captured_at": "2026-11-19T13:42:17.960Z",
+    "captured_at": "2026-12-02T12:38:23.333Z",
     "pull_request": {
       "number": 153,
       "url": "https://github.com/asalzburger/nodd/pull/153",
       "title": "Infrastructure: account PR133 through PR151 interactions and work",
       "head": "codex/pr133-151-accounting",
-      "head_sha": "c939ec3e9d38369ff92c4b80aa6ef9eab63a38c1",
+      "head_sha": "c55d416da26ce02e8f5e6886c19b49425f9eaeb1",
       "state": "open",
       "body": "Account for PR133 through PR151 without double-counting shared sessions, copied run receipts or reused simulated samples. The report and compact JSON retain immutable source references and explicit gaps.\n\n- 56 user chat inputs across 51 user-initiated turns, plus 3 public GitHub request inputs.\n- At least 1,067,294,375 observed tokens across 168 unique measured turns; 1,048,581,504 input tokens were cached. Four closed historical observations are now accounted once, preserving original owners where present.\n- At least 67 transport attempts: 63 successful, 4 failed; 201,805 event executions in successful jobs. Nine initialization probes are separate. The 59 timed transport attempts total 5 h 22 min process wall and 43.83 CPU-hours.\n\nSee logs/usage/AUDIT-2026-11-19-pr133-151.md and its JSON companion for PR groups, individual jobs, production times and counting definitions. PR152 onward and current audit consumption are excluded. Missing historical counters, deleted/partial run evidence and eight control durations remain unknown; these are lower bounds, not billing or elapsed project time.\n\nValidation: 305 paired sessions, 130 PR ledgers, project records (111 tasks/54 documents/24 reviews), canonical token validation and preview build, independent arithmetic and fresh verification of 136 existing observations, whitespace checks. No new simulations or detector changes. Infrastructure accounting only; no design sign-off or merge requested.\n",
-      "created_at": "2026-11-19T13:41:47Z",
-      "actor": "asalzburger"
+      "actor": "asalzburger",
+      "created_at": "2026-11-19T13:41:47Z"
     },
     "comments": [],
     "issues": []
@@ -27,6 +27,11 @@
       {
         "id": "agent:SESSION-2026-11-19-pr133-151-accounting",
         "name": "Codex desktop",
+        "kind": "agent"
+      },
+      {
+        "id": "agent:SESSION-2026-12-02-pr153-merge-conflicts",
+        "name": "Codex desktop app",
         "kind": "agent"
       },
       {
@@ -52,6 +57,17 @@
         "snapshot_sha256": null,
         "record_sha256": "81037f7ef7c884394bef724094bcd0db865b4c62bd8a793907c00d1b31b7b3f0",
         "narrative_sha256": "4b5c5bca1261aefcd88f7962c6a195b0e623ee0eb88aab72a721c8164825ecba"
+      },
+      {
+        "session_id": "SESSION-2026-12-02-pr153-merge-conflicts",
+        "record": "logs/codex/SESSION-2026-12-02-pr153-merge-conflicts.json",
+        "attribution": [
+          "explicit_PR_reference"
+        ],
+        "snapshot": null,
+        "snapshot_sha256": null,
+        "record_sha256": "0abac5ebaff8409a7ce2bc8f1bc2560abccca7bf5e135c30e4b6a2261f445918",
+        "narrative_sha256": "e64b13ba30139af20e0e6c175797f2b3ecb9048fb5beeac725ac15019560ebf2"
       }
     ],
     "token_accounts": [
@@ -73,6 +89,14 @@
             "model": null
           }
         ]
+      },
+      {
+        "id": "SESSION-2026-12-02-pr153-merge-conflicts",
+        "record": "logs/codex/SESSION-2026-12-02-pr153-merge-conflicts.json",
+        "scope": "canonical_session; shared PR references are not allocations",
+        "status": "unobserved",
+        "usage_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "turns": []
       }
     ],
     "visible_sources": [],
@@ -84,6 +108,15 @@
         "thread_id": null,
         "models": [],
         "source": "logs/codex/SESSION-2026-11-19-pr133-151-accounting.json",
+        "limitation": "Usage may include children; model/role is not assigned to every response."
+      },
+      {
+        "id": "agent:SESSION-2026-12-02-pr153-merge-conflicts",
+        "name": "Codex desktop app",
+        "role": "session_agent",
+        "thread_id": "01a2366b-c189-7b33-8f9a-db65956bcc79",
+        "models": [],
+        "source": "logs/codex/SESSION-2026-12-02-pr153-merge-conflicts.json",
         "limitation": "Usage may include children; model/role is not assigned to every response."
       }
     ],
@@ -142,10 +175,26 @@
           "SESSION-2026-11-19-pr133-151-accounting"
         ],
         "content_kind": "reference_summary"
+      },
+      {
+        "id": "journal:SESSION-2026-12-02-pr153-merge-conflicts:outcome",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "agent:SESSION-2026-12-02-pr153-merge-conflicts",
+        "recipients": [],
+        "text": "Resolve PR153 accounting conflicts after calorimeter merges — see the canonical narrative for outcomes and checks.",
+        "source": "logs/codex/SESSION-2026-12-02-pr153-merge-conflicts.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-02-pr153-merge-conflicts"
+        ],
+        "content_kind": "reference_summary"
       }
     ],
     "coverage": {
-      "github_captured_at": "2026-11-19T13:42:17.960Z",
+      "github_captured_at": "2026-12-02T12:38:23.333Z",
       "prompts": "Available account-matched user-visible messages, public Codex inputs and curated journal excerpts. Historical full input coverage is unknown.",
       "recovered_visible_turns": 0,
       "unrecovered_account_turns": [

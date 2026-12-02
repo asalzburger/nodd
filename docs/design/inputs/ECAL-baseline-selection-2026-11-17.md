@@ -1,5 +1,7 @@
 # nODD ECAL working-baseline selection
 
+Historical selection, superseded by the [2026-11-18 restored LAr selection](ECAL-baseline-selection-2026-11-18.md). The statements below preserve the decision and implementation boundary as recorded on 2026-11-17.
+
 2026-11-17. Governing designs: DES-032 and DES-033. **Human-selected working baseline; engineering qualification remains open.**
 
 **FACT - recorded human direction:** [PR145 comment6951330371](https://github.com/asalzburger/nodd/pull/145#issuecomment-6951330371), posted by `asalzburger-review`, selects the ALLEGRO-style LAr ECAL with a 400 mm barrel/endcap warm gap as the new nODD baseline. The comment attributes the decision to discussion with reviewer Michael Duehrssen and requests a four-series response comparison. This record attributes that statement to its actual author; it does not create an independent sign-off by another person.
