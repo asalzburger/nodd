@@ -216,6 +216,21 @@ def validate_binding(receipt, proof, contract, protocol_digest, species, role, c
     return sample
 
 
+def input_direction_fingerprint(receipt, sample):
+    """Compare exact generated illumination, avoiding mass-dependent reconstruction roundoff."""
+    command=receipt['command'];source=Path(command[command.index('--inputFiles')+1]).parent/'truth-input.jsonl'
+    if sha(source)!=sample['hashes']['truth-input.jsonl']:
+        raise ValueError('Generated primary ledger changed since preparation')
+    rows=sorted((json.loads(line)for line in source.read_text().splitlines()),key=lambda r:r['event'])
+    if len(rows)!=sample['events'] or [r['event']for r in rows]!=list(range(sample['events'])):
+        raise ValueError('Incomplete generated illumination')
+    directions=[]
+    for row in rows:
+        if not all(math.isfinite(row[k])for k in ('eta','phi')):raise ValueError('Nonfinite input illumination')
+        directions.append([row['event'],row['eta'],row['phi']])
+    return hashlib.sha256(json.dumps(directions,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+
+
 def load_run(path, species, role, count, contract=None, protocol_digest=None, range_cut=None):
     path = Path(path).resolve()
     receipt_path, proof_path = path/'receipt.json', path/'readback.json'
@@ -255,6 +270,7 @@ def load_run(path, species, role, count, contract=None, protocol_digest=None, ra
                     geometry=receipt['expected_sha256'], libraries=receipt['library_sha256'],
                     producers=receipt['producer_sha256'], source_revision=receipt['source_revision'],
                     sample_sha256=receipt['sample_sha256'],protocol_sha256=protocol_digest,
+                    input_direction_sha256=input_direction_fingerprint(receipt,sample),
                     policy={k:receipt[k] for k in ('seed','threads','range_cut_mm','max_step_mm')})
     return rows, identity, proof, receipt
 
@@ -311,7 +327,7 @@ def analyze(args):
             rows,identity,proof,receipt=load_run(getattr(args,f'{species}_{role}'),species,role,count,contract,protocol_digest)
             inputs[role]=(rows,identity);cohorts[species+'/'+role]=rows
             expected_fingerprints.add(identity['geometry']);library_bindings.add(json.dumps(identity['libraries'],sort_keys=True));producer_bindings.add(json.dumps(identity['producers'],sort_keys=True))
-        angular,calibration,validation=[inputs[r][0]for r in ('angular','calibration','validation')];angular_inputs[species]=angular
+        angular,calibration,validation=[inputs[r][0]for r in ('angular','calibration','validation')];angular_inputs[species]=inputs['angular'][1]['input_direction_sha256']
         signal=lambda rows:np.array([r['sensitive_energy_GeV']for r in rows])
         summary['models'][species]=dict(inputs={k:v[1]for k,v in inputs.items()},
             angular=angular_summary(signal(angular),[r['eta']for r in angular],[r['phi']for r in angular],args.bootstrap,args.seed+100*i),
@@ -321,13 +337,13 @@ def analyze(args):
         for name,cut in [('base',.7),('lower',.07)]:
             rows,identity,_,_=load_run(getattr(args,f'{species}_cut_{name}'),species,'control',contract['controls']['range_cut']['events_per_particle_per_cut'],contract,protocol_digest,cut)
             controls.append((rows,identity));expected_fingerprints.add(identity['geometry']);library_bindings.add(json.dumps(identity['libraries'],sort_keys=True));producer_bindings.add(json.dumps(identity['producers'],sort_keys=True))
-        if [(r['event'],r['eta'],r['phi'])for r in controls[0][0]]!=[(r['event'],r['eta'],r['phi'])for r in controls[1][0]]:
+        if controls[0][1]['input_direction_sha256']!=controls[1][1]['input_direction_sha256']:
             raise ValueError('Cut controls do not share matched primary IDs/directions')
         summary['models'][species]['cut_sensitivity']=dict(inputs=[x[1]for x in controls],**cut_summary(signal(controls[0][0]),signal(controls[1][0]),args.bootstrap,13001302+100*i))
     if len(expected_fingerprints)!=1 or len(library_bindings)!=1 or len(producer_bindings)!=1:
         raise ValueError('Cohorts do not share frozen physical geometry/scientific libraries/producers')
     summary['expected_sha256']=expected_fingerprints.pop()
-    if [(r['event'],r['eta'],r['phi'])for r in angular_inputs['electron']]!=[(r['event'],r['eta'],r['phi'])for r in angular_inputs['pion']]:
+    if angular_inputs['electron']!=angular_inputs['pion']:
         raise ValueError('Angular species cohorts do not share declared illumination vectors')
     summary['internal_seed_audit']=internal_seed_summary(cohorts)
     summary['limitations']=['Raw quartz energy is not Cherenkov light or a photoelectron/SiPM prediction.',

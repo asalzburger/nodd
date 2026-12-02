@@ -13,7 +13,7 @@ From a new checkout with an empty ignored `build/fcal-response` directory:
 python3 -B tools/fcal_response/export.py --output build/fcal-response/geometry-final
 software/env/run.sh cmake -S prototypes/fcal_response -B build/fcal-response/factories -G Ninja -DCMAKE_BUILD_TYPE=Release
 software/env/run.sh cmake --build build/fcal-response/factories --parallel 3
-software/env/run.sh cmake -S software/analysis/fcal_response -B build/fcal-response/audit -G Ninja
+software/env/run.sh cmake -S software/analysis/fcal_response -B build/fcal-response/audit -G Ninja -DCMAKE_BUILD_TYPE=Release
 software/env/run.sh cmake --build build/fcal-response/audit --parallel 4
 python3 -B tools/fcal_response/direction.py prepare --geometry build/fcal-response/geometry-final --output build/fcal-response/direction-final
 software/env/run.sh python3 -B tools/fcal_response/native.py --directory build/fcal-response/geometry-final --library build/fcal-response/factories/libnODDFCALResponsePrototype.dylib --output build/fcal-response/native-geometry-final.json --rays build/fcal-response/direction-final/rays.json

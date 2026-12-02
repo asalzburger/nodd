@@ -1,42 +1,112 @@
-# SESSION-2026-12-02-fcal-energy-response — Standalone FCAL energy-response study
+# SESSION-2026-12-02-fcal-energy-response — Standalone FCAL study
 
-## Scope and evidence
-
-State collection method, available context, limitations, related IDs and starting
-revision. Identify uncommitted user changes present before work.
+Contemporaneous selected project record, 2026-12-02. Starting main
+`5245574fbc4be0ee638f6b430200445b8aef1b43` (merged PR161); branch
+`codex/fcal-energy-response-20261202`, dedicated `nodd-fcal-response` worktree.
+The original `nodd-main/tools/agent_tasks/publish.py` user change was untouched.
 
 ## Selected conversation
 
-Attribute requests to the user and outcomes to the assistant. Mark exact quotes
-and paraphrases explicitly. Include corrections and changes in direction.
-Exclude private model state, confidential content, and irrelevant system context.
+User, exact: “ECAL and HCAL are merged, I would like to have a similar Energy
+response study for the FCAL prototype now.” User selected “Both electrons and
+negative pions (recommended)” at50GeV. Assistant, paraphrase: reproduce the
+common FCAL body in an isolated native shower study, measure raw quartz energy,
+use angular and independently calibrated fixed samples, retain plots/recipe,
+validate/account and publish a draft PR. Optical performance is not inferred.
 
-## Decisions and outcomes
+## Method and frozen sources
 
-State rationale, alternatives, consequences and what remains unresolved. Never
-convert implementation authorization into human design sign-off.
+DES039/ADR010 remain DRAFT/PROTOTYPE. No existing FCAL dimension, placement,
+material, original source, production compact or human sign-off changed.
+Historical LAYOUT002 positions and zero-field vacuum fixture are explicit.
+CaloTech selected eta4.2/phi22.5deg from material paths before showers; nine
+front-plane neighbourhood rays and the proper negative-side mirror pass native
+checks. The source model uses square fibre packing/two clamshell seams, so the
+full-phi response uses15bins without folding; this cannot resolve0.4deg seams.
 
-## Commands and validation
+Prospective method3111d113 was independently assessed by PhysVal. Coordinator
+fixed its five provenance/seed/statistical guard findings and committed native
+implementation, protocol and strict loader at
+`d70a48ec08fec689c0c9ee129e787c5d3a00d21a`. A separate follow-up assessment
+returned no remaining prospective blocker, conditional on native/serial gates.
+Geometry export expected hash is
+`c9629d6e78ef1fe721d3fdbd622365bfce78cec3590435b1fdf4a97c9f1d7279`.
+Its dirty flag reflects uncommitted curated session/recipe metadata; scientific
+source hashes match that commit. Recipe/registers and curated gate evidence
+were committed at75fcb314 before production. Every production receipt records
+actual source state and unchanged producer/library hashes.
 
-Record relevant commands, actual exits/results, failed attempts and remedies.
-Distinguish structural checks from detector acceptance.
+Transport/observer and both libraries remained frozen through controls and all
+production. BaselineFTFP_BERT uses0.7mmcuts and5mmactive charged step cap,
+Birks0, edep0, zero field, no optical production. The actual default neutron
+tracking cutoff is10000ns/0MeV; no unlimited-late-neutron or detector-time-window
+claim. Fixed input-seed numbers in the JSON are inactive reserved illumination
+metadata; fixed direction manifests use null. Shower transport seeds differ.
 
-## Changes and revision links
+## Execution and retained failures
 
-List changed files or refer to the paired JSON inventory. Result commits are
-recorded only once they exist; Git history locates this record's enclosing commit.
+ACTS/Spack registry warned that setup/lock fingerprints had changed; the user
+was informed. Current imports, DD4hep1.38, Geant411.4.3 and all12datasets were
+freshly verified with the existing setup. No installation or shared environment
+change occurred. NativePython3.14.5/ROOT6.40.04; analysis uses the existing ACTS
+venv NumPy2.5.4/Matplotlib3.11.2. Selected environment metadata is retained.
 
-## Token accounting
+Seven geometry, ten transport and initially twelve analysis tests passed. A later exact generated-illumination regression brings the analysis suite to thirteen. Full native
+geometry passes all48648fibreIDs, dimensions/transforms/constituents/masses,
+zero overlaps at1e-5mm,30default rays and10reference rays with clean exit0.
+The selected central ray has14.4918002158mm L plus19.9995027541mm S quartz.
 
-Record the client-provided per-turn usage source and import command, or state why
-exact counters are unavailable. Report observed input/output sums and missing
-coverage from `session_log.py summary`; empty usage means unknown, not zero.
-Never copy raw client archives or private model state. Do not duplicate turns
-across tasks or add cached/reasoning subsets to the input/output totals.
+Initial native material setup omitted intermediate periodic-table elements;
+restored the source material-definition table. Initial DDSim split-global
+callback import failed; explicit callback-local imports corrected it. Those
+failed probes remain under ignored build/fcal-response. Final two-event native
+and saved probe passes126hits, exactstep/native closure and4.3e-9GeV maximum
+float persistence discrepancy. No failed attempt is represented as a pass.
 
-## Follow-up
+The first coordinator serial/MT orchestration prepared two independently dated
+manifests. Both24eventreadbacks and saved rows agreed, but strict comparison
+correctly refused unequal sample hashes. No gate was relaxed. The recipe now
+shares one manifest per pair; fresh-v2 serial1/12runs pass exact per-primary
+saved fibreID/energy/position bits for bothspecies. Earlier attempts are retained.
+Matched200event0.7/0.07mmcontrols also pass native/saved audits; their paired
+statistical definitions were frozen before viewing results. Lower cuts shift
+mean quartz deposition by2.40% electrons and3.92%pions in these limited controls;
+this numerical sensitivity is retained and precludes a convergence claim.
 
-List remaining work, missing measurements and any human review needed.
+Six prospectively fixed production cohorts started from75fcb314:10000angular,
+2000independentcalibration and10000held-outvalidation/species. Every event,
+zero and tail is retained. Full rawROOT, HEPEvt, physicalcellmaps, JSONL and bulky
+logs remain local/ignored. Only compact bins/statistics/receipts/plots are Git
+artifacts. Production/readback, final results and independent result assessment
+are recorded below when observed.
+
+## Commands and evidence
+
+Exact native/sample/analysis/replot commands:
+[reproduce.md](../../docs/validation/fcal50/reproduce.md). Source/reference
+protocol, native receipts and assignment records live beside this session or
+under docs/validation/fcal50. Actual control command logs are local
+build/fcal-response/controls-v2.log, production commands production.log.
+
+Before production analysis, the coordinator detected a purely numerical guard issue using retained24eventcontrols:7/24saved e/pi directions reconstructed from different-mass momenta differ by at most4.4e-16eta/2.2e-16phi. Exact generated directions are identical. Analysis now binds the actual truth-input ledger bytes to its sample manifest and compares an exact generated event/eta/phi fingerprint; saved/native truth audits remain unchanged. No tolerance was relaxed, statistical formula changed, sample regenerated or transport producer/library modified. Thirteen analysis tests and actual cross-species control input fingerprints pass.
+
+## Accounting
+
+[Usage inventory](../usage/USAGE-2026-12-02-fcal-specialists.json) retains only
+client-reported usage metadata for six closed specialist turns:34510298input,
+117712output,34628010total, including cached34109824subset. Stable child/turn
+IDs establish unique canonical ownership in the paired JSON; model labels are
+unavailable. The active coordinator turn is excluded until finalized. No raw
+rollouts, hidden reasoning or counter estimates are retained. Public PR and
+visible-message synchronization follows after publication.
+
+## Specialist assignments and assessments
+
+These are explicit generic-agent role assignments using full prepared profiles,
+not verified native role loading or human scientific approval. Sources were
+pinned and writer ownership disjoint. CaloTech recommendations and two PhysVal
+reviews are curated in this session directory. Later bounded follow-ups use
+separate assignment files there; exact final review revision remains explicit.
 
 ## Assignment FCAL-CaloTech-20261202
 

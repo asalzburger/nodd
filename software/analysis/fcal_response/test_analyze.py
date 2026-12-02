@@ -2,6 +2,7 @@ import math
 import copy
 import hashlib
 import json
+import tempfile
 from pathlib import Path
 import unittest
 import numpy as np
@@ -98,5 +99,22 @@ class FCALAnalysisTests(unittest.TestCase):
         self.assertTrue(np.allclose(q['relative_mean_change']['ci95'],[.1,.1]))
         self.assertAlmostEqual(q['lower_minus_baseline_cv']['value'],0.)
         with self.assertRaises(ValueError):analyze.cut_summary(base,lower[:-1])
+
+    def test_shared_generated_directions_bind_bytes_and_keep_exact_phase(self):
+        with tempfile.TemporaryDirectory()as directory:
+            source=Path(directory)/'truth-input.jsonl'
+            rows=[dict(event=0,eta=4.2,phi=.2),dict(event=1,eta=-4.4,phi=-2.)]
+            source.write_text(''.join(json.dumps(r)+'\n'for r in rows))
+            receipt={'command':['ddsim','--inputFiles',str(source.with_name('particles.HEPEvt'))]}
+            sample={'events':2,'hashes':{'truth-input.jsonl':analyze.sha(source)}}
+            first=analyze.input_direction_fingerprint(receipt,sample)
+            # Particle-specific momentum/PDG may differ; exact input directions remain equal.
+            for r in rows:r['pdg']=-211
+            source.write_text(''.join(json.dumps(r)+'\n'for r in rows));sample['hashes']['truth-input.jsonl']=analyze.sha(source)
+            self.assertEqual(first,analyze.input_direction_fingerprint(receipt,sample))
+            rows[0]['phi']+=1e-12;source.write_text(''.join(json.dumps(r)+'\n'for r in rows))
+            with self.assertRaises(ValueError):analyze.input_direction_fingerprint(receipt,sample)
+            sample['hashes']['truth-input.jsonl']=analyze.sha(source)
+            self.assertNotEqual(first,analyze.input_direction_fingerprint(receipt,sample))
 
 if __name__=='__main__':unittest.main()
