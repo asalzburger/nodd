@@ -7,3 +7,7 @@ Prepare one direct-to-main draft from the final user-merged source c69cfd9c9db3f
 Original separate SoftEng/PhysVal and full CI results are retained in SESSION-2026-12-02-calorimeter-pr-readiness. New validation checks source-tree equivalence, project/session/interaction/software inventories, exact unique accounting and complete Pages build. No native or full-event simulation is repeated. The draft gives the user one merge target directly into main. PR153 remains its separate historical accounting deliverable.
 
 All43closedstudyturns remain uniquely owned as before; current preparation is unmeasured and excluded. No raw events/client rollouts or human sign-off are introduced.
+
+## PR153 dependency
+
+Ordinary-merge resolved PR153 source02513eac into this draft as well. Both PRs target main; merge153first, then this follow-up, without branch retargeting. This preserves the original audit and prevents another round of shared-ledger conflicts. The source153audit remains byte-identical to its Nov19snapshot; its four historical observations add46,612,051tokens once. Current integration counters remain unobserved.
