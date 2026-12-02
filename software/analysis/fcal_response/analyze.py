@@ -1,5 +1,6 @@
 """Audited quartz energy deposition; this is not an optical FCAL response model."""
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -158,77 +159,183 @@ def fixed_summary(calibration, validation, bootstrap=1000, seed=13001203):
                 interpretation='Effective direction/energy-specific visible fraction; held-out evaluation not recentered; CV unchanged by scale')
 
 
-def load_run(path, species, role, count):
+def validate_binding(receipt, proof, contract, protocol_digest, species, role, count, range_cut=None):
+    """Reject coherent-looking ledgers from a different experiment/cohort."""
+    if not isinstance(contract, dict) or not isinstance(protocol_digest, str):
+        raise ValueError('A frozen machine-readable protocol binding is required')
+    sample = proof.get('sample')
+    if not isinstance(sample, dict):
+        raise ValueError('Missing audited sample manifest')
+    particle = contract['particles'][species]
+    for item in (receipt, proof, sample):
+        if item.get('sample_role') != role or item.get('particle') != species or item.get('pdg') != particle['pdg']:
+            raise ValueError('Wrong sample role/species/PDG')
+        if item.get('protocol_sha256') != protocol_digest:
+            raise ValueError('Wrong frozen protocol')
+        if item.get('events') != count:
+            raise ValueError('Wrong full cohort population')
+    if not math.isfinite(sample.get('energy_GeV', math.nan)) or sample['energy_GeV'] != contract['energy_GeV']:
+        raise ValueError('Wrong primary total-energy definition')
+    if sample.get('energy_definition') != 'primary total energy' or not math.isclose(sample.get('mass_GeV', math.nan),particle['mass_GeV'],rel_tol=0,abs_tol=1e-12):
+        raise ValueError('Wrong total-energy/rest-mass identity')
+    if proof.get('expected_sha256') != receipt.get('expected_sha256') or sample.get('expected_sha256') != receipt.get('expected_sha256') or not receipt.get('expected_sha256'):
+        raise ValueError('Changed geometry identity')
+    encoded=(json.dumps(sample,indent=2,allow_nan=False)+'\n').encode()
+    if hashlib.sha256(encoded).hexdigest() != receipt.get('sample_sha256') or proof.get('sample_sha256') != receipt.get('sample_sha256'):
+        raise ValueError('Changed sample manifest binding')
+    if not receipt.get('producers_unchanged') or not receipt.get('libraries_unchanged') or not proof.get('auditor_matches_launch_source'):
+        raise ValueError('Scientific producer/library changed after launch')
+    libraries=receipt.get('library_sha256');producers=receipt.get('producer_sha256')
+    if not isinstance(libraries,dict) or len(libraries)!=2 or not isinstance(producers,dict) or len(producers)<4:
+        raise ValueError('Missing complete scientific library/source binding')
+    if any(not isinstance(v,str) or len(v)!=64 for v in list(libraries.values())+list(producers.values())):
+        raise ValueError('Invalid scientific SHA256 identity')
+    if role=='angular':
+        seed=contract['angular']['transport_seeds'][species]
+        if sample.get('input_seed')!=contract['angular']['input_seed'] or sample['distributions']!={'abs_eta':contract['angular']['abs_eta'],'sign':'equal probability','phi_rad':contract['angular']['phi_rad'],'fixed':None}:
+            raise ValueError('Wrong angular-input definition')
+    elif role in ('calibration','validation'):
+        seed=contract['fixed'][role]['transport_seeds'][species]
+        fixed=sample['distributions'].get('fixed')
+        if fixed!={k:contract['fixed'][k] for k in ('eta','phi_rad')}:
+            raise ValueError('Wrong prospective fixed direction')
+    elif role=='control':
+        seed=contract['controls']['range_cut']['transport_seeds'][species]
+        if range_cut not in contract['controls']['range_cut']['range_cuts_mm']:
+            raise ValueError('Unscheduled range-cut control')
+    else:raise ValueError('Unsupported inference cohort')
+    policy=contract['transport'];wanted_cut=policy['range_cut_mm'] if range_cut is None else range_cut
+    for key,wanted in [('seed',seed),('threads',policy['threads']),('range_cut_mm',wanted_cut),('max_step_mm',policy['max_active_charged_step_mm']),('skip',0)]:
+        if receipt.get(key)!=wanted:raise ValueError('Wrong bound transport policy: '+key)
+    command=receipt.get('command',[])
+    if '--physics.list'not in command or command[command.index('--physics.list')+1]!=policy['physics_list']:
+        raise ValueError('Wrong physics-list binding')
+    workers=proof.get('workers',[])
+    if len(workers)!=policy['threads'] or sum(w.get('events',0)for w in workers)!=count:
+        raise ValueError('Incomplete native worker/population evidence')
+    return sample
+
+
+def load_run(path, species, role, count, contract=None, protocol_digest=None, range_cut=None):
     path = Path(path).resolve()
     receipt_path, proof_path = path/'receipt.json', path/'readback.json'
     receipt, proof = json.loads(receipt_path.read_text()), json.loads(proof_path.read_text())
     ledger = path/'event-summary.jsonl'
-    if proof.get('status') != 'PASS' or receipt.get('exit_code') != 0:
+    if proof.get('status') != 'PASS' or receipt.get('exit_code') != 0 or receipt.get('disk_abort'):
         raise ValueError('Need successful transport and complete native/saved readback')
     if proof.get('receipt_sha256') != sha(receipt_path) or proof.get('event_summary_sha256') != sha(ledger):
         raise ValueError('Changed audited input')
+    sample=validate_binding(receipt,proof,contract,protocol_digest,species,role,count,range_cut)
+    root=Path(__file__).resolve().parents[3]
+    for name,digest in receipt['producer_sha256'].items():
+        if sha(root/name)!=digest:raise ValueError('Changed scientific source since run: '+name)
+    for name,digest in receipt['library_sha256'].items():
+        if sha(name)!=digest:raise ValueError('Changed scientific library since run')
     rows = sorted((json.loads(line) for line in ledger.read_text().splitlines()), key=lambda x: x['event'])
     if len(rows) != count or [r['event'] for r in rows] != list(range(count)):
         raise ValueError('Require exact complete cohort population')
-    expected_pdg = 11 if species == 'electron' else -211
+    expected_pdg = contract['particles'][species]['pdg']
     for r in rows:
-        if r.get('pdg') != expected_pdg or abs(r['energy_GeV']-50.) > 1e-7:
-            raise ValueError('Species/primary total energy differs')
-        value = r.get('sensitive_energy_GeV', r.get('signal_GeV'))
-        if value is None or not math.isfinite(value) or value < 0:
+        if r.get('pdg') != expected_pdg or not all(math.isfinite(r.get(k,math.nan))for k in ('energy_GeV','eta','phi')) or abs(r['energy_GeV']-50.) > 1e-7:
+            raise ValueError('Nonfinite or mismatched primary truth')
+        if role=='angular':categories([r['eta']],[r['phi']])
+        elif abs(r['eta']-contract['fixed']['eta'])>1e-10 or abs(r['phi']-contract['fixed']['phi_rad'])>1e-10:
+            raise ValueError('Fixed truth differs from prospective direction')
+        value = r.get('sensitive_energy_GeV')
+        if value is None or not math.isfinite(value) or value < 0 or r.get('signal_GeV')!=value:
             raise ValueError('Invalid raw energy deposition')
-        r['sensitive_energy_GeV'] = value
-        pop = r.get('by_population_GeV')
-        if pop is not None and not math.isclose(sum(pop.values()), value, rel_tol=1e-7, abs_tol=1e-10):
-            raise ValueError('Long/short populations do not close to raw sum')
+        for field,keys in [('by_population_GeV',{'L','S'}),('by_side_GeV',{'positive','negative'})]:
+            amounts=r.get(field)
+            if not isinstance(amounts,dict) or set(amounts)!=keys or any(not math.isfinite(v)or v<0 for v in amounts.values()) or not math.isclose(sum(amounts.values()),value,rel_tol=1e-7,abs_tol=1e-10):
+                raise ValueError('Missing/nonclosing physical population: '+field)
+        for field in ('begin_event_rng_seed','end_event_rng_seed'):
+            if type(r.get(field))is not int:raise ValueError('Missing actual internal seed evidence')
     identity = dict(receipt_sha256=sha(receipt_path), readback_sha256=sha(proof_path),
                     event_summary_sha256=sha(ledger), events=count, species=species, role=role,
-                    geometry=receipt.get('geometry_sha256', receipt.get('sample_sha256')),
-                    libraries=receipt.get('library_sha256'), source_revision=receipt.get('source_revision'),
-                    policy={k:receipt.get(k) for k in ('seed','threads','range_cut_mm','max_step_mm')})
+                    geometry=receipt['expected_sha256'], libraries=receipt['library_sha256'],
+                    producers=receipt['producer_sha256'], source_revision=receipt['source_revision'],
+                    sample_sha256=receipt['sample_sha256'],protocol_sha256=protocol_digest,
+                    policy={k:receipt[k] for k in ('seed','threads','range_cut_mm','max_step_mm')})
     return rows, identity, proof, receipt
 
 
+def internal_seed_summary(cohorts):
+    output={'cohorts':{},'cross_cohort_end_seed_intersections':{},'scope':'Observed getSeed values, not a full random-state independence proof; every event retained'}
+    end_sets={}
+    for name,rows in cohorts.items():
+        output['cohorts'][name]={}
+        for field in ('begin_event_rng_seed','end_event_rng_seed'):
+            counts=Counter(r[field]for r in rows)
+            output['cohorts'][name][field]=dict(events=len(rows),unique=len(counts),repeats={str(k):v for k,v in counts.items()if v>1})
+        end_sets[name]=set(r['end_event_rng_seed']for r in rows)
+    names=list(cohorts)
+    for i,left in enumerate(names):
+        for right in names[i+1:]:
+            common=end_sets[left]&end_sets[right]
+            output['cross_cohort_end_seed_intersections'][left+' / '+right]=dict(count=len(common),values=sorted(common))
+    repeated=any(x['end_event_rng_seed']['repeats']for x in output['cohorts'].values())
+    overlap=any(x['count']for x in output['cross_cohort_end_seed_intersections'].values())
+    output['inference_gate']='REVIEW_REQUIRED'if repeated or overlap else'PASS; no observed end-seed repetition/sharing'
+    return output
+
+
+def cut_summary(base, lower, bootstrap=1000, seed=13001302):
+    base,lower=np.asarray(base,dtype=float),np.asarray(lower,dtype=float)
+    if base.shape!=lower.shape or len(base)<2:raise ValueError('Matched complete cut-control population required')
+    a,b=moments(base),moments(lower);rng=np.random.default_rng(seed);draws=[]
+    for _ in range(bootstrap):
+        idx=rng.integers(len(base),size=len(base));x,y=moments(base[idx]),moments(lower[idx])
+        draws.append([y['mean']-x['mean'],y['mean']/x['mean']-1 if x['mean']>0 else math.nan,
+                      y['cv']-x['cv']if x['cv']is not None and y['cv']is not None else math.nan])
+    labels=['lower_minus_baseline_mean_GeV','relative_mean_change','lower_minus_baseline_cv']
+    nominal=[b['mean']-a['mean'],b['mean']/a['mean']-1 if a['mean']>0 else None,
+             b['cv']-a['cv']if a['cv']is not None and b['cv']is not None else None]
+    return dict(events=len(base),baseline_raw_GeV=a,lower_cut_raw_GeV=b,
+                statistics={k:dict(value=v,**interval(np.array(draws)[:,i]))for i,(k,v)in enumerate(zip(labels,nominal))},
+                bootstrap_seed=seed,bootstrap_draws=bootstrap,scope='Paired primary-ID resampling; limited fixed-point numerical sensitivity, not global convergence')
+
+
 def analyze(args):
+    contract=json.loads(Path(args.protocol).read_text());protocol_digest=sha(args.protocol)
+    if args.bootstrap!=contract['analysis']['bootstrap_draws'] or args.seed!=contract['analysis']['seed']:
+        raise ValueError('Analysis settings differ from frozen protocol')
     summary = dict(schema_version=1, status='PROTOTYPE / audited quartz-deposition study',
                    created_at=datetime.now(timezone.utc).isoformat(), energy_GeV=50., models={},
-                   producer_sha256=sha(__file__), protocol_sha256=sha(args.protocol))
-    expected_fingerprints = set()
+                   producer_sha256=sha(__file__), protocol_sha256=protocol_digest)
+    expected_fingerprints=set();library_bindings=set();producer_bindings=set();cohorts={};angular_inputs={}
     for i, species in enumerate(SPECIES):
         inputs = {}
-        for role, count in [('angular',10000),('calibration',2000),('validation',10000)]:
-            directory = getattr(args, f'{species}_{role}')
-            rows, identity, proof, receipt = load_run(directory, species, role, count)
-            inputs[role] = (rows, identity)
-            fingerprint = proof.get('expected_sha256', receipt.get('expected_sha256'))
-            if fingerprint is None:
-                raise ValueError('Missing frozen physical-geometry binding in audit')
-            expected_fingerprints.add(fingerprint)
-        angular, calibration, validation = [inputs[r][0] for r in ('angular','calibration','validation')]
-        if any(abs(r['eta']-4.2)>1e-10 or abs(r['phi']-math.pi/8)>1e-10 for r in calibration+validation):
-            raise ValueError('Fixed cohort differs from prospectively frozen direction')
-        seeds = [inputs[r][1]['policy']['seed'] for r in inputs]
-        if None in seeds or len(set(seeds)) != 3:
-            raise ValueError('Cohorts need distinct bound initial seed streams')
-        signal = lambda rows: np.array([r['sensitive_energy_GeV'] for r in rows])
-        populations = {str(k): moments(np.array([r['by_population_GeV'][str(k)] for r in angular]))
-                       for k in ('L','S')} if all(isinstance(r.get('by_population_GeV'),dict) and set(r['by_population_GeV'])=={'L','S'} for r in angular) else None
-        summary['models'][species] = dict(inputs={k:v[1] for k,v in inputs.items()},
-            angular=angular_summary(signal(angular), [r['eta'] for r in angular], [r['phi'] for r in angular], args.bootstrap,args.seed+100*i),
+        for role,count in [('angular',contract['angular']['events_per_particle']),
+                           ('calibration',contract['fixed']['calibration']['events_per_particle']),
+                           ('validation',contract['fixed']['validation']['events_per_particle'])]:
+            rows,identity,proof,receipt=load_run(getattr(args,f'{species}_{role}'),species,role,count,contract,protocol_digest)
+            inputs[role]=(rows,identity);cohorts[species+'/'+role]=rows
+            expected_fingerprints.add(identity['geometry']);library_bindings.add(json.dumps(identity['libraries'],sort_keys=True));producer_bindings.add(json.dumps(identity['producers'],sort_keys=True))
+        angular,calibration,validation=[inputs[r][0]for r in ('angular','calibration','validation')];angular_inputs[species]=angular
+        signal=lambda rows:np.array([r['sensitive_energy_GeV']for r in rows])
+        summary['models'][species]=dict(inputs={k:v[1]for k,v in inputs.items()},
+            angular=angular_summary(signal(angular),[r['eta']for r in angular],[r['phi']for r in angular],args.bootstrap,args.seed+100*i),
             fixed=fixed_summary(signal(calibration),signal(validation),args.bootstrap,args.seed+100*i+1),
-            angular_population_raw_GeV=populations)
-    if len(expected_fingerprints)!=1:
-        raise ValueError('Samples do not share one frozen physical geometry')
-    summary['expected_sha256'] = expected_fingerprints.pop()
-    if any((a['eta'],a['phi'])!=(b['eta'],b['phi']) for a,b in zip(
-            load_run(args.electron_angular,'electron','angular',10000)[0],
-            load_run(args.pion_angular,'pion','angular',10000)[0])):
-        raise ValueError('Angular species cohorts do not share the declared input vectors')
-    summary['limitations'] = ['Raw quartz energy is not Cherenkov light or a photoelectron/SiPM prediction.',
+            angular_population_raw_GeV={k:moments([r['by_population_GeV'][k]for r in angular])for k in ('L','S')})
+        controls=[]
+        for name,cut in [('base',.7),('lower',.07)]:
+            rows,identity,_,_=load_run(getattr(args,f'{species}_cut_{name}'),species,'control',contract['controls']['range_cut']['events_per_particle_per_cut'],contract,protocol_digest,cut)
+            controls.append((rows,identity));expected_fingerprints.add(identity['geometry']);library_bindings.add(json.dumps(identity['libraries'],sort_keys=True));producer_bindings.add(json.dumps(identity['producers'],sort_keys=True))
+        if [(r['event'],r['eta'],r['phi'])for r in controls[0][0]]!=[(r['event'],r['eta'],r['phi'])for r in controls[1][0]]:
+            raise ValueError('Cut controls do not share matched primary IDs/directions')
+        summary['models'][species]['cut_sensitivity']=dict(inputs=[x[1]for x in controls],**cut_summary(signal(controls[0][0]),signal(controls[1][0]),args.bootstrap,13001302+100*i))
+    if len(expected_fingerprints)!=1 or len(library_bindings)!=1 or len(producer_bindings)!=1:
+        raise ValueError('Cohorts do not share frozen physical geometry/scientific libraries/producers')
+    summary['expected_sha256']=expected_fingerprints.pop()
+    if [(r['event'],r['eta'],r['phi'])for r in angular_inputs['electron']]!=[(r['event'],r['eta'],r['phi'])for r in angular_inputs['pion']]:
+        raise ValueError('Angular species cohorts do not share declared illumination vectors')
+    summary['internal_seed_audit']=internal_seed_summary(cohorts)
+    summary['limitations']=['Raw quartz energy is not Cherenkov light or a photoelectron/SiPM prediction.',
         'FTFP_BERT tracking policies, leakage, material and modelling systematics are outside statistical intervals.',
         'Positive-side fixed point is conditional; angular bins retain zeros/tails and use no phi folding.',
+        'Fifteen full-phi bins cannot resolve the0.4degree clamshell seams; no narrow-crack efficiency claim.',
         'Historical body placement does not qualify current combined-detector or machine/service interfaces.']
-    save(args.output, summary)
+    save(args.output,summary)
 
 
 def plot(args):
@@ -240,7 +347,7 @@ def plot(args):
     exports=[]
     def finish(fig,name):
         for suffix in ('png','pdf','svg'):
-            path=out/f'{name}.{suffix}';fig.savefig(path,dpi=160,metadata={'Creator':'nODD FCAL50'} if suffix!='png'else None)
+            path=out/f'{name}.{suffix}';fig.savefig(path,dpi=160,metadata=({'Creator':'nODD FCAL50','CreationDate':None,'ModDate':None} if suffix=='pdf'else {'Creator':'nODD FCAL50','Date':None}if suffix=='svg'else None))
             if suffix=='svg':path.write_text('\n'.join(x.rstrip() for x in path.read_text().splitlines())+'\n')
             exports.append({'file':path.name,'sha256':sha(path)})
         plt.close(fig)
@@ -286,7 +393,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('analyze')
     for s in SPECIES:
-        for r in ('angular','calibration','validation'):p.add_argument(f'--{s}-{r}',type=Path,required=True)
+        for r in ('angular','calibration','validation','cut-base','cut-lower'):p.add_argument(f'--{s}-{r}',type=Path,required=True)
     p.add_argument('--protocol',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--bootstrap',type=int,default=1000);p.add_argument('--seed',type=int,default=13001202);p.set_defaults(fn=analyze)
     p=sub.add_parser('plot');p.add_argument('--summary',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.set_defaults(fn=plot)
     args=parser.parse_args();args.fn(args)

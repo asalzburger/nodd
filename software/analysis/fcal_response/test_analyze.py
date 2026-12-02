@@ -1,4 +1,8 @@
 import math
+import copy
+import hashlib
+import json
+from pathlib import Path
 import unittest
 import numpy as np
 import analyze
@@ -47,5 +51,52 @@ class FCALAnalysisTests(unittest.TestCase):
         for v in ([1.,-1.],[1.,np.nan],[np.inf]):
             with self.assertRaises(ValueError):analyze.moments(v)
         with self.assertRaises(ValueError):analyze.fixed_summary([0.,0.],[1.,1.],10)
+
+
+    def binding_fixture(self):
+        contract=json.loads((Path(__file__).resolve().parents[3]/'docs/validation/fcal50/protocol.json').read_text())
+        sample=dict(sample_role='angular',particle='electron',pdg=11,events=10000,protocol_sha256='a'*64,
+                    energy_GeV=50.,energy_definition='primary total energy',mass_GeV=.00051099895,
+                    expected_sha256='b'*64,input_seed=20261202,
+                    distributions={'abs_eta':[3.8,5.],'sign':'equal probability','phi_rad':[-math.pi,math.pi],'fixed':None})
+        digest=hashlib.sha256((json.dumps(sample,indent=2)+'\n').encode()).hexdigest()
+        receipt=dict(sample,producers_unchanged=True,libraries_unchanged=True,sample_sha256=digest,
+                     library_sha256={'g':'c'*64,'a':'d'*64},producer_sha256={str(i):'e'*64 for i in range(4)},
+                     seed=12202601,threads=12,range_cut_mm=.7,max_step_mm=5.,skip=0,
+                     command=['ddsim','--physics.list','FTFP_BERT'])
+        proof=dict(sample,sample=sample,sample_sha256=digest,auditor_matches_launch_source=True,
+                   workers=[{'events':10000}]+[{'events':0}for _ in range(11)])
+        return receipt,proof,contract
+
+    def test_exact_cohort_binding_accepts_and_rejects_wrong_policy(self):
+        r,p,c=self.binding_fixture()
+        analyze.validate_binding(r,p,c,'a'*64,'electron','angular',10000)
+        for key,value in [('seed',5),('threads',1),('range_cut_mm',.07),('skip',1),('max_step_mm',10),('sample_role','validation'),('protocol_sha256','f'*64),('libraries_unchanged',False)]:
+            changed=copy.deepcopy(r);changed[key]=value
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                analyze.validate_binding(changed,p,c,'a'*64,'electron','angular',10000)
+
+    def test_coherent_wrong_input_distribution_rejected(self):
+        r,p,c=self.binding_fixture();p['sample']['distributions']['abs_eta']=[4.,5.]
+        digest=hashlib.sha256((json.dumps(p['sample'],indent=2)+'\n').encode()).hexdigest()
+        r['sample_sha256']=p['sample_sha256']=digest
+        with self.assertRaises(ValueError):analyze.validate_binding(r,p,c,'a'*64,'electron','angular',10000)
+
+    def test_seed_collision_gate_retains_every_event(self):
+        cohorts={'a':[{'begin_event_rng_seed':1,'end_event_rng_seed':4},{'begin_event_rng_seed':2,'end_event_rng_seed':4}],
+                 'b':[{'begin_event_rng_seed':3,'end_event_rng_seed':4}]}
+        result=analyze.internal_seed_summary(cohorts)
+        self.assertEqual(result['inference_gate'],'REVIEW_REQUIRED')
+        self.assertEqual(result['cohorts']['a']['end_event_rng_seed']['repeats'],{'4':2})
+        self.assertEqual(result['cross_cohort_end_seed_intersections']['a / b']['count'],1)
+        self.assertEqual(len(cohorts['a']),2)
+
+    def test_cut_control_paired_scale_shift(self):
+        base=np.array([0.,.1,.2,.7]*50);lower=base*1.1
+        q=analyze.cut_summary(base,lower,50,19)['statistics']
+        self.assertAlmostEqual(q['relative_mean_change']['value'],.1)
+        self.assertTrue(np.allclose(q['relative_mean_change']['ci95'],[.1,.1]))
+        self.assertAlmostEqual(q['lower_minus_baseline_cv']['value'],0.)
+        with self.assertRaises(ValueError):analyze.cut_summary(base,lower[:-1])
 
 if __name__=='__main__':unittest.main()

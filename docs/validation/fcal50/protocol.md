@@ -15,7 +15,10 @@ closures, supports, readout footprints and the native model's straight services.
 Place both ends at the original LAYOUT-002 body positions, abs(z)=4850–6650 mm,
 with proper Rx(pi) on the negative end. Do not import the optional historical EM
 collar, ECAL, HCAL, tracker, beam pipe or magnetic field into this body benchmark.
-No fibre packing, material or envelope tuning is authorized by the experiment.
+No fibre packing, explicit material or envelope tuning is authorized by the experiment.
+The vacuum environment also fills unmodelled voids, including open clamshell
+joints; source-style seam_air values denote geometric seam length, not actual
+air transport. Explicit insertion-gap and sensor-cartridge gas recipes remain.
 These historical FCAL placements do not establish fit to the latest LAr/HCAL.
 
 S is the complete raw Geant4 deposited energy in the sampling quartz cores,
@@ -45,7 +48,10 @@ registered; this does not assert unlimited late-neutron transport. The baseline 
 this is a production threshold, not a geometric tracking cut. A prospective
 fixed-point control with200events per species at each of0.7/0.07mm, identical
 primaries and initial seeds within each cut pair, tests limited cut
-sensitivity. Report it without claiming global convergence. Check actual active
+sensitivity. Freeze paired whole-primary bootstrap estimates of lower-minus-
+baseline mean S, relative mean change and SD/mean difference (1000draws, seed
+13001302; pion uses+100), with pointwise95% intervals. Report it without claiming
+global convergence. Check actual active
 step policy and region cuts in each worker. Production must not begin until the
 protocol's source/geometry/population gates and independent review are reconciled.
 
@@ -57,7 +63,8 @@ Use identical angular vectors across species as illumination controls, without
 assuming identical shower histories. Keep all zeros and tails. Fifteen equal
 abs-eta bins and fifteen full-phi bins each contain the complete population.
 Report per-side controls; pooling is a declared statistic, not a symmetry proof.
-There is no phi folding: the square fibre lattice and two clamshell joints do
+Fifteen full-phi bins cannot resolve the0.4degree clamshell joints and establish
+no narrow-crack efficiency. There is no phi folding: the square fibre lattice and two clamshell joints do
 not have the readout's16-sector rotational symmetry. Show seam locations and
 mean S/50 beside width=sampleSD(S/50)/mean(S/50).
 
