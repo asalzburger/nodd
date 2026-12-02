@@ -11,3 +11,7 @@ All43closedstudyturns remain uniquely owned as before; current preparation is un
 ## PR153 dependency
 
 Ordinary-merge resolved PR153 source02513eac into this draft as well. Both PRs target main; merge153first, then this follow-up, without branch retargeting. This preserves the original audit and prevents another round of shared-ledger conflicts. The source153audit remains byte-identical to its Nov19snapshot; its four historical observations add46,612,051tokens once. Current integration counters remain unobserved.
+
+## Draft publication and validation
+
+Created draftPR161 directly againstmain at source5fa38a1a. Merge153first, then161; both targetmain. Add own project/interaction references after number assignment. Final combined validators pass:119tasks/56documents/24reviews,334pairedsessions,138priorledgers,669uniqueturns/3,867,056,716observedtokens,665dated/4originalauditundated. CompletePagespreview builds. Eleven reviewed scientific trees match216b3d6f; whitespacepasses. Newhistory554blobs,largest1,740,614BvectorPDF;noROOT/NPZ/NPY/XML.GZpayloadpaths. Existingpublications/plots and sourcequalifications preserved. HostedCI runs afterfinalmetadata push; draft status and scientificsign-off states are unchanged.
