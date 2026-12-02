@@ -25,3 +25,7 @@ Second annotatedPNG/SVG/PDF, compact named label/dimension/source JSON, generato
 Exact current client/thread/model/turn counters are unavailable. Usage is empty and unknown, not zero. No private client archive was read; global observed project totals are not attributed to this task.
 
 Closeout: all project/software/session/interaction validators, token preview and session summary pass (113tasks/56documents/24reviews,310sessions,69components and127PRledgers). Final PNG/card/footer layout inspected. Current task usage remains unobserved. Geometry/first-plot source guard and whitespace checks pass. Only compact plots, label metadata and curated records are added; no event or native data.
+
+## 2026-12-02 accounting correction
+
+Recovered 1 finalized, disjoint turn(s), 3,875,735 observed input+output tokens, from selected usage-only parent/child inventories. Exact visible requests/results and recorded parent assignments establish the bounded owner; parent counters are separate from child streams. Earlier unavailable-counter statements describe the original capture. Models/versions, other-device history and current readiness usage remain unknown. No new simulation or scientific approval. Evidence: `logs/usage/USAGE-2026-12-02-calorimeter-parent-recovery.json`, `logs/usage/USAGE-2026-12-02-calorimeter-child-recovery.json` and this PR’s allowlisted `interactions/pr-0157/turns/` snapshots.

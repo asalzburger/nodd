@@ -23,3 +23,7 @@ New docs/layouts/LAYOUT-002-HCAL-compact-proposal.json and PNG/SVG/PDF; opt-in p
 Exact client version/thread/model/turn counters are unavailable. Usage remains empty and unobserved, not zero. No private client archives read; historical project totals are not this drawing's usage.
 
 Closeout: all project/software/session/interaction validators and token preview/summary pass;113tasks/56documents/24reviews,309sessions,69components and127PRledgers. Source-diff guard confirms unchanged detector/native/transport code and retained current PNGs. New artifacts are compact (PNG263250B,SVG60946B,PDF152331B); no event/native data added. Whitespace passes.
+
+## 2026-12-02 accounting correction
+
+Recovered 1 finalized, disjoint turn(s), 3,362,927 observed input+output tokens, from selected usage-only parent/child inventories. Exact visible requests/results and recorded parent assignments establish the bounded owner; parent counters are separate from child streams. Earlier unavailable-counter statements describe the original capture. Models/versions, other-device history and current readiness usage remain unknown. No new simulation or scientific approval. Evidence: `logs/usage/USAGE-2026-12-02-calorimeter-parent-recovery.json`, `logs/usage/USAGE-2026-12-02-calorimeter-child-recovery.json` and this PR’s allowlisted `interactions/pr-0157/turns/` snapshots.
