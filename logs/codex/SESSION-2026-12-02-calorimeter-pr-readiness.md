@@ -111,3 +111,7 @@ Recovered **304,253,634input +1,018,130output =305,271,764observedtokens** in43u
 Separate assessments are retained beside this record. All targeted science checks pass and no material scientific blocker was found for these prototype/evidence deliverables. PR155dirtyhistoricalexecution remains qualified through exactsource/artifact/exportequivalence rather than relabelled as a cleanheadnative run. No geometry/statisticalproducer/figure change, newtransport, baseline adoption of compactproposals or engineeringapproval is inferred. The broad28-testprojectrecord suite and7policy tests pass; directsession/interaction/project/software/token validators and completePagespreview are run for integratedheads.
 
 The recoveredobservations automatically supply dated, numberedworklabels through the existingtokenbuilder. MainPagespublish after merges; PRbuilds are previews. Preparation does not alter the still-open tokenchartPR160.
+
+## Hosted accounting correction
+
+Initial PR156 token-site run46869229405 failed because the refreshed PR155 ledger for the shared sector-drawing session was present only locally and omitted from the staged accounting commit. Commit57fcaab7 retains that exact derived refresh; it is propagated into PR157. No counters, ownership or science changes. All task worktrees were then inspected for uncommitted files and all interaction validators passed; final hosted checks are monitored separately.
