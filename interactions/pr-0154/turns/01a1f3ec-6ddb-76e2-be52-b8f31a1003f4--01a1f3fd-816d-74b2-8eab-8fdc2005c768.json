@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "thread_id": "01a1f3ec-6ddb-76e2-be52-b8f31a1003f4",
+  "turn_id": "01a1f3fd-816d-74b2-8eab-8fdc2005c768",
+  "status": "completed",
+  "started_at": 1795094839,
+  "completed_at": 1795094982,
+  "token_accounts": [
+    "SESSION-2026-11-19-ecal50gev-central"
+  ],
+  "source": "Codex app read_thread; exact recorded thread/turn match",
+  "messages": [
+    {
+      "id": "msg_0cb49e0ffadc6b57016afef9c1c27887d2873eb70bc17a88ac",
+      "role": "assistant",
+      "phase": "final_answer",
+      "text": "Completed `ECAL50-CaloTech-reproduce-direction` against protocol/source commit `a20ae153d7cf70c9b593df16f390edbfd7a11760`.\n\nOnly owned file added:\n\n[central_direction.py]([redacted]\n\nNo commits, native imports, simulation, dependency changes, or other file writes.\n\nActual checks passed:\n\n- CLI at η=0.1, φ=0.7°: **44/48 layers**, full-thickness intersections, total silicon path **22.11174190403358 mm**.\n- Minimum tangential clearance: **16.797941829260107 mm**.\n- Minimum crossed-window clearance: **1.049850622339477 mm**.\n- Missing layers: **18, 19, 22, 23**.\n- CLI at φ=0°: **22/48 layers**.\n- Optional 0…8° scan at 0.0001° spacing: optimum geometry criterion at **0.7020°**, minimum tangential midplane clearance **16.860433665154936 mm**.\n- Mismatched compact rejected; syntax and new-file whitespace checks pass.\n\nReproduce after copying into the central worktree:\n\n```sh\npython3 -B software/analysis/lar_response/central_direction.py \\\n  --compact ../nodd-ecal10k/build/ecal-staggering/production-input/detector.xml \\\n  --eta 0.1 --phi-deg 0.7 \\\n  --output build/ecal50gev/direction-reproduced.json\n```\n\nAdd `--scan` for the predeclared geometry scan. Output overwrite is rejected. Exact compact and three geometry-source SHA-256 identities are checked; the output records its source/script identities and all per-layer intersections. This remains analytical geometry evidence, not a native-navigation check or shower-response optimum.",
+      "redacted": "yes"
+    }
+  ],
+  "native_tools": [
+    {
+      "name": "commandExecution",
+      "calls": 5,
+      "failures": 0
+    },
+    {
+      "name": "fileChange",
+      "calls": 2,
+      "failures": 0
+    },
+    {
+      "name": "subAgentActivity",
+      "calls": 1,
+      "failures": 0
+    }
+  ],
+  "subagents": [
+    {
+      "thread_id": "01a1f33b-304a-7a21-85ad-5ba46f5ede6b",
+      "name": "/root",
+      "activity": "interacted"
+    }
+  ],
+  "limitations": [
+    "Only userMessage and agentMessage text retained; reasoning, tool arguments/results and private state excluded.",
+    "Conservative path, credential, email and URL redaction is not a privacy guarantee; review retained text.",
+    "Exposed operation counts are per retained turn; journal counts can describe the same invocations and must not be added."
+  ],
+  "parent_thread_id": "01a1f33b-304a-7a21-85ad-5ba46f5ede6b"
+}

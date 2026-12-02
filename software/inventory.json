@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-20",
+  "updated": "2026-11-25",
   "source_revision": "4497737721d35df1e8971d5d01e8a5727def14aa",
   "components": [
     {
@@ -621,10 +621,10 @@
       "id": "CHECK-CALO",
       "name": "Calorimeter hardware, layouts and audit controls",
       "category": "cross-validation",
-      "usage": "source audit; readout; absorber; LAr; Si-W wedge navigation; HCAL; FCAL; overlaps; 100-electron ECAL startup/transport timing; compressed EDM4hep output size; opt-in reusable LAr period mothers; DDG4 map/first-event initialization timing; native touchable and leaf correspondence; matched material rays; maintained LAYOUT-002 reusable inclined-period default; vector drawing of tested staggered Si-W module and sampling geometry; LAr gap envelope and channel-service screening; pinned-source LAr old/new service-routing RZ drawings; native DD4hep/ROOT XY sector-gap and sensitive-path comparison; restored 1.8mm Pb LAr native sector comparison at identical XY zoom coordinates; opt-in compact LAr hadron-depth prototype; preserved relative barrel radii/inclination; cold-board repacking and explicit service bend radii; native sampling/wall/service X0 split and actual electrode-period phase scans; explicit restored1.8mmPb larger-annulus variant with normalized radial compartment mapping and unchanged strict-default/endcap regression; human-selected restored LAr EM working baseline, default tracker+ECAL composition and current source-derived RZ context; opt-in400mm warm-envelope LAr gap with guarded pre-end side-egress and annular mixed-bundle reservations",
+      "usage": "source audit; readout; absorber; LAr; Si-W wedge navigation; HCAL; FCAL; overlaps; 100-electron ECAL startup/transport timing; compressed EDM4hep output size; opt-in reusable LAr period mothers; DDG4 map/first-event initialization timing; native touchable and leaf correspondence; matched material rays; maintained LAYOUT-002 reusable inclined-period default; vector drawing of tested staggered Si-W module and sampling geometry; LAr gap envelope and channel-service screening; pinned-source LAr old/new service-routing RZ drawings; native DD4hep/ROOT XY sector-gap and sensitive-path comparison; restored 1.8mm Pb LAr native sector comparison at identical XY zoom coordinates; opt-in compact LAr hadron-depth prototype; preserved relative barrel radii/inclination; cold-board repacking and explicit service bend radii; native sampling/wall/service X0 split and actual electrode-period phase scans; explicit restored1.8mmPb larger-annulus variant with normalized radial compartment mapping and unchanged strict-default/endcap regression; human-selected restored LAr EM working baseline, default tracker+ECAL composition and current source-derived RZ context; opt-in400mm warm-envelope LAr gap with guarded pre-end side-egress and annular mixed-bundle reservations Additional retained independent control: source audit; readout; absorber; LAr; Si-W wedge navigation; HCAL; FCAL; overlaps; 100-electron ECAL startup/transport timing; compressed EDM4hep output size; opt-in reusable LAr period mothers; DDG4 map/first-event initialization timing; native touchable and leaf correspondence; matched material rays; maintained LAYOUT-002 reusable inclined-period default; vector drawing of tested staggered Si-W module and sampling geometry; LAr gap envelope and channel-service screening; pinned-source LAr old/new service-routing RZ drawings; material-preserving mitered CutTube steel/N2 routing; passive Geant4 step audit; unchanged ECAL occupancy diagnostics; native DD4hep/ROOT XY sector-gap and sensitive-path comparison",
       "integration": "Local Python/C++ source in nODD; no external submodule installation for this code.",
       "version": "DRAFT / PROTOTYPE; standalone factories and campaign evidence remain separate from production acceptance.",
-      "installation": "Model/export controls use standard library where documented; native CMake projects use existing DD4hep/ROOT. Figures may need Matplotlib. Issue131 uses software/env/run.sh with existing DDG4/EDM4hep/podio/ROOT; run and readback recipes are recorded with the benchmark. LAr placement investigation: standalone exporters --real-periods; placement_probe.py and placement_smoke.py through software/env/run.sh, placement_report.py for bound evidence. Maintained LAr hierarchy: tools/calorimeter_baselines/export.py --layout LAYOUT-002 selects real periods with local services; standalone exports remain legacy controls. Drawing: python3 -B tools/calorimeter_hardware/draw_staggered_siw.py --repo HISTORICAL_SOURCE_WORKTREE --output build/staggered-siw-drawing; see pinned-source recipe. Optional PNG renderer: pre-existing librsvg rsvg-convert 2.62.3, not installed by this task. Gap screen: python3 -B tools/lar_calorimeter/gap_screen.py --output build/lar-gap-options/screen.json; optional --figure requires existing Matplotlib. No native dependency activation. Routing RZ: existing Matplotlib/NumPy Python runs tools/lar_calorimeter/draw_routing_rz.py --source-revision 21d2f01f99156034f7a80257fa642f1c2a4d9548 --output build/lar-routing-rz; reads committed Git blobs, no native runtime. Native sector slices: maintained barrel exports with real-wedges/real-periods and services, build current prototype factories, run sector_slice_native.py through software/env/run.sh; draw_sector_comparison.py adds vector annotations to native rasters. Inline C++ is compiled by existing ROOT Cling; PNG writing uses standard-library zlib. No new dependency installation. Updated comparison: sector_slice_native.py --geometry-revision FULL_SHA --zoom-bounds X0 X1 Y0 Y1 [--library-sha256 SHA]; draw_restored_sector_comparison.py --slices DIR --output DIR. Same existing ROOT/DD4hep and librsvg runtime; SVG/PNG/PDF exports. Compact candidate: python3 -B tools/lar_calorimeter/compact_prototype.py --output build/lar-compact/model; builds existing isolated factories including Components_nODDLArBarrelPrototype/Components_nODDLArEndcapPrototype catalogs. No default layout or shared runtime change. Restored variant: compact_prototype.py --spec tools/lar_calorimeter/restored-sampling.json --output build/lar-restored/model; same isolated factories and native audits. No maintained geometry change. Selected EM baseline (2026-11-18): calorimeter_baselines/export.py without --layout or with LAYOUT-002 invokes the explicit restored-sampling builder/specification; LAYOUT-001 remains comparison. calorimeter_baselines/layout.py captures actual selected envelopes and verified tracker context, then emits standard-library SVG; existing librsvg renders PNG. Earlier opt-in/default statements describe historical controls. Gap400 prototype: compact_prototype.py --spec tools/lar_calorimeter/gap400-prototype.json --output build/lar-gap400/model; default front-S-bend validator retained. draw_gap400.py captures actual ECAL envelopes plus conditional unconstructed routes/collar conflict; no new dependencies.",
+      "installation": "Model/export controls use standard library where documented; native CMake projects use existing DD4hep/ROOT. Figures may need Matplotlib. Issue131 uses software/env/run.sh with existing DDG4/EDM4hep/podio/ROOT; run and readback recipes are recorded with the benchmark. LAr placement investigation: standalone exporters --real-periods; placement_probe.py and placement_smoke.py through software/env/run.sh, placement_report.py for bound evidence. Maintained LAr hierarchy: tools/calorimeter_baselines/export.py --layout LAYOUT-002 selects real periods with local services; standalone exports remain legacy controls. Drawing: python3 -B tools/calorimeter_hardware/draw_staggered_siw.py --repo HISTORICAL_SOURCE_WORKTREE --output build/staggered-siw-drawing; see pinned-source recipe. Optional PNG renderer: pre-existing librsvg rsvg-convert 2.62.3, not installed by this task. Gap screen: python3 -B tools/lar_calorimeter/gap_screen.py --output build/lar-gap-options/screen.json; optional --figure requires existing Matplotlib. No native dependency activation. Routing RZ: existing Matplotlib/NumPy Python runs tools/lar_calorimeter/draw_routing_rz.py --source-revision 21d2f01f99156034f7a80257fa642f1c2a4d9548 --output build/lar-routing-rz; reads committed Git blobs, no native runtime. Native sector slices: maintained barrel exports with real-wedges/real-periods and services, build current prototype factories, run sector_slice_native.py through software/env/run.sh; draw_sector_comparison.py adds vector annotations to native rasters. Inline C++ is compiled by existing ROOT Cling; PNG writing uses standard-library zlib. No new dependency installation. Updated comparison: sector_slice_native.py --geometry-revision FULL_SHA --zoom-bounds X0 X1 Y0 Y1 [--library-sha256 SHA]; draw_restored_sector_comparison.py --slices DIR --output DIR. Same existing ROOT/DD4hep and librsvg runtime; SVG/PNG/PDF exports. Compact candidate: python3 -B tools/lar_calorimeter/compact_prototype.py --output build/lar-compact/model; builds existing isolated factories including Components_nODDLArBarrelPrototype/Components_nODDLArEndcapPrototype catalogs. No default layout or shared runtime change. Restored variant: compact_prototype.py --spec tools/lar_calorimeter/restored-sampling.json --output build/lar-restored/model; same isolated factories and native audits. No maintained geometry change. Selected EM baseline (2026-11-18): calorimeter_baselines/export.py without --layout or with LAYOUT-002 invokes the explicit restored-sampling builder/specification; LAYOUT-001 remains comparison. calorimeter_baselines/layout.py captures actual selected envelopes and verified tracker context, then emits standard-library SVG; existing librsvg renders PNG. Earlier opt-in/default statements describe historical controls. Gap400 prototype: compact_prototype.py --spec tools/lar_calorimeter/gap400-prototype.json --output build/lar-gap400/model; default front-S-bend validator retained. draw_gap400.py captures actual ECAL envelopes plus conditional unconstructed routes/collar conflict; no new dependencies. Additional retained independent control: Model/export controls use standard library where documented; native CMake projects use existing DD4hep/ROOT. Figures may need Matplotlib. Issue131 uses software/env/run.sh with existing DDG4/EDM4hep/podio/ROOT; run and readback recipes are recorded with the benchmark. LAr placement investigation: standalone exporters --real-periods; placement_probe.py and placement_smoke.py through software/env/run.sh, placement_report.py for bound evidence. Maintained LAr hierarchy: tools/calorimeter_baselines/export.py --layout LAYOUT-002 selects real periods with local services; standalone exports remain legacy controls. Drawing: python3 -B tools/calorimeter_hardware/draw_staggered_siw.py --repo HISTORICAL_SOURCE_WORKTREE --output build/staggered-siw-drawing; see pinned-source recipe. Optional PNG renderer: pre-existing librsvg rsvg-convert 2.62.3, not installed by this task. Gap screen: python3 -B tools/lar_calorimeter/gap_screen.py --output build/lar-gap-options/screen.json; optional --figure requires existing Matplotlib. No native dependency activation. Routing RZ: existing Matplotlib/NumPy Python runs tools/lar_calorimeter/draw_routing_rz.py --source-revision 21d2f01f99156034f7a80257fa642f1c2a4d9548 --output build/lar-routing-rz; reads committed Git blobs, no native runtime. Isolated routing: CMake source prototypes/lar_routing, target Components_nODDLArRoutingPrototype, existing DDG4/Geant4 and explicitly found preinstalled nlohmann_json3.12.0. Export routing.py --variant old|new; native/readback/context tools under tools/lar_calorimeter; no production CMake/default change. Native sector slices: maintained barrel exports with real-wedges/real-periods and services, build current prototype factories, run sector_slice_native.py through software/env/run.sh; draw_sector_comparison.py adds vector annotations to native rasters. Inline C++ is compiled by existing ROOT Cling; PNG writing uses standard-library zlib. No new dependency installation.",
       "paths": [
         "tools/calorimeter_audit",
         "tools/calorimeter_hardware",
@@ -636,7 +636,8 @@
         "tools/lar_calorimeter",
         "tools/siw_services",
         "prototypes/calorimeter",
-        "prototypes/hcal_readout"
+        "prototypes/hcal_readout",
+        "prototypes/lar_routing"
       ],
       "evidence": [
         "tools/calorimeter_baselines/README.md",
@@ -656,7 +657,8 @@
         "docs/design/inputs/ECAL-baseline-selection-2026-11-18.md",
         "docs/validation/lar-em-baseline/README.md",
         "docs/design/inputs/DES-032-gap400-prototype.md",
-        "docs/validation/lar-gap400/README.md"
+        "docs/validation/lar-gap400/README.md",
+        "docs/validation/lar-routing-dd4hep/README.md"
       ],
       "prs": [
         "https://github.com/asalzburger/nodd/pull/81",
@@ -1062,10 +1064,10 @@
       "id": "INF-RECORDS",
       "name": "Project, session and interaction validators; resource site",
       "category": "infrastructure",
-      "usage": "JSON validation; evidence references; usage ownership; offline site build",
+      "usage": "JSON validation; evidence references; usage ownership; interaction word/participant statistics; human/agent conversation colors; offline site build",
       "integration": "Local standard-library Python source; browser site uses local JavaScript, no external chart library.",
       "version": "Python requirements documented by family; Node needed only for JavaScript tests. Node installation not established here.",
-      "installation": "Run documented validators/unittest; node tools/token_usage/test_app.js and test_interactions.js test the site; build output stays ignored.",
+      "installation": "Run documented validators/unittest; node tools/token_usage/test_app.js and test_interactions.js test the site; python3 -B tools/token_usage/interaction_stats.py reports retained interaction counts; build output stays ignored.",
       "paths": [
         "tools/project_records",
         "tools/session_logging",
@@ -1083,7 +1085,8 @@
         "https://github.com/asalzburger/nodd/pull/63",
         "https://github.com/asalzburger/nodd/pull/98",
         "https://github.com/asalzburger/nodd/pull/108",
-        "https://github.com/asalzburger/nodd/pull/121"
+        "https://github.com/asalzburger/nodd/pull/121",
+        "https://github.com/asalzburger/nodd/pull/159"
       ]
     },
     {
@@ -1132,15 +1135,20 @@
       "id": "INF-REPORTLAB",
       "name": "ReportLab",
       "category": "infrastructure",
-      "usage": "programmatic PDF brief generation",
-      "integration": "External local Python package used by the drawing/brief script; installer and environment not established in this inventory.",
-      "version": "Version unknown; no installation or live availability claimed.",
-      "installation": "See the importing script. Record an isolated environment and exact version before adopting a new installation recipe.",
+      "usage": "programmatic PDF briefs; source-pinned eight-page EM calorimeter evidence synthesis, vector statistical figures and schematic routing",
+      "integration": "Existing historical local ReportLab use plus preinstalled Codex bundled runtime for EM review; no shared install. New document builder is local source.",
+      "version": "EM review executed ReportLab4.4.9 in bundled Python3.12; prior historical uses remain version-unknown.",
+      "installation": "Use existing Python with ReportLab4.4.9 and pypdf6.21.4; Poppler26.05.0 renders QA. Executed preinstalled bundled runtime; recipe docs/publication/emcal-findings/README.md. No install required/performed.",
       "paths": [],
       "evidence": [
-        "tools/issue38_mechanics/drawings.py"
+        "tools/issue38_mechanics/drawings.py",
+        "docs/publication/emcal-findings/README.md",
+        "docs/publication/emcal-findings/evidence.json",
+        "docs/publication/emcal-findings/build_report.py"
       ],
-      "prs": []
+      "prs": [
+        "https://github.com/asalzburger/nodd/pull/145"
+      ]
     },
     {
       "id": "INF-TDR",
@@ -1446,12 +1454,13 @@
       "id": "ANA-LAR-RESPONSE",
       "name": "Matched LAr and Si-W raw response comparison",
       "category": "analysis",
-      "usage": "Exact matched10k electrons; complete LAr ECAL-only DDSim transport; per-worker material/cuts/step/field audits; canonical cell readback; original/staggered Si-W comparisons; joint event bootstrap and directional response distributions; serial map preinitialization; exact serial/MT cell controls; frozen input/policy guards; principal covariance; reproducible PNG/PDF/SVG; frozen old-vs-compact LAr material/compact binding; null-safe width comparisons; energy-by-region controls; envelope migration; full shared-bootstrap width/contrast covariance; geometry-derived exact native-context expectations; exploratory held-out eta-only forward gains; shared bootstrap with calibration refits; absolute energy closure and energy-by-region controls; geometry-bound calibration reuse interface; post-hoc region and endcap-shoulder distributions; saved OOF model application without refitting; fixed-energy barrel shape diagnostics; restored1.8mmPb sampling annulus three-model aggregate overlays; physical identity/statistic/axis joins and copied paired differences; fifteen-bin restored LAr/staggered Si-W raw response versus signed eta and full phi or a folded Si-W sector with periodic display margins",
+      "usage": "Exact matched10k electrons; complete LAr ECAL-only DDSim transport; per-worker material/cuts/step/field audits; canonical cell readback; original/staggered Si-W comparisons; joint event bootstrap and directional response distributions; serial map preinitialization; exact serial/MT cell controls; frozen input/policy guards; principal covariance; reproducible PNG/PDF/SVG; frozen old-vs-compact LAr material/compact binding; null-safe width comparisons; energy-by-region controls; envelope migration; full shared-bootstrap width/contrast covariance; geometry-derived exact native-context expectations; exploratory held-out eta-only forward gains; shared bootstrap with calibration refits; absolute energy closure and energy-by-region controls; geometry-bound calibration reuse interface; post-hoc region and endcap-shoulder distributions; saved OOF model application without refitting; fixed-energy barrel shape diagnostics; restored1.8mmPb sampling annulus three-model aggregate overlays; physical identity/statistic/axis joins and copied paired differences; fifteen-bin restored LAr/staggered Si-W raw response versus signed eta and full phi or a folded Si-W sector with periodic display margins; fixed-direction50GeV eta0.1 electron preparation on exact restoredLAr/staggeredSiW compacts with independent calibration/evaluation seeds; independently calibrated fixed-point active response distributions and refitted-fraction bootstrap; conditional800-to400mm warm-gap matched10k sensitivity; rigid signed root-branch translation and exhaustive native placement equivalence; fixed global common-tail threshold; fine transition bins and paired mean/width/tail bootstrap; independent sensitive-step all/successful/unassigned deposit accounting; per-cell binary32 output closure and full-population replay checks; joint84-variable saved/active width covariance; separately versioned native-catalog logical/physical alias readback with own fresh auditor/helper proof and unchanged runtime producers",
       "integration": "Local nODD Python/C++ PROTOTYPE source. Reuses existing baseline exports and verified DD4hep/Geant4/EDM4hep/podio runtime; no new external dependency or LAr charge/electronics model.",
-      "version": "PROTOTYPE; original transport327dd042/analysisab5325f3 and restored experimentec881582; runtimeDD4hep1.38/Geant411.4.3/ROOT6.40.04. Full10000-event raw and held-out controls are separate from detector acceptance.",
-      "installation": "Use software/env/run.sh; CMake source software/analysis/lar_response builds nODDLArResponseAudit. CLI transport.py prepare/run/audit and compare.py analyze/plot; recipe and scope in docs/validation/lar10k/protocol.md. compact_compare.py analyze/plot uses a frozen two-model contract, compact_controls.py checks exact serial/MT cells, compact_material_plot.py preserves native material controls. Existing NumPy/Matplotlib; no installation. Secondary compact_calibrate.py analyze/plot implements fixed five-fold forward-gain calibration and refit bootstrap; compact_public.py retains binwise evidence and principal covariance. Reuse interface apply_calibration requires compact/material identity and no truth energy. compact_diagnose.py analyze/plot rechecks frozen ledger/receipt/model/fold identities and exports raw/shape/OOF aggregate histograms; see docs/validation/lar-compact/diagnosis.md. restored_overlay.py takes six original/dense/restored paired summaries and optional paired diagnostic summaries; source identities/labels/statistics/edges checked, no new inference. PNG/PDF/SVG and source/render hashes; use docs/validation/lar-restored/reproduce.md. raw_angular.py analyze/plot reuses the exact published audited ledgers, verifies source identities, and retains 15-bin angular widths, paired bootstrap intervals and 60-variable covariance; Optional --sector-padding-percent folds all events into one complete Si-W sector and periodically extends the curve into display margins without duplicating statistical events; --sector-half-width-percent retains the earlier restricted-window recipe. Eta remains inclusive; recipe: docs/validation/ecal-raw-angular/README.md.",
+      "version": "PROTOTYPE; original transport327dd042/analysisab5325f3 and restored experimentec881582; runtimeDD4hep1.38/Geant411.4.3/ROOT6.40.04. Full10000-event raw and held-out controls are separate from detector acceptance. Additional retained independent control: PROTOTYPE; retained transport327dd042 and conditional observed10k execution2860f262; corrected audit/analyzer unchanged at e8450d75; DD4hep1.38/Geant411.4.3/ROOT6.40.04. Exact full-population replay/precision accounting separate from readout/engineering acceptance.",
+      "installation": "Use software/env/run.sh; CMake source software/analysis/lar_response builds nODDLArResponseAudit. CLI transport.py prepare/run/audit and compare.py analyze/plot; recipe and scope in docs/validation/lar10k/protocol.md. compact_compare.py analyze/plot uses a frozen two-model contract, compact_controls.py checks exact serial/MT cells, compact_material_plot.py preserves native material controls. Existing NumPy/Matplotlib; no installation. Secondary compact_calibrate.py analyze/plot implements fixed five-fold forward-gain calibration and refit bootstrap; compact_public.py retains binwise evidence and principal covariance. Reuse interface apply_calibration requires compact/material identity and no truth energy. compact_diagnose.py analyze/plot rechecks frozen ledger/receipt/model/fold identities and exports raw/shape/OOF aggregate histograms; see docs/validation/lar-compact/diagnosis.md. restored_overlay.py takes six original/dense/restored paired summaries and optional paired diagnostic summaries; source identities/labels/statistics/edges checked, no new inference. PNG/PDF/SVG and source/render hashes; use docs/validation/lar-restored/reproduce.md. raw_angular.py analyze/plot reuses the exact published audited ledgers, verifies source identities, and retains 15-bin angular widths, paired bootstrap intervals and 60-variable covariance; Optional --sector-padding-percent folds all events into one complete Si-W sector and periodically extends the curve into display margins without duplicating statistical events; --sector-half-width-percent retains the earlier restricted-window recipe. Eta remains inclusive; recipe: docs/validation/ecal-raw-angular/README.md. central_sample.py prepares fixed50GeV primaries for an independent2000-event calibration and10000-event evaluation on byte-identical retained ECAL models; prospective protocol: docs/validation/ecal50gev-central/protocol.json. central_analyze.py analyze/plot enforces fixed50GeV/eta0.1/phi0.7degree, exact native populations/geometry/protocol/independent seeds; independent calibration/evaluation bootstrap and scalar covariance, three raw/corrected distributions and corrected overlay. No new dependency. central_direction.py replays the exact source/XML-bound geometry-only reference-ray/prism clearance and optional predeclared tangential scan; no native navigator or shower-response optimization. Gap-only prototype helpers under software/analysis/lar_gap prepare/verify the frozen reference transformation, snapshot/audit native geometry and compare audited runs; prospective protocol docs/validation/lar-gap10k/protocol.md. Existing factories/audit libraries reused only after exact source/library hash checks. Observer extension: standalone CMake source software/analysis/lar_gap uses existing DD4hep/Geant4 and explicit preinstalled nlohmann_json3.12.0; StepAudit.cpp plus separate steering/driver leave original factories/segmentation/guards/transport source unchanged. Exact semantics and precision gates in docs/validation/lar-gap10k/observer-protocol.md. Full observed productions use observed_reaudit.py for separate corrected proof and observed_recompare.py for frozen statistics/plotting; exact recipe docs/validation/lar-gap10k/reproduce.md. No original receipts or producer identities are rewritten.",
       "paths": [
-        "software/analysis/lar_response"
+        "software/analysis/lar_response",
+        "software/analysis/lar_gap"
       ],
       "evidence": [
         "docs/validation/lar10k/protocol.md",
@@ -1463,11 +1472,22 @@
         "docs/validation/lar-compact/reproduce.md",
         "docs/validation/lar-compact/diagnosis.md",
         "docs/validation/lar-restored/protocol.md",
-        "docs/validation/lar-restored/reproduce.md"
+        "docs/validation/lar-restored/reproduce.md",
+        "docs/validation/ecal50gev-central/README.md",
+        "docs/validation/lar-gap10k/protocol.md",
+        "docs/validation/lar-gap10k/environment.json",
+        "docs/validation/lar-gap10k/observer-protocol.md",
+        "docs/validation/lar-gap10k/readback-addendum.md",
+        "docs/validation/lar-gap10k/reproduce.md",
+        "docs/validation/lar-gap10k/README.md",
+        "docs/validation/lar-gap10k/summary.json",
+        "docs/validation/lar-gap10k/execution.json"
       ],
       "prs": [
         "https://github.com/asalzburger/nodd/pull/140",
-        "https://github.com/asalzburger/nodd/pull/148"
+        "https://github.com/asalzburger/nodd/pull/148",
+        "https://github.com/asalzburger/nodd/pull/154",
+        "https://github.com/asalzburger/nodd/pull/144"
       ]
     },
     {
@@ -1496,13 +1516,28 @@
       "prs": [
         "https://github.com/asalzburger/nodd/pull/155"
       ]
+    },
+    {
+      "id": "EXT-NLOHMANN-JSON",
+      "name": "nlohmann JSON headers",
+      "category": "spack",
+      "usage": "Native passive Geant4 step and conversion-audit JSON records for isolated LAr routing",
+      "integration": "Pre-existing Spack ci-dependencies package; explicitly find_package(nlohmann_json) and link nlohmann_json::nlohmann_json in isolated target. No package installed or modified.",
+      "version": "Verified3.12.0 /uecyhyoptyokqdjlzb6fu3nvvamqbxm2 on2026-11-14",
+      "installation": "Use existing node environment through software/env/run.sh after acts-spack preflight/runtime verification. Header/config provider path and Spack lock metadata verified locally.",
+      "paths": [],
+      "evidence": [
+        "prototypes/lar_routing/CMakeLists.txt",
+        "docs/validation/lar-routing-dd4hep/environment.json"
+      ],
+      "prs": []
     }
   ],
   "checked_inputs": {
     ".github/workflows/balanced-tdr.yml": "ee83bb70017806c93d8b295ec412b2ff5a09920277fcef0317c0642f368aa0d2",
     ".github/workflows/tdr.yml": "27d3f227c91821f7151917644fbe567863043a30ff36e5937843008ec5e38ce4",
     ".github/workflows/token-usage.yml": "02480c1c40fb9e12566d2acedfa58a74bf40b7a0404ac70e76d5aeea0ff52ce8",
-    ".github/workflows/validation.yml": "00ac85678817bf4b25f3a908dcb2be6b1a7f384e7d019c92cd4a090b3588e29d",
+    ".github/workflows/validation.yml": "a27a8d96a9569540db797270ca33f39360958000e42c962d5a7a32b2688e84b3",
     ".gitmodules": "5f85441b511a41ed8bc20fcd6392378072fbdb8c8baf7bc4e629e30031062165",
     "CMakeLists.txt": "48072b61a7a639418b153c16e60dddcba65190dbef686fbcacadf7ed2cc5165e",
     "Makefile": "17c4d9f1ad84ffcd247d45d202e54fee08aeccf04f5350b2fabfe56ea092b84b",
@@ -1510,6 +1545,7 @@
     "prototypes/calorimeter/CMakeLists.txt": "4d1898dd64b3a2346af1ac93924639d6348cbf439cabb1161f5b429f1b689099",
     "prototypes/hcal_readout/CMakeLists.txt": "68f4251b4ae9abf86fb2b1e412e5619a0858af6dd6e60277743a681861bc96a5",
     "prototypes/hcal_response/CMakeLists.txt": "b7d9d606b76829e9663507a9909481304e529a91e81bec632e47199132233794",
+    "prototypes/lar_routing/CMakeLists.txt": "82fca8d7fbe02533af1dd3871c1585d9652bf8aff659fbbabc966d068e80b481",
     "prototypes/long_strip_barrel/CMakeLists.txt": "40d5cb05f7876e193ded6c52111184fe6d826574e0ac660db5dd7a137adfdc91",
     "prototypes/long_strip_endcap/CMakeLists.txt": "b05aec3118e37588133fb88fe12ab1f0c3cfabd69e449f07d91b2294cff63764",
     "prototypes/short_strip_barrel/CMakeLists.txt": "479f3c07069c82a4627e4ebfe2e9f90cacb7f03d6bda7017f1e572d62cb4ce2b",
@@ -1519,6 +1555,7 @@
     "skills/acts-spack/scripts/smoke/CMakeLists.txt": "38e1e00161ae6ee94358fc992c78352e0b5c91b2c5534a56c4ce9e2f9412c2f5",
     "software/Makefile": "d0c2d3ad1b13c83a5cc6f840e3be0b77c75c5a4fb4b297735ec605ab6ead1876",
     "software/analysis/hcal_response/CMakeLists.txt": "d04bf429fd25e0469eed034ef06ef8e73ea12e2216b9837ec7f8265cd630879c",
+    "software/analysis/lar_gap/CMakeLists.txt": "a650058d4282e21e01068fe79074ebb01d5e54baa5a81e9f62ede2ca2d44e574",
     "software/analysis/lar_response/CMakeLists.txt": "0c619f0ed052abfb5377d1164831561ab556954bb8baa2fcb125b8216cac10ea",
     "software/analysis/requirements-unrooted.in": "03a857d682f7489c3b70236679d4c170a3830f3be56b87c13b5b2571e816616e",
     "software/analysis/requirements-unrooted.txt": "c894a106f48600616ba6392acc625cc1658452675b7113bee3d2a9b434d79af5",
