@@ -1,0 +1,9 @@
+# Resolve PR153 merge conflicts
+
+User request, 2026-12-02: “Ok, those are merged, can you resolve the #153 merge conflicts, and we go on ?”
+
+Starting source c55d416da26ce02e8f5e6886c19b49425f9eaeb1 was clean. Merge current main0c89e72e9d3837bcc5b39116048d265bf21afdd6 with an ordinary merge. Conflicts affect only interactions/pr-0147.json through pr-0151.json: an older accounting branch has newer public snapshots and branch-only journal references, while main contains canonical journals and additional explicit specialist/tool provenance. Preserve the union of curated records by stable identity, refresh public comments/reviews through the connector and regenerate derived references against current canonical records. Retain frozen branch-journal snapshots as historical references; canonical owners take precedence and only canonical counters contribute.
+
+The dated PR133–151 audit and all historical counters are unchanged. Combined accounting is629uniqueobservedturns/3,570,598,199tokens. Four original audit observations have no exact closed-date inventory in the token timeline and remain undated; no dates or counters are inferred. Current conflict-resolution usage remains unknown. The 19interaction,23session-logging and28token-site tests plus bothNode suites pass. Required validators, historical ledger-retention check and fullPagespreview are run before publication. No geometry, simulation, source pin, scientific tracking or design-approval change is introduced by this conflict resolution.
+
+GitHub confirms PR152 reachedmain, but PR154–157 were merged after it into already merged stack branches; their changes remain absent frommain. A separate direct-to-main calorimeter integration follow-up is prepared from the reviewed final stack so the original studies and accounting can reachmain without changing this infrastructure audit’s scope. This preparation does not merge either PR.

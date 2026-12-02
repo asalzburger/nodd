@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "thread_id": "01a1f3ee-d833-7343-9740-c2791d06ffd8",
+  "turn_id": "01a1f3ee-d9d3-7b21-9683-f807bc1b0d55",
+  "status": "completed",
+  "started_at": 1795093879,
+  "completed_at": 1795094232,
+  "token_accounts": [
+    "SESSION-2026-11-19-ecal50gev-central"
+  ],
+  "source": "Codex app read_thread; exact recorded thread/turn match",
+  "messages": [
+    {
+      "id": "msg_0eb3daf17817159a016afef6d21c4887d2b6881cac591df260",
+      "role": "assistant",
+      "phase": "final_answer",
+      "text": "`ECAL50-SoftEng-analysis` completed at source `077696b4da7556a31ad02d656dfa3c0141b07543`. No commits or simulation.\n\nFiles ready to copy from `[redacted]`:\n\n- `central_analyze.py` — SHA256 `2bc8e574e5b1b48c52975b03ae69835bbf6d1c9ca3fc8103bd604046a31e64ac`\n- `test_central_analyze.py` — SHA256 `492f478ce2e149b16454e06c6a4baebe6e7f9d58a57149dd389f6f5cb0f96a4e`\n\nCommands:\n\n```sh\npython -B software/analysis/lar_response/central_analyze.py analyze \\\n  --runs build/ecal50gev --output build/ecal50gev/analysis\npython -B software/analysis/lar_response/central_analyze.py plot \\\n  --summary build/ecal50gev/analysis/summary.json \\\n  --output build/ecal50gev/figures\n```\n\nDefault bootstrap: 1,000 replicas, seed **5019001**. `--output` for analysis must be a fresh directory. The protocol defaults to `docs/validation/ecal50gev-central/protocol.json`.\n\nImplemented exact population, direction, geometry, stream, native-worker and protocol-hash guards; independent calibration/evaluation and detector bootstraps; held-out correction without recentering; all-event histogram counts/flows, scalar intervals, covariance and contrasts. Outputs two figures in PNG/PDF/SVG plus render hashes: a 2×3 distribution grid and corrected-response overlay.\n\n**Validation:** seven tests pass; whitespace check passes. Summary-only synthetic plotting smoke test rendered successfully and was inspected. New frozen input manifests and historical native audit field shapes are compatible. No real-data result is claimed.\n\nThe correction is explicitly an **effective visible response fraction**, including losses, and preserves SD/mean.",
+      "redacted": "yes"
+    }
+  ],
+  "native_tools": [
+    {
+      "name": "commandExecution",
+      "calls": 9,
+      "failures": 0
+    },
+    {
+      "name": "subAgentActivity",
+      "calls": 3,
+      "failures": 0
+    },
+    {
+      "name": "fileChange",
+      "calls": 5,
+      "failures": 0
+    },
+    {
+      "name": "imageView",
+      "calls": 2,
+      "failures": 0
+    }
+  ],
+  "subagents": [],
+  "limitations": [
+    "Only userMessage and agentMessage text retained; reasoning, tool arguments/results and private state excluded.",
+    "Conservative path, credential, email and URL redaction is not a privacy guarantee; review retained text.",
+    "Exposed operation counts are per retained turn; journal counts can describe the same invocations and must not be added.",
+    "Subagent relationship entries retain only direct children verified by the usage-only recovery metadata. Peer, parent and self collaboration activity is retained in native operation counts and is not treated as child-spawn evidence."
+  ],
+  "parent_thread_id": "01a1f33b-304a-7a21-85ad-5ba46f5ede6b"
+}
