@@ -38,6 +38,8 @@ jobs:
           python -B software/analysis/hcal_response/analyze.py plot --summary docs/validation/hcal50/summary.json --output build/hcal50-replay
           python -B software/analysis/hcal_response/analyze.py plot --summary docs/validation/hcal50-edge/angular-summary.json --output build/hcal50-edge-replay/angular
           python -B software/analysis/hcal_response/replot_fixed.py --summary docs/validation/hcal50-edge/fixed-summary.json --output build/hcal50-edge-replay/fixed
+      - name: Check conditional LAr gap and complete-deposit readback controls
+        run: python -B -m unittest discover -s software/analysis/lar_gap -p 'test_*.py' -v
       - name: Replot the retained Geant4 tracker material profiles
         run: >-
           python -B software/analysis/material_profiles/plot_profiles.py

@@ -68,7 +68,8 @@ the current baseline dimensions. In particular, their rear FCAL handoff precedes
 the new HCAL back and needs redesign/validation before integration.
 
 
-**Alternative DRAFT / PROTOTYPE · updated 2026-11-13.** The tracker and conditional inner magnet are shared with 01. The LAr component envelopes remain pinned to their independent proposal; DES039 adds a common forward body and a short EM collar.
+**Historical ECAL selection · DRAFT / PROTOTYPE · recorded 2026-11-17.**
+[Human review direction and selection record](../design/inputs/ECAL-baseline-selection-2026-11-17.md) chose ALLEGRO-style LAr with a 400 mm warm gap before the restored 2026-11-18 selection above. Its warm endcaps occupy abs(z)=4500-5460 mm. The full-layout figure and component table below retain the independently validated 800 mm integration control (4900-5860 mm), including the old collar proposal; they do not establish a fit for the new selected design. The tracker and conditional inner magnet are shared with 01. The LAr component envelopes remain pinned to their independent proposal; DES039 adds a common forward body and a short EM collar.
 
 ![LAYOUT-002 with common forward body and short EM collar](figures/LAYOUT-002-DES043-rz.png)
 
@@ -96,9 +97,9 @@ The current tracker overlay is extracted from the maintained DES043 combined DD4
 
 [PR110 — short-strip integration, open for merge preparation](https://github.com/asalzburger/nodd/pull/110) retains fixed implementation source `d6c4d0d`, full native/payload/ACTS checks and the published TDR receipt. Human review/merge and engineering qualification are distinct.
 
-## Restored working baseline
+## Historical original integration and gap-response studies
 
-The [baseline selector](../../tools/calorimeter_baselines/README.md) exports the maintained tracker with this option’s ECAL barrel and endcaps. [Integration and remaining review gates](../design/inputs/ECAL-baseline-integration-2026-11-04.md) distinguish runnable geometry, the shared HCAL/FCAL design stages and initial EDM4hep I/O.
+The original selector exported the maintained tracker with the source-era LAr geometry described in this historical section. The [current baseline selector](../../tools/calorimeter_baselines/README.md) exports the restored 2026-11-18 geometry described at the top of this page. [Integration and remaining review gates](../design/inputs/ECAL-baseline-integration-2026-11-04.md) distinguish runnable geometry, the shared HCAL/FCAL design stages and initial EDM4hep I/O.
 
 The LAr DD4hep hierarchy uses one reusable barrel period and three turbine
 period templates, with the existing physical leaves, material definitions and
@@ -115,3 +116,8 @@ candidate has a narrower inclusive raw distribution in that sample, with a
 remaining broad barrel/endcap transition. This is prototype characterization;
 charge collection, noise, digitization, calibrated resolution and engineering
 qualification remain open.
+
+The separate [conditional gap response study](../validation/lar-gap10k/README.md)
+tests a rigid 400 mm inward endcap translation against the maintained 800 mm
+warm gap with the same 10,000 primaries, material and local readout. This is an
+isolated ECAL sensitivity study. The 2026-11-17 decision selected that 400 mm target at the time; the 2026-11-18 restored selection supersedes it. This historical full-layout drawing retains the source-era 800 mm integration control. The current maintained exporter uses the restored 1000 mm-gap baseline; its separate 400 mm-gap prototype remains opt-in, with external services and forward/collar interfaces unqualified.

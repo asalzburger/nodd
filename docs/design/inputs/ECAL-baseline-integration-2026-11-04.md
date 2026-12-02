@@ -7,6 +7,10 @@
   This authorizes the bounded integration; engineering sign-off remains open.
 - Governing designs: DES025, DES030–034, DES039 and DES043; ADR008–011.
 
+## Later baseline selection
+
+[Human review direction on 2026-11-17](ECAL-baseline-selection-2026-11-17.md) selected ALLEGRO-style LAr with a 400 mm warm gap at that time. The [2026-11-18 restored LAr selection](ECAL-baseline-selection-2026-11-18.md) supersedes it and governs the current maintained export, with a 1000 mm warm gap; the later 400 mm-gap prototype remains opt-in. The executable-package descriptions below preserve their original source dimensions as historical integration controls. Neither gap selection supplies connected-service/collar fit or engineering acceptance.
+
 ## Baseline contract
 
 **NODD DESIGN CHOICE:** retain LAYOUT-001 (Si–W) and LAYOUT-002 (LAr) as

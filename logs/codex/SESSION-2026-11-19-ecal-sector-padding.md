@@ -69,3 +69,7 @@ write limitation required the established authenticated CLI fallback for the
 PRdescription. Connector readback confirms the new description/head and draft
 status; no comments in the captured snapshot.303session records validate.
 Exact task token totals remain unknown; historical owners are unchanged.
+
+## 2026-12-02 accounting correction
+
+Recovered 1 finalized, disjoint turn(s), 1,808,140 observed input+output tokens, from selected usage-only parent/child inventories. Exact visible requests/results and recorded parent assignments establish the bounded owner; parent counters are separate from child streams. Earlier unavailable-counter statements describe the original capture. Models/versions, other-device history and current readiness usage remain unknown. No new simulation or scientific approval. Evidence: `logs/usage/USAGE-2026-12-02-calorimeter-parent-recovery.json`, `logs/usage/USAGE-2026-12-02-calorimeter-child-recovery.json` and this PR’s allowlisted `interactions/pr-0152/turns/` snapshots.

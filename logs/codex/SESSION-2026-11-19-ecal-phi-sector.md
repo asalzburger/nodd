@@ -71,3 +71,7 @@ the already established standing publication instruction. Connector readback
 confirms the updated description, new head and draft status; no comments in the
 recorded snapshot.302session records validate. Current task input/output totals
 remain unknown, and historical totals are not allocated to this follow-up.
+
+## 2026-12-02 accounting correction
+
+Recovered 1 finalized, disjoint turn(s), 2,415,646 observed input+output tokens, from selected usage-only parent/child inventories. Exact visible requests/results and recorded parent assignments establish the bounded owner; parent counters are separate from child streams. Earlier unavailable-counter statements describe the original capture. Models/versions, other-device history and current readiness usage remain unknown. No new simulation or scientific approval. Evidence: `logs/usage/USAGE-2026-12-02-calorimeter-parent-recovery.json`, `logs/usage/USAGE-2026-12-02-calorimeter-child-recovery.json` and this PR’s allowlisted `interactions/pr-0152/turns/` snapshots.
