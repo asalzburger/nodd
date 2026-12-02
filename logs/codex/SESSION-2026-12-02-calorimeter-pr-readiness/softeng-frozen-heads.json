@@ -1,0 +1,85 @@
+{
+  "assignment": "CALREADY-20261202-SoftEng",
+  "mode": "read-only; temporary detached review worktrees only",
+  "reviewed_heads": {
+    "152": "077696b4da7556a31ad02d656dfa3c0141b07543",
+    "154": "adf5e6ceee27bffd0f30ddbc3cec2ed0377652d0",
+    "155": "a916bae18d5460a7c42dcfa0c0faccf33ac62798",
+    "156": "b91b1d7969b94cccb4e0516e1c84246f4d2e2cd0",
+    "157": "2b4b0c1661f9cab6eb08363116f334dd58a6c06f"
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "pr": 152,
+      "evidence": "Project validation run44508603864 build job135506640454, step Validate PR title and require project tracking updates; project/tracking.json absent from frozen152 diff.",
+      "required": "Add actual PR152 scientific task/evidence tracking, then rerun CI."
+    },
+    {
+      "severity": "metadata",
+      "pr": 157,
+      "evidence": "Frozen157 includes later Nov20\u201321 compact-HCAL feasibility/proposal/drawing/service-space follow-ups omitted from original PR body.",
+      "required": "Describe final scope accurately and preserve proposal-only/non-native limitations."
+    }
+  ],
+  "actual_checks": [
+    {
+      "revision": "adf5e6ce",
+      "command": "existing plotting Python -B -m unittest discover -s software/analysis/lar_response -p test_*.py -v",
+      "result": "PASS57 tests; raw_angular source and tests unchanged from frozen152"
+    },
+    {
+      "revision": "b91b1d79",
+      "command": "python3 -B -m unittest discover -s tools/hcal_response -p test_*.py -v",
+      "result": "PASS5 tests; HCAL geometry/analysis source unchanged from frozen155"
+    },
+    {
+      "revision": "b91b1d79",
+      "command": "existing plotting Python -B -m unittest discover -s software/analysis/hcal_response -p test_*.py -v",
+      "result": "PASS7 tests"
+    },
+    {
+      "revision": "b91b1d79",
+      "command": "draw_barrel_xy.generate_section plus source and render SHA256 checks",
+      "result": "PASS60steel layers/241carriers/2892core sections; exact category counts and six source hashes plus retained PNG/PDF hashes"
+    },
+    {
+      "revision": "2b4b0c16",
+      "command": "python3 -B -m unittest discover -s tools/hcal_response -p test_*.py -v",
+      "result": "PASS16tests"
+    },
+    {
+      "revision": "2b4b0c16",
+      "command": "existing plotting Python -B -m unittest discover -s software/analysis/hcal_response -p test_*.py -v",
+      "result": "PASS14tests"
+    },
+    {
+      "revision": "adf5e6ce,b91b1d79,2b4b0c16",
+      "command": "python3 -B tools/software_inventory/inventory.py check",
+      "result": "PASS;15468components/102families/53inputs/12pins;156/15769components/105families/55inputs/12pins"
+    },
+    {
+      "revision": "2b4b0c16",
+      "command": "project_records/validate.py;interactions/ledger.py validate;session_logging/session_log.py validate;token_usage/build.py validate",
+      "result": "PASS113tasks/56documents/24reviewrounds,127PRledgers,310sessions,579disjoint observed turns"
+    },
+    {
+      "revision": "all five frozen source histories relative to captured PR bases",
+      "command": "git rev-list --objects BASE..HEAD and git cat-file --batch-check",
+      "result": "No .root/.npz/.npy/.xml.gz payloads; largest blobs152182522B/154313560B/155314734B/1561394292B/1571740614B; largest two vector drawing PDFs"
+    }
+  ],
+  "integration_assessment": "Ordinary merge plan152\u2192154\u2192155\u2192156\u2192157 is appropriate and avoids competing sibling integration. main+152 has seven content-conflict paths in layouts/docs/inventory/tracking/reference/calorimeter-baselinesREADME; frozen155+154 only conflicts project/tracking. Preserve both records by stable ID and revalidate final combined source. No physics-source changes required by these checks.",
+  "environment": "Python3.14.6; existing plotting Python with NumPy2.5.4 and Matplotlib3.11.2, no dependency changes. Fontconfig cache warnings during figure-source import did not prevent checks.",
+  "limitations": [
+    "No new native compilation/DD4hep/Geant4 execution or full shower rerun.",
+    "No independent scientific/engineering approval, design sign-off or acceptance.",
+    "Post-integration source and eventual hosted CI must be validated separately.",
+    "No repository source or remote metadata modified. Exact current-agent token counters unavailable."
+  ],
+  "review_worktree_status": {
+    "/private/tmp/nodd-softeng-pr154-20261202": "clean",
+    "/private/tmp/nodd-softeng-pr156-20261202": "clean",
+    "/private/tmp/nodd-softeng-pr157-20261202": "clean"
+  }
+}
