@@ -131,3 +131,7 @@ or ready-for-review action. Source/newobject inspection confirms only code,
 compactaggregates,curatedmetadata and figures; largestnewpayloads are ordinary
 trackingmetadata/PNG files below0.32MB.304sessionrecords validate. Exacttaskinput/output
 totalsremainunknown; unrelatedhistorical usage and raw simulationfiles unchanged.
+
+## 2026-12-02 accounting correction
+
+Recovered 8 finalized, disjoint turn(s), 49,948,180 observed input+output tokens, from selected usage-only parent/child inventories. Exact visible requests/results and recorded parent assignments establish the bounded owner; parent counters are separate from child streams. Earlier unavailable-counter statements describe the original capture. Models/versions, other-device history and current readiness usage remain unknown. No new simulation or scientific approval. Evidence: `logs/usage/USAGE-2026-12-02-calorimeter-parent-recovery.json`, `logs/usage/USAGE-2026-12-02-calorimeter-child-recovery.json` and this PR’s allowlisted `interactions/pr-0154/turns/` snapshots.
