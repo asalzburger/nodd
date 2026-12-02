@@ -9,7 +9,7 @@
 
 ## Later baseline selection
 
-[Human review direction on 2026-11-17](ECAL-baseline-selection-2026-11-17.md) selects ALLEGRO-style LAr with a 400 mm warm gap as the nODD ECAL working baseline. The two executable packages below retain their validated source dimensions as integration controls. Selecting the reduced gap does not supply connected-service/collar fit or a new combined-detector native proof.
+[Human review direction on 2026-11-17](ECAL-baseline-selection-2026-11-17.md) selected ALLEGRO-style LAr with a 400 mm warm gap at that time. The [2026-11-18 restored LAr selection](ECAL-baseline-selection-2026-11-18.md) supersedes it and governs the current maintained export, with a 1000 mm warm gap; the later 400 mm-gap prototype remains opt-in. The executable-package descriptions below preserve their original source dimensions as historical integration controls. Neither gap selection supplies connected-service/collar fit or engineering acceptance.
 
 ## Baseline contract
 
