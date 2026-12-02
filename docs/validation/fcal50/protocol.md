@@ -38,10 +38,13 @@ precision; audit every primary, saved cell ID, physical position and event sum.
 Run exact serial/twelve-worker controls with the same 24 primary vectors and
 seed for each species. Keep failed controls/receipts, pilots and raw data local.
 
-FTFP_BERT, zero field, event seeding and no time/response cuts are prospective
-transport choices. The baseline range cut is0.7mm to match the previous studies;
+FTFP_BERT, zero field, event seeding and no added detector time window or
+response cuts are prospective transport choices. Record standard physics-list
+tracking policies, including actual neutron-killer time/energy limits where
+registered; this does not assert unlimited late-neutron transport. The baseline range cut is0.7mm to match the previous studies;
 this is a production threshold, not a geometric tracking cut. A prospective
-fixed-point control at0.07mm with matched primaries/seeds tests limited cut
+fixed-point control with200events per species at each of0.7/0.07mm, identical
+primaries and initial seeds within each cut pair, tests limited cut
 sensitivity. Report it without claiming global convergence. Check actual active
 step policy and region cuts in each worker. Production must not begin until the
 protocol's source/geometry/population gates and independent review are reconciled.
@@ -66,13 +69,18 @@ shower-contrast precision is inferred from common illumination vectors.
 
 ## Fixed direction and independent response scale
 
-Choose one common positive-side direction using geometry only before showers.
-Select a representative full-depth path away from the bore, outer shell and
-clamshell joints, then bind the exact eta/phi and analytic/native ray results
-in a pre-shower receipt. A declared geometry-only scan may choose it, but its
-grid/ranking must be frozen before shower results; no response-based selection.
-Use the same fixed direction for both species. It is a conditional diagnostic,
-not an all-angle optimum or intrinsic calorimeter resolution.
+The common positive-side reference is frozen at **eta=4.2, phi=pi/8(22.5degrees)**
+before showers. CaloTech geometry assessment atbfd0ed0e shows full nominal axial
+sampling depth, both L/S primary core crossings,34.4913mmquartzpath and87.9128mm
+minimum annular margin. This is a representative full-depth path, not a
+shower-response optimum. Phi0missesallprimarycores, while11.25/45degrees cross
+onlyLcores; choosing those special lattice phases would confound this reference.
+Confirm the central ray and nine front-plane offsets dx,dy∈{-1.5,0,+1.5}mm at
+samplingz4870mm with analytic and native paths before transport. Preserve the
+neighbourhood variation rather than assert continuous or gap-free acceptance.
+Require the mirrored negative-side central control to respect Rx(pi). Bind the
+geometry, library, exactpoint and all ray results in an immutable direction
+receipt. This conditional point does not characterize all angles.
 
 For each species use2000 independent calibration events and10000 held-out
 validation events with distinct predeclared seed streams. Define f=mean_cal(S/50),
