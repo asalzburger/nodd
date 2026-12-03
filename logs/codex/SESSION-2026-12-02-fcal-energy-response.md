@@ -250,3 +250,19 @@ pass; history audit excludes all raw event/library blobs (largest664489bytes).
 Final metadata push triggers fresh hostedCI; earlier scientific-code head7c37c70d
 had all build/unrooted/token-site checks green. No current-head green result is
 inferred from that earlier run. Final active coordinator usage remains excluded.
+
+## Finalized coordinator recovery — 2026-12-03
+
+During the separately logged PR162 merge-readiness follow-up, the completed
+study coordinator turn01a236d9-71b0-7b43-9598-d2ca096e1b9a became available.
+Its app identity/status and persisted ordinal bounds were verified. The usage-only
+inventory USAGE-2026-12-03-pr162-study-coordinator.json retains only that turn;
+earlier PR turns and the active readiness turn were excluded. Added49501052input,
+156170output,49657222total (cached49215104subset). These are root model-request
+counter increments verified against last-request counters, not a parent aggregate
+of the separately reported specialist turns. Existing eight specialist owners
+and counts are unchanged. Study coverage is now nine disjoint closed turns:
+87077648input +301192output =87378840total, cached86301184inputsubset.
+Per-turn model labels remain unknown; no estimate was made. A reviewed allowlist
+of this exact completed parent turn's visible messages and operation metadata
+is retained in PR162; reasoning/tool arguments/results/private state are omitted.
