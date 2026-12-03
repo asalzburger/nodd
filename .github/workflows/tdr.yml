@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'docs/publication/tdr/**'
+      - 'docs/publication/calorimeter-chapter/**'
       - 'tools/tdr_baseline/**'
       - '.github/workflows/tdr.yml'
   workflow_dispatch:
@@ -44,6 +45,27 @@ jobs:
           if bad:
               raise SystemExit('\n'.join(bad))
           PY
+      - name: Verify calorimeter chapter assets
+        run: |
+          python3 docs/publication/calorimeter-chapter/make_figures.py --check
+          python3 docs/publication/calorimeter-chapter/check_chapter.py
+      - name: Compile calorimeter chapter with the existing TDR style
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
+        with:
+          root_file: chapter-preview.tex
+          working_directory: docs/publication/calorimeter-chapter
+          docker_image: ghcr.io/xu-cheng/texlive-alpine@sha256:c06416ebbc69c8e90e07d1f1a6f7a3f9b334e773daa3543ce879ea533317c3a7
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+      - name: Check calorimeter chapter page budget and typesetting
+        run: python3 docs/publication/calorimeter-chapter/check_chapter.py --log docs/publication/calorimeter-chapter/chapter-preview.log
+      - uses: actions/upload-artifact@v7
+        with:
+          name: calorimeter-tdr-chapter
+          path: |
+            docs/publication/calorimeter-chapter/chapter-preview.pdf
+            docs/publication/calorimeter-chapter/chapter-preview.log
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v7
         with:
           name: preliminary-pixel-tdr
