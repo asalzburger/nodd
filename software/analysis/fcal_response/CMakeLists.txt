@@ -1,0 +1,10 @@
+# DES039 isolated deposited-energy PROTOTYPE; no production integration.
+cmake_minimum_required(VERSION 3.20)
+project(nODDFCALResponseAudit LANGUAGES CXX)
+find_package(DD4hep 1.38 REQUIRED CONFIG COMPONENTS DDG4)
+find_package(Geant4 REQUIRED)
+add_library(nODDFCALResponseAudit SHARED Audit.cpp)
+target_compile_features(nODDFCALResponseAudit PRIVATE cxx_std_17)
+target_include_directories(nODDFCALResponseAudit PRIVATE ${Geant4_INCLUDE_DIRS})
+target_link_libraries(nODDFCALResponseAudit PUBLIC DD4hep::DDG4 ${Geant4_LIBRARIES})
+dd4hep_generate_rootmap(nODDFCALResponseAudit)

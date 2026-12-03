@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "PROTOTYPE / prospective frozen FCAL50 contract",
+  "geometry_source_revision": "5245574fbc4be0ee638f6b430200445b8aef1b43",
+  "scope": "unchanged DES039 commonbody, bothends, historical LAYOUT002positions, raw samplingquartz edep only",
+  "energy_GeV": 50.0,
+  "energy_definition": "total primary energy",
+  "particles": {
+    "electron": {
+      "pdg": 11,
+      "mass_GeV": 0.00051099895
+    },
+    "pion": {
+      "pdg": -211,
+      "mass_GeV": 0.13957039
+    }
+  },
+  "angular": {
+    "events_per_particle": 10000,
+    "abs_eta": [
+      3.8,
+      5.0
+    ],
+    "phi_rad": [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "sign_probability": 0.5,
+    "input_seed": 20261202,
+    "transport_seeds": {
+      "electron": 12202601,
+      "pion": 12202602
+    },
+    "bins_per_projection": 15,
+    "fold_phi": false
+  },
+  "fixed": {
+    "eta": 4.2,
+    "phi_rad": 0.39269908169872414,
+    "calibration": {
+      "events_per_particle": 2000,
+      "input_seed": 20261212,
+      "transport_seeds": {
+        "electron": 12202611,
+        "pion": 12202612
+      }
+    },
+    "validation": {
+      "events_per_particle": 10000,
+      "input_seed": 20261222,
+      "transport_seeds": {
+        "electron": 12202621,
+        "pion": 12202622
+      }
+    }
+  },
+  "controls": {
+    "serial_mt": {
+      "events_per_particle": 24,
+      "threads": [
+        1,
+        12
+      ],
+      "transport_seeds": {
+        "electron": 12202631,
+        "pion": 12202632
+      }
+    },
+    "range_cut": {
+      "events_per_particle_per_cut": 200,
+      "range_cuts_mm": [
+        0.7,
+        0.07
+      ],
+      "transport_seeds": {
+        "electron": 12302631,
+        "pion": 12302632
+      },
+      "matched_within_species": true,
+      "production_inference": false,
+      "statistics": [
+        "paired lower-minus-baseline mean GeV",
+        "paired relative mean change",
+        "paired lower-minus-baseline SD/mean"
+      ],
+      "bootstrap_seed": 13001302,
+      "bootstrap_draws": 1000
+    }
+  },
+  "transport": {
+    "physics_list": "FTFP_BERT",
+    "range_cut_mm": 0.7,
+    "max_active_charged_step_mm": 5.0,
+    "threads": 12,
+    "field_tesla": 0.0,
+    "world_material": "vacuum",
+    "optical_processes": false,
+    "neutron_tracking_policy": "unaltered FTFP_BERT defaults; actual registered limits/processes must be recorded",
+    "reserve_gib": 30
+  },
+  "analysis": {
+    "bootstrap_draws": 1000,
+    "seed": 13001202,
+    "interval": "pointwise95percentile",
+    "fixed_calibration_resampled": true,
+    "recenter_evaluation": false,
+    "include_zeros_and_tails": true,
+    "no_response_selection": true
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "session_id": "SESSION-2026-12-03-pr162-merge-readiness",
+  "title": "Prepare FCAL response PR162 for merging",
+  "recorded_at": "2026-12-03T04:49:24Z",
+  "started_at": "2026-12-03T04:47:42Z",
+  "ended_at": "2026-12-03T04:54:06Z",
+  "status": "closed",
+  "collection": "contemporaneous",
+  "completeness": "partial",
+  "limitations": [
+    "Current readiness turn01a23a3a-cf04-7372-82a7-e7fbbeb812b7 is active; finalized counters are unavailable and usage is empty, not zero. Prior study coordinator was recovered into its existing owner without duplication.",
+    "Per-turn model and client version are not exposed by selected metadata. CI on the prepared final commit is observed after push; its future result is not pre-recorded."
+  ],
+  "client": {
+    "name": "Codex desktop",
+    "version": null,
+    "thread_id": "01a2366b-c189-7b33-8f9a-db65956bcc79"
+  },
+  "git": {
+    "start_commit": "42a2818549d14e9366521ae2ce1bd568ea002e09",
+    "branch": "codex/fcal-energy-response-20261202",
+    "initial_changes": [],
+    "result_commits": [],
+    "changed_files": [
+      ".github/workflows/validation.yml",
+      "docs/software-inventory.md",
+      "interactions/pr-0162.json",
+      "interactions/pr-0162/turns/01a2366b-c189-7b33-8f9a-db65956bcc79--01a236d9-71b0-7b43-9598-d2ca096e1b9a.json",
+      "logs/codex/SESSION-2026-12-02-fcal-energy-response.json",
+      "logs/codex/SESSION-2026-12-02-fcal-energy-response.md",
+      "logs/codex/SESSION-2026-12-03-pr162-merge-readiness.json",
+      "logs/codex/SESSION-2026-12-03-pr162-merge-readiness.md",
+      "logs/usage/USAGE-2026-12-03-pr162-study-coordinator.json",
+      "software/inventory.json"
+    ]
+  },
+  "work": {
+    "milestone": "M0",
+    "components": [
+      "FCAL",
+      "calorimeter",
+      "merge-readiness",
+      "CI",
+      "accounting"
+    ],
+    "related_ids": [
+      "PR162",
+      "TASK-FCAL50-RESPONSE",
+      "DES-039",
+      "ADR-010"
+    ]
+  },
+  "narrative": "logs/codex/SESSION-2026-12-03-pr162-merge-readiness.md",
+  "activities": [
+    {
+      "kind": "skill",
+      "name": "nodd-review-validation / nodd-coordinate",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Read repository workflows; small coupled readiness work stays with coordinator, prior independent scientific assessments preserved."
+    },
+    {
+      "kind": "tool",
+      "name": "GitHub connector / Git / gh / usage-only recovery / Codex read_thread",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Fresh PR state/comments/runs, unchanged-source audit, selected metadata-only recovery and allowlisted visible messages; no raw model state."
+    }
+  ],
+  "usage": [],
+  "checks": [
+    {
+      "command": "Connected GitHub PR162 info/comments and workflow runs at42a28185",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Open non-draft mergeable, no public review comments; both workflows pass on entry head."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/fcal_response -p test_*.py -v",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "7geometry/export tests pass."
+    },
+    {
+      "command": "Existing ACTS Python unittest discover -s software/analysis/fcal_response -p test_*.py -v",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "23transport/analysis tests pass; no native dependency activation."
+    },
+    {
+      "command": "FCAL plot replay from committed summary and byte comparisons",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "All9exports plus render manifest match original bytes."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/software_inventory -p test_*.py -q",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "10inventory tests pass."
+    },
+    {
+      "command": "git diff --quiet 8ded9435 -- FCAL scientific directories",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Exact independently reviewed source, compact results, native evidence and figures preserved."
+    }
+  ]
+}

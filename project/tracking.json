@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "note": "Curated register. Stage B architecture is active. PR #4\u2019s envelope baseline has explicit human approval and is merged; its documents still declare DRAFT and no formal sign-off record exists. Role ownership does not imply active agents. Chore PRs and infrastructure chores are excluded from project progress. Pixel-module design dossier opened by human direction in parallel with architecture; final component-method gates remain pending.",
   "stages": [
     {
@@ -4926,6 +4926,52 @@
       "blocker": null,
       "disposition": "Prepared source contains every original reviewed PR head and current main using ordinary merges. Human side-branch merge metadata is reconciled without treating it as delivery to main or engineering acceptance.",
       "subsystem": "calorimetry integration and validation evidence"
+    },
+    {
+      "id": "TASK-FCAL50-RESPONSE",
+      "title": "Measure 50 GeV electron and pion response of the common FCAL prototype",
+      "scope": "Isolated unchanged DES039 tungsten/quartz common body at historical LAYOUT002 positions; raw quartz deposition for electrons and pi-minus, angular response and independent fixed-direction calibration/validation. No optics, combined-detector integration or engineering acceptance.",
+      "stage": "B",
+      "milestones": [
+        "M1"
+      ],
+      "workstream": "WS-CALO",
+      "role": "Calorimeter technician",
+      "owner": null,
+      "state": "completed",
+      "dependencies": [
+        "TASK-B-CALO-FCAL"
+      ],
+      "deliverables": [
+        "docs/validation/fcal50/protocol.md",
+        "docs/validation/fcal50/protocol.json",
+        "tools/fcal_response/README.md",
+        "software/analysis/fcal_response/README.md",
+        "docs/validation/fcal50/README.md",
+        "docs/validation/fcal50/summary.json",
+        "docs/validation/fcal50/reproduce.md",
+        "docs/validation/fcal50/figures/angular-response.png",
+        "docs/validation/fcal50/figures/fixed-direction-response.png"
+      ],
+      "evidence": [
+        "docs/validation/fcal50/protocol.md",
+        "docs/validation/fcal50/protocol.json",
+        "tools/fcal_response/README.md",
+        "software/analysis/fcal_response/README.md",
+        "docs/validation/fcal50/README.md",
+        "docs/validation/fcal50/controls/runs.json",
+        "logs/codex/SESSION-2026-12-02-fcal-energy-response/physval-results.md",
+        "logs/codex/SESSION-2026-12-03-pr162-merge-readiness.md"
+      ],
+      "documents": [
+        "DES-039",
+        "ADR-010"
+      ],
+      "updated": "2026-12-03",
+      "next_action": "Merge prepared PR162 after final-head CI; separate optical/numerical convergence/combined-detector and human engineering qualification remain future work.",
+      "blocker": null,
+      "disposition": "Completed isolated raw-quartz experiment:44000production+896controls;30focused tests;exact serial/MT,hits/IDs/sourcebindings;fixedCV8.79027%electron/23.0155%pi-minus;24angularzeros/species in originalseams;no observed seed repeats/sharing;all9exports byte-identical replay. Separate finalPhysVal at8ded943521b0315ab81b5e527008a1b44eb18410 reproduces all1000draw intervals/covariances with no blocking finding. DraftPR162; numericalcut sensitivity andnooptical/engineering acceptance remain explicit. Merge preparation2026-12-03: user-requested ready state already observed; main unchanged, no review comments, prior current-headCIpass. Added30offline FCAL tests/figure replay toCI, all pass locally; finalized study coordinator usage gives9disjoint observedturns/87378840tokens. Scientific source/artifacts unchanged; final-head hostedCI observed after push.",
+      "subsystem": "forward calorimetry"
     }
   ],
   "documents": [
@@ -5218,7 +5264,10 @@
         "docs/validation/DES-039/results.md",
         "docs/validation/DES-039/geometry.json",
         "docs/validation/DES-039/native.json",
-        "docs/validation/DES-039/physval.md"
+        "docs/validation/DES-039/physval.md",
+        "docs/validation/fcal50/protocol.md",
+        "docs/validation/fcal50/protocol.json",
+        "docs/validation/fcal50/README.md"
       ]
     },
     {
@@ -7117,11 +7166,11 @@
       "number": 161,
       "title": "Calorimeter: deliver merged ECAL and HCAL studies to main",
       "url": "https://github.com/asalzburger/nodd/pull/161",
-      "state": "open",
-      "head_revision": "5fa38a1aba87bf8aca708e87dfda054e5fd1a4e2",
-      "merge_commit": null,
-      "merged_at": null,
-      "collected_at": "2026-12-02T12:46:03Z",
+      "state": "merged",
+      "head_revision": "2eb13467a8f7602265fef08a3f667efdbfb5e9ff",
+      "merge_commit": "5245574fbc4be0ee638f6b430200445b8aef1b43",
+      "merged_at": "2026-12-02T13:01:03Z",
+      "collected_at": "2026-12-02T13:34:25Z",
       "task": "TASK-CALO-MAIN-INTEGRATION",
       "documents": [
         "DES-032",
@@ -7130,7 +7179,25 @@
         "DES-046"
       ],
       "category": "project",
-      "scope": "Direct-to-main draft integrating previously side-merged PR154\u2013157 source, reviewed figures, exact accounting and resolvedPR153dependency; currentmain/PR160retained. No new science or human acceptance."
+      "scope": "Direct-to-main draft integrating previously side-merged PR154\u2013157 source, reviewed figures, exact accounting and resolvedPR153dependency; currentmain/PR160retained. No new science or human acceptance. Merge verified on main before FCAL task; no design approval implied."
+    },
+    {
+      "number": 162,
+      "title": "Calorimeter: study FCAL electron and pion energy deposition",
+      "url": "https://github.com/asalzburger/nodd/pull/162",
+      "state": "open",
+      "head_revision": "42a2818549d14e9366521ae2ce1bd568ea002e09",
+      "merge_commit": null,
+      "merged_at": null,
+      "collected_at": "2026-12-03T04:54:06Z",
+      "task": "TASK-FCAL50-RESPONSE",
+      "documents": [
+        "DES-039",
+        "ADR-010"
+      ],
+      "category": "project",
+      "scope": "Merge preparation at observed42a28185: open,non-draft,mergeable,no comments,greenCI. Exact science matches8ded9435; new change adds30offline tests/replay toCI and finalized9turnaccounting. No merge or optical/engineering acceptance; final prepared-headCI reported live.",
+      "id": "PR-162"
     }
   ]
 }
