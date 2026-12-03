@@ -27,3 +27,7 @@ Source pins and all five vector figure hashes pass the standard-library check. C
 ## Accounting
 
 Exact per-turn client usage counters and stable turn identifiers are not exposed in this active session. Usage remains empty rather than estimated, including separate agent counters. No raw private client state was collected.
+
+Independent publication audit CALOTDR-PubDoc-20261203 prepared before dispatch at chapter revision 383955af12393cc2b0d296185d9e2cf73a3bdc17; read-only; no file ownership or further delegation.
+
+PubDoc reviewed383955af12393cc2b0d296185d9e2cf73a3bdc17. Geometry/count/material/readout/response tables and chapter constraints passed. A medium finding identified analytic FCAL reference interaction lengths being presented without distinction from native transport lengths; those optional averages were removed. A low fabrication implication was corrected to cassette geometry variants. No other material finding. Existing records/prose were not treated as engineering acceptance.
