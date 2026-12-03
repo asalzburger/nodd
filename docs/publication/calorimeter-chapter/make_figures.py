@@ -160,18 +160,21 @@ def main():
     c.save()
 
     config=json.loads((ROOT/'tools/hcal_readout/config.json').read_text())
-    c=start('hcal-carrier.pdf',265)
-    rect(c,50,76,360,150,Color(1,.95,.9))
-    for bx in [64,241]:
-        rect(c,bx,83,157,111,Color(1,.86,.72))
+    c=start('hcal-carrier.pdf',345)
+    scale=.9; ox=59; oy=76
+    px=lambda x:ox+scale*(x+190)
+    py=lambda y:oy+scale*(y+120)
+    rect(c,ox,oy,380*scale,240*scale,Color(1,.95,.9))
+    for bx,by in config['carrier']['board_centres_xy_mm']:
+        rect(c,px(bx-92),py(by-92),184*scale,184*scale,Color(1,.86,.72))
         for i in range(6):
             for j in range(6):
-                rect(c,bx+5+i*24.5,88+j*16.4,23,15,hc)
-    rect(c,75,200,310,19,grey)
-    text(c,230,206,'Service board and connectors',8,align='center')
-    text(c,230,242,'380 x 240 mm common carrier face',10,bold=True,align='center')
+                rect(c,px(bx+(i-2.5)*30-14.85),py(by+(j-2.5)*30-14.85),29.7*scale,29.7*scale,hc)
+    rect(c,px(-175),py(85),350*scale,30*scale,grey)
+    text(c,230,py(98),'Service board and connectors',8,align='center')
+    text(c,230,318,'380 x 240 mm common carrier face',10,bold=True,align='center')
     c.setStrokeColor(HexColor('#777777'));c.setLineWidth(2)
-    for x in [142,319]: c.line(x,77,x,224)
+    for x in config['carrier']['tube_x_mm']: c.line(px(x),oy,px(x),oy+240*scale)
     text(c,230,63,'Two 6 x 6 tile arrays; two local cooling branches',8,align='center')
     for i,(label,col) in enumerate([('Tile cores',hc),('Boards and packages',grey),
                                   ('Cu coldplate',HexColor('#dfb08c'))]):

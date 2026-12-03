@@ -35,7 +35,7 @@ tracker include and before back matter:
 
 Use the existing TDR style; no preamble addition is required by the chapter.
 The preview's XeTeX compatibility settings belong only to its wrapper and do
-not change the chapter or the copied style. No Overleaf publication is performed.
+not change the chapter or the copied style. The user subsequently authorized upstream Overleaf publication. Its exact result and verification are recorded in `overleaf-publication.json` after publication.
 
 Compile the extract with the TDR's normal pdfLaTeX workflow:
 
