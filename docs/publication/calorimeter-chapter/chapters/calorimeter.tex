@@ -1,0 +1,732 @@
+% !TeX root = ../chapter-preview.tex
+\chapter{Calorimeter system}
+\label{ch:calorimeter}
+
+The calorimeter system comprises a lead and liquid argon electromagnetic
+calorimeter (ECAL), a steel and scintillator tile hadronic calorimeter (HCAL),
+and a tungsten and quartz fibre forward calorimeter (FCAL). The ECAL surrounds
+the tracker described in the preceding chapter. Its inclined barrel sampling
+periods and turbine endcaps provide longitudinally segmented electromagnetic
+measurements. The HCAL adds sixty sampling layers in the barrel and endcaps.
+The FCAL uses two fibre populations with different starting depths and rear
+photodetector space.
+
+This chapter specifies the sensitive geometry, passive materials, local
+services, readout mapping and implemented response model. The maintained
+tracker and ECAL description is a common DD4hep export. The deep HCAL and FCAL
+have separate native geometry and shower implementations. Their dimensions
+define subsystem assemblies; a common transport model containing all three
+calorimeters has not yet been validated. The single-particle results below
+therefore describe each assembly in its stated simulation configuration.
+
+\begin{table}[htbp]
+\caption{Principal sampling and readout inventory. ECAL cells are virtual
+readout cells; HCAL channels correspond to physical tiles. FCAL groups collect
+fibres, while transport retains individual quartz cores.}
+\label{tab:calo-inventory}
+\centering\small
+\begin{tabular}{@{}p{24mm}p{53mm}r@{}}
+\toprule
+System & Sampling structure & Readout inventory\\
+\midrule
+ECAL barrel & 1248 periods, 11 compartments & 1\,979\,328 cells\\
+ECAL endcaps & Three wheels per end, 10 axial bins & 1\,203\,200 cells\\
+HCAL & 60 steel and tile layers & 23\,157\,216 tiles\\
+FCAL & 1.2 m tungsten and fibre section & 96 groups per end\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Geometry and subsystem interfaces}
+\label{sec:calo-layout}
+
+The global coordinate system has the beam along $z$, cylindrical radius $r$
+and azimuth $\phi$. Pseudorapidity is $\eta=-\ln\tan(\theta/2)$. Dimensions
+given as $|z|$ apply to both detector ends. Polygonal HCAL radii are specified
+as apothems, measured to a flat face. For example, the barrel outer apothem of
+5720 mm corresponds to a vertex radius of 5832.06 mm.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/calorimeter-rz.pdf}
+\caption{Positive half of the ECAL and deep HCAL envelopes. Filled inner
+regions denote the sampling bounds; lighter ECAL regions include vessels and
+local services. The HCAL radial coordinate is its apothem. This envelope
+schematic does not represent a jointly constructed detector. FCAL is shown
+separately in Figure~\ref{fig:fcal-body}.}
+\label{fig:calo-rz}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Subsystem bounds in mm. ECAL dimensions correspond to the maintained
+one metre barrel to endcap warm-envelope gap.}
+\label{tab:calo-bounds}
+\centering\small
+\begin{tabular}{@{}p{49mm}rr@{}}
+\toprule
+Envelope & Radial interval & Axial interval in $|z|$\\
+\midrule
+ECAL barrel warm & 1700--2641.7 & 0--4100\\
+ECAL barrel sampling & 1772.8--2350 & 0--3910\\
+ECAL endcap warm & 301--2949 & 5100--6260\\
+ECAL endcap sampling & 410--2790\,$^{a}$ & 5210--5860\\
+HCAL barrel apothems & 3130--5720 & 0--6260\\
+HCAL endcap apothems & 300--5710 & 6760--9350\\
+FCAL body fixture & 50--290 & 4850--6650\\
+FCAL sampling fixture & 55--270 & 4870--6070\\
+\bottomrule
+\multicolumn{3}{@{}p{\textwidth}@{}}{\footnotesize $^{a}$Three separate turbine wheels occupy this radial range; their support gaps are retained.}
+\end{tabular}
+\end{table}
+
+There is 1000 mm between ECAL barrel and endcap warm envelopes and 1300 mm
+between their axial sampling boundaries. Behind the ECAL, the endcap warm
+envelope and the HCAL barrel end both reach $|z|=6260$ mm. The HCAL endcap
+starts at 6760 mm, leaving a 500 mm axial service window. Radially, the ECAL
+barrel warm surface is 488.3 mm inside the HCAL inner apothem. These envelope
+differences include space assigned to structures and service transitions;
+they are not uniform empty corridors.
+
+The FCAL body has an outer radius of 290 mm, compared with the ECAL warm bore
+of 301 mm and the HCAL minimum bore apothem of 300 mm. Its standalone fixture
+uses the axial position in Table~\ref{tab:calo-bounds}. Attachment, downstream
+beam-pipe continuation and external services require a common interface model
+before those small envelope clearances can be interpreted as usable margins.
+
+\section{Electromagnetic sampling geometry}
+\label{sec:ecal-geometry}
+
+The ECAL uses liquid argon as the active medium, PCB electrodes and lead
+absorbers clad with steel and glue. The inclined-plate and turbine topology
+follows the noble-liquid calorimeter approach described for
+ALLEGRO~\cite{calo-allegro}. The dimensions below specify the nODD implementation.
+Absorber, electrode and active gaps are explicit transport volumes. Reusable
+solid mothers enclose repeated periods in the actual surrounding material.
+
+\subsection{Barrel sampling periods}
+
+The barrel contains 1248 periods at a nominal inclination of $50.18^\circ$.
+Each period is divided into eleven radial compartments. Compartment zero is
+a presampler: its absorber core is liquid argon, with the glue and steel skins
+retained. Compartments one through ten use a 1.8 mm lead core. The steel and
+glue totals are 0.2 and 0.1 mm per absorber, and the electrode PCB is 1.2 mm
+thick. Two liquid argon gaps lie between absorber and electrode surfaces.
+Their thickness follows the inclined geometry and increases through the
+sampling depth; the initial individual gaps are approximately 1.21 mm.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/ecal-period.pdf}
+\caption{Material order in a barrel sampling period, shown normal to the
+plates with the two active gaps separated by the electrode. The gap widths
+are schematic. The lead thickness applies to compartments one through ten;
+the presampler core is liquid argon.}
+\label{fig:ecal-period}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Barrel compartment boundaries. Radial thickness and path length
+along an inclined period are different quantities. Values are rounded to
+0.01 mm for this inventory.}
+\label{tab:ecal-compartments}
+\centering\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Compartment & Inner radius [mm] & Outer radius [mm] & Inclined length [mm]\\
+\midrule
+0 & 1772.80 & 1794.20 & 33.13\\
+1 & 1794.20 & 1838.41 & 66.81\\
+2 & 1838.41 & 1884.79 & 68.03\\
+3 & 1884.79 & 1933.38 & 69.34\\
+4 & 1933.38 & 1984.49 & 71.11\\
+5 & 1984.49 & 2038.04 & 72.76\\
+6 & 2038.04 & 2094.33 & 74.85\\
+7 & 2094.33 & 2153.42 & 77.00\\
+8 & 2153.42 & 2215.64 & 79.58\\
+9 & 2215.64 & 2281.05 & 82.21\\
+10 & 2281.05 & 2350.00 & 85.25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The compartment boundaries preserve the specified normalized radial fractions.
+Sensitive material extends to $|z|=3910$ mm inside a warm vessel reaching
+4100 mm. A finite set of 9088 sampling-path probes gives a minimum sampling
+depth of $26.8002\,X_0$. This is the minimum on the sampled grid; it is not a
+continuous angular bound or a high-energy shower-containment measurement.
+
+\subsection{Turbine endcaps}
+
+Each endcap has three concentric wheels. Their inclined absorber and electrode
+periods occupy a common 650 mm axial sampling depth. The wheel arrangement
+retains support intervals between adjacent active radial bands. The endcaps
+are placed on both signed ends with the appropriate local-to-global transforms.
+
+\begin{table}[htbp]
+\caption{Endcap wheel inventory per detector end. Each wheel has ten axial
+readout bins.}
+\label{tab:ecal-wheels}
+\centering\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Wheel & Inner $r$ [mm] & Outer $r$ [mm] & Periods & Radial bins\\
+\midrule
+Inner & 410.00 & 764.26 & 384 & 10\\
+Middle & 774.26 & 1460.24 & 720 & 14\\
+Outer & 1470.24 & 2790.00 & 1360 & 34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The turbine inclination is $49^\circ$. Its lead core starts at 1.1 mm at the
+inner local radial endpoint and tapers with position. The taper is linear
+in the local Cartesian radial coordinate, an explicit approximation to a
+cylindrical radial taper. The electrode PCB is 1.3 mm thick; absorber steel
+and glue totals are again 0.2 and 0.1 mm. The two active gaps on an electrode
+are combined in the logical readout. Radial bins use cylindrical radius, while
+the longitudinal bins use the local axial coordinate.
+
+\section{ECAL vessels services and readout}
+\label{sec:ecal-services}
+
+\subsection{Passive material and cryogenic boundaries}
+
+From the barrel warm bore outward, the front package contains 10 mm of warm
+aluminium wall, 49 mm of vacuum, a 3.8 mm cold wall and 10 mm of liquid argon
+bath before sampling begins. Behind sampling, the 210 mm rear bath houses
+local boards, supports and cooling. It is followed by a 30 mm cold wall,
+49 mm vacuum gap and 2.7 mm warm wall. This ordering closes the warm outer
+radius at 2641.7 mm. Axial ends contain warm wall, vacuum, cold wall and bath
+allowances within the specified warm half length.
+
+At the endcap front, 25 mm warm wall, 50 mm vacuum and 25 mm cold wall precede
+the bath interior. The cold interior spans $|z|=5200$--6110 mm, with sampling
+at 5210--5860 mm. The warm package spans 5100--6260 mm. Inner and outer
+cylindrical walls bound the bath between nominal cold radii of 400 and
+2800 mm. The warm inner and outer radii are 301 and 2949 mm. Walls and rear
+support are equivalent transport structures with their stated thicknesses.
+Pressure-vessel stress, vacuum ports and thermal contacts are not resolved by
+these equivalent surfaces.
+
+\begin{table}[htbp]
+\caption{Principal explicit transport material densities. PCB, glue and
+package materials are effective recipes; their names do not imply a
+complete manufactured component specification.}
+\label{tab:calo-materials}
+\centering\small
+\begin{tabular}{@{}p{67mm}r@{}}
+\toprule
+Material & Density [g\,cm$^{-3}$]\\
+\midrule
+Liquid argon & 1.396\\
+Lead & 11.35\\
+Aluminium & 2.699\\
+ECAL stainless steel & 7.84\\
+ECAL glue / electrode PCB & 1.69 / 1.70\\
+HCAL Steel235 & 7.85\\
+HCAL polystyrene host & 1.060\\
+Tungsten / fused silica & 19.3 / 2.20\\
+FCAL buffer transport proxy & 0.89\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ECAL stainless steel uses mass fractions 0.7175 iron, 0.19 chromium and
+0.0925 nickel. Sensitive liquid argon is kept separate from electrode and
+absorber constituents. Exclusive volume inventories subtract daughter
+displacement from liquid baths and other mothers, preventing double counting
+of boards, packages and cooling hardware.
+
+\subsection{Cold electronics and cooling representation}
+
+Sixteen aluminium H-rings support three barrel board banks at inner radii
+2365, 2410 and 2455 mm. There are 7392 board envelopes, each
+$350\times75\times35$ mm. Inside each envelope the model places a 1.6 mm PCB,
+0.105 mm copper equivalent, a 5 mm aluminium spreader and eight
+$20\times20\times1$ mm silicon package proxies. Remaining envelope volume
+contains liquid argon. At 512 channels per board, the installed slot capacity
+is 3\,784\,704 channels, including spare capacity beyond the readout inventory.
+
+Barrel cooling contains 96 half-length branches at radius 2547 mm. Each
+branch is 3900 mm long with 20 mm outer and 18 mm inner diameter. The fluid is
+an effective nitrogen material of density 0.02 g\,cm$^{-3}$; this density
+specifies transport material and is not an equation-of-state calculation.
+Each endcap contains 1584 board slots in three planes, a 30 mm aluminium rear
+support and 48 radial cooling branches of length 2355 mm. Endcap board capacity
+is 811\,008 channels per end.
+
+External pipe and cable lanes are spatial reservations. The routing model
+uses a 3029 mm centre radius, 400 mm bends, the 1000 mm front gap and the
+500 mm rear window. It does not add material for a connected external cable
+plant, vessel penetration or header. Local transport material is therefore
+more detailed than the external service representation.
+
+\subsection{Logical cells}
+
+The barrel has 27\,456 physical sensitive gap elements. Adjacent period pairs
+and the two gaps are combined into canonical cells. The fine polar pitch is
+0.00245436925 rad in compartment one and four times this in the other
+compartments; signed polar bins accommodate the barrel length. The resulting
+barrel inventory is 1\,979\,328 logical cells.
+
+Both endcaps together contain 9856 physical sensitive gap elements. The two
+gaps on one electrode merge, while adjacent periods remain distinct. The
+per-end logical inventory follows directly from
+\[
+  N_\mathrm{end}=10\left(384\times10+720\times14+1360\times34\right)
+             =601\,600.
+\]
+The complete ECAL therefore has 3\,182\,528 logical cells. Installed board
+capacity and channel budgets are service-planning quantities; neither changes
+this segmentation.
+
+\section{Hadronic calorimeter}
+\label{sec:hcal}
+
+\subsection{Sampling stack and sector structure}
+
+The HCAL is a nonprojective steel and tile sampling calorimeter with sixteen
+barrel sectors and polygonal endcaps. Every sampling pitch contains a 30 mm
+Steel235 absorber, a 12 mm instrumented carrier and a 1 mm installation
+allowance. Sixty pitches and a 10 mm rear cover give
+\[
+ D=60(30+12+1)+10=2590\ \mathrm{mm},
+ \qquad D_\mathrm{steel}=1800\ \mathrm{mm}.
+\]
+Steel235 uses iron and carbon mass fractions of 0.998 and 0.002. The active
+tile host is polystyrene at 1.060 g\,cm$^{-3}$, consistent with the bulk
+transport properties tabulated by the Particle Data Group~\cite{calo-ps}.
+Its use as an undoped transport host leaves light yield and optical response
+outside the deposited-energy model.
+
+The barrel spans apothems 3130--5720 mm and $|z|\leq6260$ mm. Endcaps span
+$|z|=6760$--9350 mm and apothems 300--5710 mm. Placement phases distribute
+carrier boundaries between layers. Axial collector strips, common-board
+gaps, quarter boundaries in the endcaps and the barrel to endcap transition
+remain physical inactive regions.
+
+\begin{table}[htbp]
+\caption{Physical HCAL packing inventory. Narrow units are complete
+cassette geometry variants with their own tiles and boards.}
+\label{tab:hcal-counts}
+\centering\small
+\begin{tabular}{@{}p{75mm}r@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Common barrel carriers & 178\,224\\
+Narrow barrel edge carriers & 90\,240\\
+Common carriers in both endcaps & 110\,880\\
+All physical carriers & 379\,344\\
+Connected tile channels & 23\,157\,216\\
+Powered electronics channels & 53\,839\,968\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At barrel sector edges, 100 narrow carrier widths span
+32--305.574485 mm. Each carries six tile rows and one to ten tangential
+columns. Their tangential pitches span 15.856633--29.990774 mm, while the
+axial pitch stays at 30 mm. A 2 mm continuous aluminium guide borders the
+steel and carriers. Including seam, guide, fit, board border and taper, the
+inactive tangential strip at each outer core plane is 7.047825 mm per side.
+The guide is represented as material; it is not a qualified plate-support
+or magnetic-load solution.
+
+\subsection{Instrumented carriers}
+
+The common carrier envelope is $380\times240\times12$ mm. It contains two
+PCBs, each with a $6\times6$ tile array. A nominal tile is
+$29.7\times29.7\times3$ mm at 30 mm pitch, with 0.1 mm reflector wrap. A
+cylindrical recess of radius 3.5 mm and depth 1.1 mm is removed from the
+sensitive core. The SiPM and LED are explicit passive package proxies beside
+that core. Their locations preserve the recess and active material shape.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/hcal-carrier.pdf}
+\caption{Common HCAL carrier topology. The two tile arrays, service strip and
+cooling branches are shown in face view; the stack below shows the main
+material ordering. Thicknesses and package details are listed in
+Table~\ref{tab:hcal-carrier}. This schematic does not replace the recessed
+three-dimensional tile geometry.}
+\label{fig:hcal-carrier}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Common carrier components. Narrow sector-edge units retain the
+component topology with their own transverse dimensions.}
+\label{tab:hcal-carrier}
+\centering\small
+\begin{tabular}{@{}p{55mm}p{64mm}@{}}
+\toprule
+Component & Dimensions or representation\\
+\midrule
+Tile host & $29.7\times29.7\times3$ mm, recessed core\\
+SiPM package & $2.1\times2.63\times0.85$ mm\\
+LED package & $1\times1\times0.6$ mm\\
+Two PCBs & $184\times184\times1.2$ mm each\\
+PCB copper equivalent & 0.105 mm\\
+Copper coldplate & $376\times236\times3$ mm\\
+Two Ti and water tubes & OD/ID 2/1.6 mm, length 240 mm\\
+Outer skin / rear insulation & 0.2 / 0.125 mm\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The carrier includes contact and ASIC stacks, local skins, rails, service
+board, connectors, coldplate and titanium/water branches. SiPM, LED, frontend
+and connector recipes use explicit constituent fractions to represent
+package mass. These proxies preserve occupied volume and material allocation,
+without resolving internal semiconductor or connector construction.
+
+\subsection{Electronics budgets and channel addressing}
+
+The frontend architecture uses a tile-compatible ASIC functional model,
+informed by the H2GCROC class of readout~\cite{calo-hgcroc}. In the common
+carrier, each of two frontends powers 72 ordinary and six auxiliary channels;
+36 ordinary channels connect to physical tiles. This distinction explains why
+the powered-channel count exceeds the connected-tile count. Auxiliary roles
+cover calibration and common-mode monitoring. It is a power and material
+allocation, rather than an executed electronics digitizer.
+
+For the complete represented assembly, the nominal local heat budget is
+approximately 2.126 MW. With a 5 K water rise, the ideal allocation is
+101.710 kg\,s$^{-1}$. These values follow the configured powered channels,
+support electronics and conversion losses. They do not include a qualified
+external cooling plant, hydraulic distribution, connector ratings or
+irradiated sensor operating conditions. The represented total mass is
+8831.376 tonnes, including the explicit absorber and carrier materials.
+
+HCAL transport distinguishes 379\,344 raw carrier contexts from the
+23\,157\,216 logical tile channels. The cell descriptor preserves the lower
+42 bits and adds an eight-bit unit field at bits 42--49. Sector, layer and
+carrier locate the physical assembly; unit, module and sensor identify its
+actual sparse tile map. Common and narrow units use their respective tile
+centres and dimensions. Compound active volumes preserve disjoint recessed
+cores and a fixed first-core anchor for mapping transport steps to cells.
+
+The standalone barrel uses system 13 with side zero, and the endcaps use
+system 14 with sides one and two. A radial service handoff is allocated at
+5950 mm with a 50 mm service-radius allowance and 20 mm clearance. External
+collectors, cables, penetrations and structural mounts are not populated in
+the standalone transport geometry.
+
+\section{Forward calorimeter}
+\label{sec:fcal}
+
+\subsection{Tungsten body and fibre lattice}
+
+The FCAL body is an annular 1800 mm package with a 50 mm bore and 290 mm outer
+radius. Its front sampling section contains longitudinal fused-silica cores
+in finite holes in two tungsten clamshell halves. A square 3 mm lattice
+alternates long and short fibre populations. Long fibres span the full
+1200 mm sampling depth; short fibres start 100 mm downstream and span
+1100 mm. The rear-read dual-population topology follows the established
+quartz-fibre calorimeter principle~\cite{calo-hf}; the tungsten body and
+dimensions here specify the nODD model.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fcal-body.pdf}
+\caption{FCAL body in its own local longitudinal coordinate, measured from
+the package front. Sampling occupies local $z=20$--1220 mm. The inset shows
+the concentric core, buffer and insertion gap inside a tungsten hole, with
+enlarged transverse scale. Rear zone lengths describe allocated package space.}
+\label{fig:fcal-body}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{FCAL sampling and grouping parameters per detector end.}
+\label{tab:fcal}
+\centering\small
+\begin{tabular}{@{}p{75mm}r@{}}
+\toprule
+Parameter & Value\\
+\midrule
+Sampling inner / outer radius & 55 / 270 mm\\
+Hole / buffer / core radius & 0.45 / 0.40 / 0.30 mm\\
+Long / short fibres & 12\,162 / 12\,162\\
+All physical fibres & 24\,324\\
+Azimuthal sectors / radial rings & 16 / 3\\
+Radial group edges & 55, 125, 195, 270 mm\\
+Groups / silicon pixels & 96 / 1536\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tungsten is modeled at 19.3 g\,cm$^{-3}$ and fused silica at
+2.2 g\,cm$^{-3}$. A polyethylene proxy at 0.89 g\,cm$^{-3}$ represents the
+combined protective buffer for mass and particle transport. The 0.05 mm
+radial gap between buffer and hole is retained. Short-fibre entrance plugs,
+finite fibre lengths and clamshell seams remain explicit. The two joints are
+0.4 degrees wide in total at each seam, rather than continuous active
+sampling around the entire circumference.
+
+The exclusive partial mass is 4.8402 tonnes per end for the accounted
+tungsten, silica, buffer and aluminium inventory. Directional material paths
+depend on the finite fibre holes, entrance depth and clamshell seams; a bulk
+material depth does not specify shower containment. The partial mass
+does not include a complete fanout, electronics and external mounting bill.
+
+\subsection{Rear readout and local services}
+
+The longitudinal package contains 20 mm front, 1200 mm sampling, 300 mm
+fanout, 90 mm sensor, 100 mm electronics and cooling, 70 mm service-interface
+and 20 mm rear zones. The model constructs shells, ribs, end covers,
+96 sensor cartridges and 1536 silicon pixels per end, a coldplate and two
+straight aluminium/water service branches. Fanout and electronics zones
+provide allocated space; they do not constitute a fully populated cable,
+fibre and electronics assembly.
+
+Each optical group combines one sector, one radial ring and one fibre
+population. Its fibres are distributed over sixteen physical silicon pixels.
+The six radial cartridge rows place the two populations for the three rings.
+The optical grouping is distinct from the simulation collection: every
+physical quartz core is sensitive and retains its own fibre identifier.
+There are 48\,648 sensitive cores across both ends.
+
+The local thermal allocation uses a nominal 40.7 V sensor bias, a 5 degree C
+sensor planning temperature and 0 degree C coolant supply. Nominal local
+heat is 109.47 W per end including conversion losses; a 3 K ideal water rise
+corresponds to 0.00872 kg\,s$^{-1}$ per end. Beam heating is unspecified.
+These are operating assumptions for service sizing, not measured thermal or
+radiation performance.
+
+The standalone FCAL descriptor contains fibre, component, population, ring,
+sector, side and system fields. Side one and two identify the signed ends;
+population zero and one identify long and short fibres. The fixture uses
+system ten, independently of the ECAL namespace. Composition into a common
+detector requires a coordinated identifier map as well as geometry integration.
+
+\section{Simulation and event data}
+\label{sec:calo-simulation}
+
+DD4hep compact descriptions and C++ factories construct the explicit
+sampling and passive volumes. ROOT native checks examine shapes, transforms,
+constituents, sensitive identifiers and overlaps; Geant4 stepping then records
+energy deposition in the active media. Local board and package proxies
+participate in particle transport even though their electrical function is
+not simulated.
+
+The retained shower studies use DD4hep 1.38, ROOT 6.40.04 and Geant4 11.4.3
+with FTFP\_BERT, 0.7 mm production range cuts and a 5 mm charged-particle
+active-step cap. Range cuts set secondary-production thresholds rather than
+directly specifying a detector spatial resolution~\cite{calo-geant}. Each
+sample has zero magnetic field and contains only the calorimeter assembly
+named in its protocol. The tracker, magnet and neighbouring calorimeters
+therefore contribute no upstream material or shower leakage recovery to
+these results.
+
+ECAL cells accumulate active liquid argon deposition. HCAL cells accumulate
+deposition in the recessed polystyrene cores. FCAL records deposition in
+individual quartz cores, with passive buffers and photodetector hardware.
+Neither Cherenkov production and collection in FCAL nor scintillation,
+quenching, light transport and SiPM saturation in HCAL are simulated. The
+LAr results likewise contain no charge collection, shaping, noise or
+electronics transfer function.
+
+The common software provides EDM4hep calorimeter hit and cluster I/O,
+64-bit cell identifiers, cell-centre conversion and deposited-energy-fraction
+truth associations. Physical clustering and generic digitization algorithms
+are not supplied for these three technologies. The generic algorithm
+interfaces reject execution without an implemented physical backend. The
+gain operations in the following sections act on the summed deposited
+energy and do not implement spatial shower reconstruction.
+
+Serial and twelve-worker controls compare saved identifiers, energies and
+positions by primary event. Native stepping and persisted readback are
+checked separately. Geometry audits record zero overlaps at
+$10^{-5}$ mm for the respective checked assemblies; this numerical result
+does not qualify unconstructed external routes or structural tolerances.
+All response statistics retain zeros and tails. The reported widths use
+sample standard deviations, without Gaussian fits or tail removal.
+
+\section{Single particle response}
+\label{sec:calo-response}
+
+Let $S$ denote the active deposited energy and $E_\mathrm{true}$ the total primary
+energy. The raw fractional response is $R=S/E_\mathrm{true}$, and its relative
+width is
+\[
+  C_R=\frac{s(R)}{\overline R}.
+\]
+For a constant scalar calibration $f$, $\widehat E=S/f$. The ratio
+$s(S)/\overline S$ is unchanged by this scaling, while
+$s(\widehat E)/E_\mathrm{true}$ depends on the chosen scale. Angular-cohort
+widths also include variation of the mean response with direction. They are
+not interchangeable with fixed-direction energy resolution.
+
+\subsection{Electromagnetic calorimeter}
+
+The ECAL sample contains 10\,000 electrons with total energy 10--80 GeV,
+uniform signed $\eta$ over $-3$ to 3 and full azimuth. It uses the complete
+ECAL with the one metre warm-envelope gap. There are no zero-response
+primaries. The inclusive mean $R$ is 0.163136 and its sample standard
+deviation is 0.0185527.
+
+\begin{table}[htbp]
+\caption{LAr ECAL raw response for the mixed-energy electron sample.
+Intervals are pointwise 95 percent whole-event bootstrap intervals from
+1000 draws.}
+\label{tab:ecal-response}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Population & Events & Mean $R$ & $C_R$ [percent]\\
+\midrule
+Inclusive & 10\,000 & 0.16314 & 11.37 [11.25, 11.50]\\
+$0\leq|\eta|<1.2$ & 3999 & 0.15309 & 4.74 [4.64, 4.84]\\
+$1.2\leq|\eta|<1.5$ & 999 & 0.13679 & 5.87 [5.41, 6.32]\\
+$1.5\leq|\eta|\leq3$ & 5002 & 0.17643 & 8.73 [8.53, 8.95]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/ecal-response.pdf}
+\caption{Raw ECAL response width in the three stated $|\eta|$ regions.
+Whiskers show pointwise 95 percent bootstrap intervals. The cohort mixes
+energies from 10 to 80 GeV.}
+\label{fig:ecal-response}
+\end{figure}
+
+An implemented gain diagnostic uses sixty $|\eta|$ bins and five folds.
+For each held-out fold, the gain is the training-only mean of $S/E_\mathrm{true}$;
+application uses $\widehat E=S/g(|\eta|)$ and takes no true energy. Truth
+direction is supplied ideally. There is no held-out recentering, clipping or
+response selection. The inclusive held-out width is 3.74 percent
+[3.54, 3.96], with regional widths 3.04, 3.74 and 4.22 percent in the same
+three regions. The inclusive mean $\widehat E/E_\mathrm{true}$ is 1.00004.
+Bootstrap draws refit every training fold. These are conditional exploratory
+cross-validation results of the deposited-energy gain model. They do not
+establish independently validated detector reconstruction or a stochastic
+resolution parameterization.
+
+\subsection{Hadronic calorimeter}
+
+The HCAL angular cohort contains 10\,000 negative pions at 50 GeV total
+energy, uniform signed $\eta$ over $-3$ to 3 and full azimuth. Its inclusive
+mean $S$ is 0.519338 GeV, sample standard deviation 0.089537 GeV and relative
+width 17.2406 percent. Three primaries have zero response and are retained.
+This distribution includes angular nonuniformity, inactive regions and
+shower leakage in the standalone HCAL.
+
+A separate fixed-direction study uses $\eta=0$, $\phi=-0.75^\circ$.
+The direction is selected from geometry before showers. Its central ray
+crosses all sixty active layers and 1800.154 mm of steel. Nine front-face
+offsets at $\pm5$ mm cross at least 58 layers, with mean 59.333; this finite
+neighbourhood does not define continuous acceptance.
+
+An independent 2000-event calibration freezes
+$f_s=0.0127905053$ before the 10\,000-event evaluation. Its pointwise
+95 percent interval is [0.0127421521, 0.0128381068]. The calibration includes
+modeled sampling, geometric and hadronic losses. It is an effective visible
+fraction for this energy and direction.
+
+\begin{table}[htbp]
+\caption{HCAL fixed-direction held-out evaluation. All 10\,000 primaries
+are included; none has zero response.}
+\label{tab:hcal-response}
+\centering\small
+\begin{tabular}{@{}p{82mm}r@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Mean raw $S$ & 0.639114 GeV\\
+Sample $s(S)$ & 0.061627 GeV\\
+$s(S)/\overline S$ & 9.6426 percent\\
+Mean $S/f_s$ & 49.9678 GeV\\
+Mean bias relative to 50 GeV & $-0.0644$ percent\\
+$s(S)/(f_s\,50\,\mathrm{GeV})$ & 9.6364 percent\\
+95 percent interval on preceding width & [9.2282, 10.0968] percent\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The interval resamples both calibration and evaluation populations in
+1000 draws, refitting the shared scale each time. Evaluation is never
+recentered. This conditional result contains no photostatistics, electronic
+noise, threshold or readout time-window effects, and does not determine jet
+response or containment at other energies.
+
+\subsection{Forward calorimeter}
+
+FCAL response is raw quartz deposited energy. For each particle species,
+the study contains 10\,000 angular events, 2000 independent fixed-direction
+calibration events and 10\,000 held-out fixed-direction evaluation events,
+all at 50 GeV total energy. The two species are electrons and negative pions.
+The fixed point is $\eta=4.2$, $\phi=22.5^\circ$ on the positive end. Its
+central ray and nine $\pm1.5$ mm front-plane offsets retain both fibre
+populations through the sampling annulus.
+
+The calibration defines $f=\overline{S/50\,\mathrm{GeV}}_\mathrm{cal}$ and
+$T=S/(f\,50\,\mathrm{GeV})$. Separate species scales describe deposited-energy
+shapes; they do not establish a common optical calibration or compensation.
+
+\begin{table}[htbp]
+\caption{FCAL fixed-direction held-out response. Pointwise 95 percent
+intervals use 1000 two-sample bootstrap draws with scale refitting. Each
+column contains 10\,000 evaluation events and zero zero-response primaries.}
+\label{tab:fcal-response}
+\centering\small
+\begin{tabular}{@{}p{48mm}rr@{}}
+\toprule
+Quantity & Electron & Negative pion\\
+\midrule
+Mean $S$ [GeV] & 0.0718653 & 0.199001\\
+$s(S)$ [GeV] & 0.00631715 & 0.0458010\\
+$s(S)/\overline S$ [percent] & 8.7903 & 23.0155\\
+95 percent interval & [8.6456, 8.9288] & [22.6528, 23.3850]\\
+$f$ [percent] & 0.143680 & 0.400644\\
+Mean $T$ & 1.00035 & 0.993403\\
+$s(T)$ & 0.087934 & 0.228637\\
+95 percent interval on $s(T)$ & [0.086391, 0.089405] & [0.224638, 0.232667]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The angular cohorts share 10\,000 directions with uniform
+$|\eta|=3.8$--5.0, equal-probability signs and full global azimuth. For
+electrons the mean $S$ is 0.112251 GeV and relative width 55.9466 percent;
+for pions they are 0.203630 GeV and 22.7249 percent. Each cohort retains
+24 zero-response primaries, located in the modeled seams. Fifteen azimuthal
+bins of width $24^\circ$ do not resolve the $0.4^\circ$ joints. At
+$|\eta|=3.8$, the primary annular path covers 1161.64 mm of the 1200 mm
+nominal axial sampling depth. The lower-edge geometry remains in the sample.
+
+Matched 200-event numerical controls reducing the range cut from 0.7 to
+0.07 mm shift the mean deposition by 2.40 percent for electrons and
+3.92 percent for pions. These controls do not establish production-cut
+convergence or a global systematic error. Statistical intervals exclude
+transport-model, material, optical and engineering systematics. The observed
+default neutron tracking cutoff is 10\,000 ns and 0 MeV; no detector
+readout time window is added.
+
+\section{Scope of the system representation}
+\label{sec:calo-scope}
+
+The implemented geometry resolves sampling material, sensitive boundaries,
+inactive regions and local service material at the level needed for the
+reported particle-transport studies. Repeated ECAL periods, HCAL carriers
+and finite FCAL fibres retain their own transforms and readout mappings.
+Effective recipes specify occupied material explicitly, including electrode
+PCBs, semiconductor packages, cooling fluid assumptions and the FCAL buffer.
+
+The maintained tracker and ECAL export, the deep HCAL assembly and the FCAL
+body have different construction scopes. A complete calorimeter response
+requires common geometry and identifiers, upstream passive material,
+intercalorimeter leakage accounting and a consistent magnetic field. The
+present single-particle studies provide subsystem deposition benchmarks.
+They do not supply digitized LAr charge, tile light or quartz Cherenkov signals,
+nor reconstructed combined calorimeter or particle-flow performance.
+
+Structural loads, pressure and vacuum integrity, external service connections,
+thermal and hydraulic behaviour, radiation damage and sustained readout
+throughput require engineering qualification beyond the explicit transport
+material and planning budgets given here. These boundaries define the
+accuracy of the system description and the interpretation of its response
+results.
+
+\input{chapters/calorimeter-references}
