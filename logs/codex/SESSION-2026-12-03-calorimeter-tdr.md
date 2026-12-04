@@ -1,37 +1,62 @@
-# Calorimeter TDR chapter
+# Calorimeter chapter and task accounting
 
-## Requests and scope
+## User requests
 
-The user requested a maximum20-page description of the implemented calorimeter system, excluding discarded alternatives and references to GitHub decision documents. The user then clarified that the deliverable is a chapter following the already-described tracker, not a new TDR. The resulting package uses the existing TDR house style, chapter3 extract wrapper, no cover/contents, current component descriptions and public technology references. No Overleaf publication was requested or performed.
+The user requested a maximum 20-page description of the implemented calorimeter system, excluding discarded alternatives and references to GitHub decision documents. They clarified that this is a chapter after the existing tracker, rather than a new TDR. They then explicitly authorized pushing the completed chapter to upstream Overleaf and requested a PR capturing the task and token usage.
 
-## Inputs and boundaries
+## Sources and scope
 
-Merged main input: d2b7e382c993804b0654f6ec88e16449ae6455da. Existing TDR input:80a6c998cb9002d0d116bd8c4a414193e904bbd2. A dedicated task worktree preserves other work. The maintained exporter uses restored-sampling.json with1000mm front gap. The coordinator stated this scope to the user. Opt-in400mm geometry is not substituted for matched1m response. DeepHCAL andFCAL remain explicitly separate native assemblies; no combined detector or engineering acceptance is inferred.
+The implementation input is merged main `d2b7e382c993804b0654f6ec88e16449ae6455da`. The existing TDR input was `80a6c998cb9002d0d116bd8c4a414193e904bbd2`. A dedicated worktree preserved other work.
 
-## Specialist assignments and findings
+The maintained exporter selects `restored-sampling.json` with a 1000 mm front gap. This scope was stated to the user and matched to its retained response evidence. The opt-in 400 mm configuration was not substituted for that response sample. The deep HCAL and FCAL are described as their actual standalone native assemblies. Their envelope drawings and deposition results do not imply common detector construction or engineering acceptance.
 
-Three prepared read-only assignments in the same-stem assignments directory pin the merged source before dispatch, grant no file writes or further delegation, and return evidence to the coordinator. Explicit generic-agent role instructions were supplied; no native-profile loading is claimed.
+The chapter has no cover, contents, development chronology, discarded technology comparisons or GitHub decision bibliography. Public technology references remain in the chapter; source hashes and implementation identity are external in `evidence.json`. No detector parameters or scientific reference results were changed, and no new simulation was run.
 
-- CALOTDR-CaloTech-20261203 independently recomputed maintained ECAL compartment boundaries, logical counts and transforms, and checked HCAL/FCAL component inventories. The presampler uses LAr core rather thanPb; physical sensitive counts differ from logical readout. HCAL powered electronics channels differ from connected tiles.
-- CALOTDR-SysArch-20261203 distinguished maintained1000mm-gap export from the400mm opt-in union, verified deepHCAL apothems separately from old shallow context, and identified FCAL standalone placement/namespace. Envelope differences do not certify engineering service clearances.
-- CALOTDR-PhysVal-20261203 checked retained statistics/protocols and arithmetic. ECAL mixed10–80GeV widths and held-out gain diagnostic are conditional deposition results; HCAL2k+10k and FCAL species2k+10k scales are independent of evaluation. Raw deposition is not digitized optical/charge response. No simulations were run by reviewers.
+## Specialist assignments
 
-The coordinator owns chapter prose, five deterministic vector figures, evidence manifest, preview wrapper, rendering and repository closeout. Independent PubDoc audit follows a concrete chapter revision.
+Prepared assignments in the same-stem `assignments` directory record the full input revision, mandate, read-only scope, deliverable and completion condition before dispatch. Explicit instructions were supplied to generic agents; native profile loading was not claimed. No child received file ownership or permission for further delegation.
 
-## Work and checks
+- **CaloTech** checked ECAL compartments, transforms, materials and counts, together with HCAL and FCAL inventories. The barrel presampler uses an LAr core; physical sensitive elements, logical cells and installed electronics capacity are distinct quantities.
+- **SysArch** checked maintained ECAL bounds, deep HCAL apothems, service interfaces and the separate FCAL position and identifier namespace. Old shallow HCAL context was not used for the deep model.
+- **PhysVal** checked protocols, saved statistics, observable definitions and calibration/evaluation populations. Deposited-energy widths and gain diagnostics are distinguished from digitized or reconstructed detector performance.
+- **PubDoc** reviewed concrete chapter revision `383955af12393cc2b0d296185d9e2cf73a3bdc17`, independently of its author. The review found an unqualified analytic FCAL interaction-length average and a minor fabrication implication. The optional material averages were removed and the wording changed to cassette geometry variants. No other material claim error was found.
 
-The chapter has no internal decision citations, development chronology or discarded technology comparisons. Provenance is external in evidence.json. Existing copied style remains byte-identical to the published tracker TDR. No detector parameters, accepted evidence or source geometry were modified.
+The coordinator authored the chapter, generated five vector figures, reconciled findings and handled integration and publication.
 
-Source pins and all five vector figure hashes pass the standard-library check. Chapter scope, public citations, figure presence and local cross-reference checks pass. Local Tectonic required network permission to fetch missingTeX resources. Cached-only initial render lacked size11.clo; pdfTeX-specific style primitives and microtype features required preview-wrapper-only XeTeX compatibility handling. The house style and deployable chapter stayed unchanged. HostedCI uses the normalpdfLaTeX build. Final render/review results will be recorded after inspection.
+## Rendering and validation
 
-## Accounting
+The chapter-only normal pdfLaTeX build passed in CI run `47087999368`: **14 pages including references**, resolved references and no overfull boxes. The final PDF was downloaded and every page visually inspected. Source/figure hash checks and the chapter contract check pass. The proportional HCAL carrier diagram uses its actual face dimensions.
 
-Exact per-turn client usage counters and stable turn identifiers are not exposed in this active session. Usage remains empty rather than estimated, including separate agent counters. No raw private client state was collected.
+Local Tectonic rendered the complete existing TDR with the new chapter: **46 pages**, with the calorimeter opener on PDF page 33, no unresolved references and no overfull boxes. Its temporary XeTeX wrapper disables pdfTeX-only preview features; the upstream house style is unchanged. Existing tracker chapters and style were verified byte-identical to the input. Online Overleaf UI recompilation was not observed.
 
-Independent publication audit CALOTDR-PubDoc-20261203 prepared before dispatch at chapter revision 383955af12393cc2b0d296185d9e2cf73a3bdc17; read-only; no file ownership or further delegation.
+Initial cached rendering lacked TeX resources. Network permission enabled their download. Local preview compatibility required wrapper-only handling of pdfTeX primitives and microtype features; a deprecated math font command was corrected in the chapter. One figure regeneration invocation used the wrong working-directory path and was rerun correctly. A tracking-role mismatch was corrected before final project validation.
 
-PubDoc reviewed383955af12393cc2b0d296185d9e2cf73a3bdc17. Geometry/count/material/readout/response tables and chapter constraints passed. A medium finding identified analytic FCAL reference interaction lengths being presented without distinction from native transport lengths; those optional averages were removed. A low fabrication implication was corrected to cassette geometry variants. No other material finding. Existing records/prose were not treated as engineering acceptance.
+The GitHub connector rejected PR creation with HTTP 403; the authorized CLI fallback created draft PR163. Initial token-site CI failed because the new interaction record was absent. Capture and synchronization supplied that record; the subsequent token-site run passed. The hosted chapter build and unrooted check passed; the source-head project build also passed. Final project, software, session, interaction and token validators, plus token-site generation, pass locally.
 
-## Authorized Overleaf publication
+## Overleaf publication
 
-The user subsequently requested: Once done, please push it to the upstream overleaf. This explicitly authorizes publication after completion and supersedes the earlier no-publication scope. Upstreammain fetched at80a6c998cb9002d0d116bd8c4a414193e904bbd2. The chapter is inserted after tracker; existing tracker sources/data stay unchanged. NormalpdfLaTeX hostedCI for the chapter passed at78130fe7 with14pages, resolved references and no overfull boxes. LocalTectonic14pages was visually inspected page by page; a schematic carrier face was then made proportional to its actual dimensions before final rendering. Source contract/inventory/project/session checks pass after correcting a tracking role mismatch. ConnectorPR creation returned403; authorizedCLI fallback created draftPR163. Initial token-siteCI failed because the newPRinteractionfile was absent; capture/sync supplies that file before finalCI.
+The user's explicit publication request superseded the earlier local-review-only scope. Ordinary fast-forward pushes published the chapter after the tracker and updated the TDR introduction to include calorimetry. Independent `git ls-remote` verified upstream main at:
+
+`069276c13b26567b4c42a4617591dd72fa63cc0d`
+
+`overleaf-publication.json` records the exact source, hashes, compilation scopes and remote receipt. The parent gitlink is updated. The chapter sources, five vector figures, publication receipt, paired session, tracking and interaction records are retained in draft PR163. No human design or engineering acceptance was recorded.
+
+## Exact partial token accounting
+
+The app listing identified this task as **Write 20-Page Calorimeter TDR**, thread `01a23a57-f5cd-7fc1-bbc6-b9308d0bb9e9`. Usage-only recovery selected that parent and its three verified spawn-edge children. It did not query conversation items or retain raw private rollouts.
+
+Five closed turns are imported into the paired JSON: the initial interrupted coordinator turn, CaloTech geometry, SysArch interfaces, PhysVal response and PubDoc review. Separate per-thread request observations were reconciled against cumulative increases and persisted turn ordinals; no parent aggregate was added to child totals.
+
+| Counter | Observed closed-turn sum |
+| --- | ---: |
+| Input | 11,267,542 |
+| Cached input, subset of input | 10,703,488 |
+| Output | 28,474 |
+| Reasoning output, subset of output | 4,786 |
+| Total | 11,296,016 |
+
+These cover five closed turns and 88 usage requests. The active coordinator continuation and later closeout calls are provisional and excluded until their turn boundary closes. This is a partial observed total, not the final task total. Execution model labels are unavailable. Counts include repeated and cached context; no cost estimate or guessed counters are supplied.
+
+The source inventory and attribution are `logs/usage/USAGE-2026-12-03-calorimeter-chapter.json` and its same-stem Markdown file. Initial statements that counters were unavailable describe the collection state before this recovery; exact closed-turn observations now supersede them. Canonical usage ownership remains unique and synchronized with `interactions/pr-0163.json`.
+
+Closeout corrections: the session validator required a UTC timestamp ending in Z, and token-site generation required output under `_site/`. Both command inputs were corrected before the final validation and publication of this accounting update.
