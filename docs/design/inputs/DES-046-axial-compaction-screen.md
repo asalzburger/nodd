@@ -7,6 +7,10 @@
 Source examined: `8153129e07d92a17dccca6fa0226ae5142398941`.
 No detector configuration, exported/native geometry or response sample is changed.
 
+The [joint ECAL and HCAL plan](DES-032-reduced-gap-development-plan.md)
+uses the 80 mm allowance case below as its first compact pair and compares
+it with intermediate whole-row layouts.
+
 ![Proposed compact HCAL with previous outline and service-exit reservation](../../layouts/figures/LAYOUT-002-HCAL-compact-proposal-rz.png)
 
 The21November drawing shows the80 mm-allowance candidate below. Solid orange is
