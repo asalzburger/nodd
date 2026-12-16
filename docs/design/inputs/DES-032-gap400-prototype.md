@@ -5,6 +5,11 @@ PR above the 1 m-gap restored LAr working baseline. Parent implementation source
 `7a9da4490f3bbe89f9d55fbfcadc795a3889139b`; baseline selection is PR150.
 No engineering sign-off or physical side-port connection is implied.
 
+The [2026-12-16 development plan](DES-032-reduced-gap-development-plan.md)
+starts from this prototype and identifies the service, forward-interface,
+material and response studies needed before choosing a maintained reduced gap.
+It is a planning proposal; the implementation and baseline below are unchanged.
+
 **NODD DESIGN CHOICE:** translate both complete restored endcaps 600 mm toward
 the IP, retaining barrel geometry, 650 mm endcap depth, all materials, local
 solids, readout and vessel/bath/wall budgets. Warm endcaps become abs(z)=4500–5660
