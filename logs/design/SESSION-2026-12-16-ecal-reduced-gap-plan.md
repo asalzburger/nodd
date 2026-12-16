@@ -152,3 +152,92 @@ Explicit role assignment through the generic collaboration tool; native profile 
   "completion": "Name examined revision, evidence already present versus missing, recommended benchmarks/controls/criteria decisions, actual checks and limitations."
 }
 ```
+
+## Fixed-plan review contract GAPPLAN-SYSARCH-02
+
+```json
+{
+  "id": "GAPPLAN-SYSARCH-02",
+  "role": "SysArch",
+  "input_revision": "ef43bbf2e1fbeae55595530567a2ab391e9220b3",
+  "inputs": [
+    "docs/design/inputs/DES-032-reduced-gap-development-plan.md",
+    "docs/design/inputs/DES-032-gap400-prototype.md",
+    "docs/validation/lar-gap400/README.md",
+    "docs/validation/lar-restored/README.md",
+    "docs/validation/lar-gap10k/README.md",
+    "docs/design/inputs/DES-046-axial-compaction-screen.md"
+  ],
+  "mode": "read-only",
+  "writable_paths": [],
+  "task": "Review the committed reduced-gap development plan for physical interface omissions, incorrect consequences or sequencing that would create a misleading feasibility/adoption claim. Read primary geometry/routing sources first. Planning only; do not request construction certification beyond simulation relevance. No writes, new simulations, publication or further delegation.",
+  "deliverable": "Return only actionable findings or a concise no-blocker statement with exact revision, actual checks and limitations, for coordinator curation.",
+  "completion": "Report whether a substantive correction is needed before publishing this planning draft; technical assessment only, no human sign-off."
+}
+```
+
+## Fixed-plan review contract GAPPLAN-PHYSVAL-02
+
+```json
+{
+  "id": "GAPPLAN-PHYSVAL-02",
+  "role": "PhysVal",
+  "input_revision": "ef43bbf2e1fbeae55595530567a2ab391e9220b3",
+  "inputs": [
+    "docs/design/inputs/DES-032-reduced-gap-development-plan.md",
+    "docs/design/inputs/DES-032-gap400-prototype.md",
+    "docs/validation/lar-gap400/README.md",
+    "docs/validation/lar-restored/README.md",
+    "docs/validation/lar-gap10k/README.md",
+    "docs/design/inputs/DES-046-axial-compaction-screen.md"
+  ],
+  "mode": "read-only",
+  "writable_paths": [],
+  "task": "Review the committed reduced-gap development plan for scientific study omissions, misleading transfer of old results, inadequate controls or prospective acceptance/uncertainty mistakes. Read primary validation sources before the plan. Planning only; do not invent acceptance thresholds. No writes, new simulations, publication or further delegation.",
+  "deliverable": "Return only actionable findings or a concise no-blocker statement with exact revision, actual checks and limitations, for coordinator curation.",
+  "completion": "Report whether a substantive correction is needed before publishing this planning draft; technical assessment only, no human sign-off."
+}
+```
+
+## Fixed-plan review outcomes
+
+Both reviewers examined `ef43bbf2e1fbeae55595530567a2ab391e9220b3` using
+`git show` for all six assigned inputs. GAPPLAN-SYSARCH-02 found no substantive
+correction needed: physical interfaces, fixed-HCAL consequences and proportional
+engineering gates are accurately scoped. GAPPLAN-PHYSVAL-02 found no substantive
+scientific correction needed: controls, prospective criteria, energy closure,
+uncertainties and conditional combined-detector claims are appropriately defined.
+Both assessments were read-only; no numerical results were reproduced and no
+human sign-off was granted. The plan bytes remain unchanged after this review.
+
+## Draft publication
+
+Dedicated branch push succeeded. The first connector PR-creation attempt was
+rejected by automatic approval review for an unverified disclosure/destination.
+Read-only verification established that source/destination are the same existing
+public `asalzburger/nodd` repository with ADMIN access. A documented retry reached
+GitHub but the connector lacked integration write permission (403). The existing
+authenticated `gh pr create --draft` workflow then succeeded:
+https://github.com/asalzburger/nodd/pull/164
+Connected readback verified PR164 open/draft, targeting main, at plan commit
+ef43bbf2e1fbeae55595530567a2ab391e9220b3, with no discussion comments at capture.
+No merge or ready action was performed. The network-sandbox failure on the first
+repository-identity command was retried with the required escalation and passed.
+
+The new Git objects were inspected: only curated documentation/records, no raw
+simulation payload. Largest changed blob is the existing352049byte tracking
+register; new plan21490bytes and initial narrative9231bytes. Initial staged
+whitespace validation caught an extra EOF blank line; corrected before commit.
+
+Session summary ran successfully; this task has no observed input/output token
+counters. Global historical M1 totals are not attributed to this new session.
+
+## Final documentation checks
+
+Project validation:121tasks,56documents,24reviewrounds pass. Session validation:
+337records pass. PR interaction validation:141records pass. Canonical token
+validation passes with no usage added by this task. Git whitespace checks pass,
+and the plan is byte-identical to reviewedef43bbf2. Local links and workflow
+contracts passed as recorded above. Session summary for this task:one session,
+zero observed usage turns; all token sumsnull/unavailable. Native simulations,
+geometry/engineering qualification and response studies were not run.
