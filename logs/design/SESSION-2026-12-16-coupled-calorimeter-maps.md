@@ -103,7 +103,7 @@ Obtain explicit publication approval before further remote changes. Engineering 
     "docs/validation/coupled-calorimeters/figures/interfaces.png"
   ],
   "task": "Draw polished, legible scientific R\u2013Z layouts for A to E in plan order, common scale, layer and envelope distinctions, overlaid comparison, service/access space, optional forward and elbow detail in second image. Work from existing dimensions with consistent detector colours. No other edits, delegation, publication or commits.",
-  "deliverable": "Deterministic Matplotlib script and two readable PNG figures. Use MPLBACKEND=Agg MPLCONFIGDIR=/private/tmp/rz-mpl /Users/salzburg/Documents/work/installed/acts-nodd/pyvenv/bin/python tools/hcal_response/coupled_rz.py . Keep each figure under 1 MB. Check images visually.",
+  "deliverable": "Deterministic Matplotlib script and two readable PNG figures. Use MPLBACKEND=Agg MPLCONFIGDIR=/private/tmp/rz-mpl $PLOT_PYTHON tools/hcal_response/coupled_rz.py . Keep each figure under 1 MB. Check images visually.",
   "completion": "Verify coordinates against plan and model, send short summary of limitations and results."
 }
 ```
@@ -130,3 +130,17 @@ Obtain explicit publication approval before further remote changes. Engineering 
   "completion": "Report findings against this exact commit. Technical assessment only."
 }
 ```
+
+## Accounting correction · 2026-12-16
+
+After the study closed, the user explicitly requested publication, token accounting and labelling. [Draft PR #165](https://github.com/asalzburger/nodd/pull/165) is stacked on the planning branch. The earlier publication block is resolved. The [publication journal](../codex/SESSION-2026-12-16-coupled-maps-publication.md) records the follow-up.
+
+The [selected inventory](../usage/USAGE-2026-12-16-pr165-coupled-study.json) replaces the earlier unknown measurement for this study. Its five verified closed turns comprise 21,504,766 input and 69,252 output tokens, for **21,574,018 total**. Cached input (21,138,254) and reasoning output (13,130) are subsets. Planning and the active publication request are excluded.
+
+| Completed work | Observed tokens |
+| --- | ---: |
+| Coordinator, native scans and comparison | 9,208,141 |
+| SysArch, interfaces | 4,289,756 |
+| PhysVal, acceptance criteria and pilot | 3,118,155 |
+| CaloTech, R–Z figures | 2,660,836 |
+| PhysVal, independent results review | 2,297,130 |
