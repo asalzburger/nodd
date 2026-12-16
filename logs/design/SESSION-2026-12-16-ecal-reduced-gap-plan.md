@@ -241,3 +241,8 @@ and the plan is byte-identical to reviewedef43bbf2. Local links and workflow
 contracts passed as recorded above. Session summary for this task:one session,
 zero observed usage turns; all token sumsnull/unavailable. Native simulations,
 geometry/engineering qualification and response studies were not run.
+
+Closeout correction: the validator rejected a qualitative source-review entry
+represented as a PASS command check without an observed exit code. Removed that
+entry from command checks; the separate assessment findings remain in this
+narrative. Preserved the failed validation and reran record/interaction checks.
