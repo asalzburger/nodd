@@ -192,7 +192,12 @@ def assemble():
         for width in (500, 550, 600):
             key = f"{pair}-{width}"
             cases[key], paths[key] = case(pair, width, hardware[PAIRS[pair][1]]["depth_mm"])
-    result = dict(status="Isolated PROTOTYPE / unresolved cold and hydraulic interfaces",
+    # For the largest endcap jacket, simultaneous side-corner and
+    # rear-support clearance impose incompatible bounds on setback.
+    minimum = max(BEND-u-math.sqrt((BEND-50-CLEAR)**2-(r-START["endcap"])**2)
+                  for r, u in zip(sector_ports.RADII["endcap"][1:], (-150, -100, 0)))
+    result = dict(corner_minimum_setback_mm=minimum, plate_maximum_setback_mm=360-50-CLEAR,
+                  status="Isolated PROTOTYPE / unresolved cold and hydraulic interfaces",
                   coincident_utility_mm2=sum(s["utility_occupied_area_mm2"] for s in STATIONS.values()),
                   cable_counts={s: v["cable_counts_per_station"] for s, v in STATIONS.items()},
                   stations=stations, HCAL=summaries, cases=cases)

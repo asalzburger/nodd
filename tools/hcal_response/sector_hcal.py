@@ -3,7 +3,6 @@
 Design choices and physical limits: docs/validation/service-sector/hcal.md.
 Coordinates are [tangential x, radial apothem r, outward abs(z) u], in mm.
 """
-import copy
 import hashlib
 import json
 import math
@@ -55,6 +54,18 @@ def _flow(heat, diameter_mm, config):
                 velocity_m_s=mass / (1000 * area))
 
 
+def _segment_box_clearance(route, box):
+    """Conservative capsule-to-box clearance for the axis-aligned fixture."""
+    a, b = route['points_xru_mm']
+    distance2 = 0.0
+    for low, high, x, y in zip((v[0] for v in box['bounds_xru_mm']),
+                               (v[1] for v in box['bounds_xru_mm']), a, b):
+        lo, hi = min(x, y), max(x, y)
+        separation = max(0.0, low - hi, lo - high)
+        distance2 += separation ** 2
+    return math.sqrt(distance2) - route['outer_diameter_mm'] / 2
+
+
 def build(half):
     """Return both ends, all60 layers, reservations and adverse series hydraulics.
 
@@ -88,7 +99,8 @@ def build(half):
     result_layers, ports, branches = [], [], []
     row_heat = [0.0] * 3
     counts = dict(common_cassettes_last_row=0, edge_cassettes_last_row=0,
-                  cooling_branches=0, boards_last_row=0, tiles_last_row=0)
+                  cooling_branches=0, boards_last_row=0, tiles_last_row=0,
+                  direct_trunk_feeds_per_end=0)
     minimum_axis_pitch = math.inf
     minimum_bore_face_clearance = math.inf
     minimum_header_face_clearance = math.inf
@@ -131,11 +143,14 @@ def build(half):
             for branch_index, xlocal in enumerate(unit['axes']):
                 x = unit['x'] + xlocal
                 bid = f'{unit["id"]}-b{branch_index}'
+                direct = abs(x) < TRUNK_OD_MM / 2
+                counts['direct_trunk_feeds_per_end'] += int(direct)
                 per_branch_heat = [value * nrows / unit['boards'] for value in unit['heat_W']]
                 flow = [_flow(q, 1.6, unit_config) for q in per_branch_heat]
-                # End continuations plus interior pipes/row joints span -H to+H.
-                # The extra65mm at each end reaches the new collector axes.
-                length_m = (2 * half + 130) / 1000
+                # Direct branches stop at the trunk surface on both ends.
+                endpoint = half + 65 - (math.sqrt((TRUNK_OD_MM / 2) ** 2 - x ** 2)
+                                             if direct else 0)
+                length_m = 2 * endpoint / 1000
                 for value in flow:
                     dynamic = (length_m / .0016) * 1000 * value['velocity_m_s'] ** 2 / 2
                     value.update(length_m=length_m, L_over_D_dynamic_Pa=dynamic,
@@ -158,9 +173,12 @@ def build(half):
                         source_cassette_global_z_mm=row + layer['axial_phase_mm'],
                         point_xru_mm=point, outward_direction_xru=[0, 0, 1],
                         flange_bore_centre_xru_mm=[x, radius, half - 10]))
+                    target = (f'radial-trunk-end{end}' if direct
+                              else f'L{index}-header-end{end}')
                     geometry['routes'].append(dict(id=pid, role='branch_continuation',
-                        end=end, source_port=pid, target_port=f'L{index}-header-end{end}',
-                        points_xru_mm=[point, [x, radius, half + 65]],
+                        end=end, source_port=pid, target_port=target,
+                        direct_compound_manifold_feed=direct,
+                        points_xru_mm=[point, [x, radius, endpoint]],
                         outer_diameter_mm=2, inner_diameter_mm=1.6,
                         material_status='New continuation; no installed material/mass claim'))
         for end in (-1, 1):
@@ -171,12 +189,14 @@ def build(half):
                 outer_diameter_mm=HEADER_OD_MM, inner_diameter_mm=HEADER_ID_MM,
                 target_port=f'radial-trunk-end{end}',
                 material_status='Geometric reservation; wall material/rating/tee unselected'))
-            right = min(axes[-1] + 20, (radius - 18) * tan - 3)
-            boxes = [('connector', [[right - 40, right], [radius - 10, radius + 10],
+            # Put connector/access and support feet between real branch axes.
+            right = (axes[-2] + axes[-1]) / 2
+            left = (axes[0] + axes[1]) / 2
+            boxes = [('connector', [[right - 20, right + 20], [radius - 10, radius + 10],
                                     [half + 5, half + 25]]),
-                     ('access', [[right - 80, right], [radius - 18, radius + 18],
+                     ('access', [[right - 40, right + 40], [radius - 18, radius + 18],
                                  [half + 80, half + 115]]),
-                     ('support', [[axes[0] + 20, axes[0] + 40], [radius - 8, radius + 8],
+                     ('support', [[left - 10, left + 10], [radius - 8, radius + 8],
                                   [half + 110, half + 120]])]
             for role, bounds in boxes:
                 geometry['boxes'].append(dict(id=f'L{index}-{role}-end{end}', end=end,
@@ -198,6 +218,25 @@ def build(half):
         raise ValueError('Proposed flange holes fail spacing/sector face')
     if minimum_header_face_clearance <= 0 or min_last_to_flange < -1e-8:
         raise ValueError('Header/last-row geometric screen failed')
+    minimum_box_pipe_clearance = math.inf
+    box_pipe_conflicts = []
+    box_box_conflicts = []
+    for i, box in enumerate(geometry['boxes']):
+        for route in geometry['routes']:
+            if route['end'] != box['end']:
+                continue
+            gap = _segment_box_clearance(route, box)
+            minimum_box_pipe_clearance = min(minimum_box_pipe_clearance, gap)
+            if gap < -1e-8:
+                box_pipe_conflicts.append([box['id'], route['id'], gap])
+        for other in geometry['boxes'][i + 1:]:
+            if box['end'] != other['end']:
+                continue
+            if all(min(a[1], b[1]) - max(a[0], b[0]) > 1e-8
+                   for a, b in zip(box['bounds_xru_mm'], other['bounds_xru_mm'])):
+                box_box_conflicts.append([box['id'], other['id']])
+    if box_pipe_conflicts or box_box_conflicts:
+        raise ValueError('Reservation clashes: ' + str((box_pipe_conflicts[:3], box_box_conflicts[:3])))
     source_paths = ['tools/hcal_response/model.py', 'tools/hcal_response/edge_units.py',
                     'tools/hcal_response/config.json', 'tools/hcal_readout/readout.py',
                     'tools/hcal_readout/config.json', 'docs/validation/DES-036/budgets.json',
@@ -215,7 +254,8 @@ def build(half):
         heat_flow=dict(last_row_heat_W=row_heat, full_sector_heat_W=sector_heat,
             full_sector_operating_scenarios=sector_flow,
             layer_header_operating_scenarios=header_flow,
-            cp_J_kg_K=unit_config['services']['water_cp_J_kg_K'], rise_K=5,
+            cp_J_kg_K=unit_config['services']['water_cp_J_kg_K'],
+            rise_K=unit_config['services']['water_rise_K'],
             water_density_kg_m3=1000, Darcy_factor_examples=[.02, .05],
             maximum_series_branch_pressure_example_bar=[
                 [max(b['operating_scenarios'][i]['hypothetical_Darcy_002_005_bar'][j]
@@ -226,6 +266,9 @@ def build(half):
             minimum_cassette_to_flange_mm=min_last_to_flange,
             radial_header_pitch_clearance_mm=43 - HEADER_OD_MM,
             flange_hole_radial_clearance_mm=(FLANGE_HOLE_MM - 2) / 2,
+            minimum_box_pipe_capsule_clearance_mm=minimum_box_pipe_clearance,
+            box_pipe_conflicts=box_pipe_conflicts, box_box_conflicts=box_box_conflicts,
+            compound_manifold_status='Headers/trunk form an intended compound manifold; native tees unconstructed',
             source_geometry_screen='PASS',
             hydraulic_status='UNQUALIFIED; retain high series pressure examples; no component rating'),
         limitations=['No native solids/tees, sealed fitting, overlap or mass proof.',

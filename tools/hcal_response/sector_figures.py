@@ -6,7 +6,7 @@ from matplotlib.patches import Circle, Patch, Rectangle
 import numpy as np
 
 from coupled_svg import save_svg
-from sector_model import BUS, KINDS, OUT, case, packing, point, routes
+from sector_model import WORK, BUS, KINDS, OUT, case, packing, point, routes
 
 INK, TEAL, BLUE, RED = "#172c42", "#007373", "#4055a0", "#ae3540"
 ECAL, HCAL = "#cccc00", "#cc6600"
@@ -157,7 +157,46 @@ def exits():
     save(fig, "exits")
 
 
+def collector():
+    import json
+    h = json.loads((WORK/"hcal-6000.json").read_text())
+    fig, axes = plt.subplots(2, 1, figsize=(12, 7.5))
+    fig.subplots_adjust(left=.105, right=.965, top=.775, bottom=.1, hspace=.42)
+    heading(fig, "From the last HCAL cassette to the radial trunk",
+            "C and D   /   layer 0 at apothem 3168.5 mm   /   tangential section through branch axes")
+    colors = dict(connector="#8061a3", access="#8bbadd", support=INK)
+    fig.legend([Patch(color=c) for c in [HCAL, TEAL, BLUE, *colors.values()]],
+               ["Flange", "OD2 branch", "Header and trunk", "Connector", "Access", "Support"],
+               loc="center", bbox_to_anchor=(.51, .828), ncol=6, frameon=False)
+    for side, ax in zip((-1, 1), axes):
+        ax.axhspan(-20, 0, color=HCAL, lw=0)
+        for route in h["geometry"]["routes"]:
+            if route["end"] != side:
+                continue
+            (x, r, u), (x1, _, u1) = route["points_xru_mm"]
+            d = route["outer_diameter_mm"]
+            if route["role"] == "radial_trunk":
+                ax.add_patch(Circle((x, u-6000), d/2, fc=BLUE))
+            elif r == h["layers"][0]["radial_axis_mm"]:
+                if route["role"] == "layer_header":
+                    ax.add_patch(Rectangle((x, u-6000-d/2), x1-x, d, fc=BLUE))
+                else:
+                    ax.add_patch(Rectangle((x-3, -20), 6, 20, fc="white"))
+                    ax.add_patch(Rectangle((x-d/2, u-6000), d, u1-u, fc=TEAL))
+                    ax.scatter([x], [u-6000], s=18, fc=TEAL)
+        for b in h["geometry"]["boxes"]:
+            if b["end"] == side and b["id"].startswith("L0-"):
+                (x, x1), _, (u, u1) = b["bounds_xru_mm"]
+                ax.add_patch(Rectangle((x, u-6000), x1-x, u1-u, fc=colors[b["role"]]))
+        ax.set_title("Supply   /   negative end" if side < 0 else "Return   /   positive end",
+                     loc="left", fontsize=11)
+        ax.set(xlim=(-660, 660), ylim=(-245, 138), ylabel="|z| − H  [mm]", yticks=[-220, -100, 0, 65, 120])
+    axes[-1].set_xlabel("Tangential position [mm]    /    vertical scale enlarged")
+    save(fig, "collector")
+
+
 if __name__ == "__main__":
+    collector()
     exits()
     layouts()
     matrix()

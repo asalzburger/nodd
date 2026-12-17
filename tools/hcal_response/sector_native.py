@@ -82,8 +82,8 @@ def build():
         masses[key] = [0., 0.]
         for side in (-1, 1):
             for label, low, high, front, depth in [
-                    ("HCAL", 3130., 5710., record["H_mm"]-1200, 1320.),
-                    ("Cap", 300., 5710., record["HCAL_front_mm"], 2590.)]:
+                    ("HCAL", 3130., 5950., 2800., record["H_mm"]+120.-2800.),
+                    ("Cap", 300., 5950., record["HCAL_front_mm"], 2590.)]:
                 block = manager.MakeTube(f"{label}_{j}_{side}", empty, low*MM, high*MM, depth*MM/2)
                 shift = managed(geo.TGeoTranslation(offset*MM, 0, side*(front+depth/2)*MM))
                 world.AddNode(block, 1, shift)
@@ -117,9 +117,14 @@ def build():
         if not node or node.GetVolume().GetName() != expected:
             raise ValueError((expected, manager.GetPath(), xyz))
     WORK.mkdir(parents=True, exist_ok=True)
+    manager.CheckOverlaps(.01*MM)
+    overlaps = manager.GetListOfOverlaps().GetEntries()
+    if overlaps:
+        manager.PrintOverlaps()
+        raise ValueError(f"{overlaps} flagged overlaps")
     manager.Export(str(WORK/"exit.root"))
     write(OUT/"native.json", rounded(dict(ROOT=geo.gROOT.GetVersion(), segments=n,
-          successful_probes=len(probes), six_station_steel_core_kg=masses)))
+          successful_probes=len(probes), overlap_tolerance_mm=.01, flagged_overlaps=overlaps, six_station_steel_core_kg=masses)))
 
 
 if __name__ == "__main__":
