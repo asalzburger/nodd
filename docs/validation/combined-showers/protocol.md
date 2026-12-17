@@ -55,3 +55,14 @@ not ensure identical cascades in different solids. No detector response
 threshold, calibrated energy estimator, low-tail acceptance cut or
 confirmation sample is defined here. There is no engineering or physics
 sign-off from this pilot.
+
+## Post-pilot end check
+
+The 10° results prompted an exploratory F1-only check after the pilot.
+Use a fresh run seed 17261218, 50 GeV electrons at the five absolute η
+values 3.2, 3.4, 3.6, 4 and 5 and both global azimuths ±10° at each end.
+Take 12 showers per combination with four workers and nominal settings.
+Compare −z at −φ with +z at φ for the same local azimuth, keeping both
+orientations. Report the end difference with the two sample variances
+divided by their counts and added in quadrature at the standard-error
+level. Keep these 240 showers separate from the pilot and its estimates.

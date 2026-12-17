@@ -23,6 +23,8 @@ POINTS = [
     ("core", 4., 10.), ("aperture", 5., 10.), ("sector", .94, 11.25)]
 MASS = {11: .00051099895, 22: 0., -211: .13957039}
 SEED = 17261217
+MIRROR_SEED = SEED+1
+MIRROR_POINTS = ("inner", "bridge", "outer", "core", "aperture")
 
 
 def sha(p):
@@ -53,18 +55,28 @@ def primaries(repeats):
     return rows
 
 
-def prepare(repeats):
+def mirror_primaries(repeats):
+    """Post-pilot check. Cross physical end with local azimuth at fresh seeds."""
+    result = []
+    for row in primaries(repeats):
+        if row["energy_GeV"] == 50 and row["pdg"] == 11 and row["point"] in MIRROR_POINTS:
+            for sign in (1, -1):
+                result.append(dict(row, event=len(result), py=sign*row["py"], phi_deg=sign*row["phi_deg"]))
+    return result
+
+
+def prepare(repeats, mirror=False):
     if repeats < 1:
         raise ValueError("Nonpositive repeat count")
-    folder = WORK/"sample"
+    folder = WORK/("mirror-sample" if mirror else "sample")
     folder.mkdir(parents=True)
-    rows = primaries(repeats)
+    rows = mirror_primaries(repeats) if mirror else primaries(repeats)
     write(folder/"primaries.json", rows)
     with (folder/"particles.HEPEvt").open("w") as f:
         for r in rows:
             values = [r["px"], r["py"], r["pz"], MASS[r["pdg"]]]
             print("1\n1", r["pdg"], "0 0", *(format(x, ".17g") for x in values), file=f)
-    write(folder/"sample.json", dict(events=len(rows), repeats=repeats, seed=SEED,
+    write(folder/"sample.json", dict(events=len(rows), repeats=repeats, seed=MIRROR_SEED if mirror else SEED,
           sha256={p.name: sha(p) for p in folder.iterdir()}))
     print(len(rows), "primaries per geometry")
 
@@ -89,7 +101,9 @@ def bind_data(env, base):
 def run(args):
     tag = args.option
     geometry = ROOT/"build/combined"/tag
-    inputs = WORK/"sample"
+    mirror = args.label == "mirror"
+    inputs = WORK/("mirror-sample" if mirror else "sample")
+    seed = MIRROR_SEED if mirror else SEED
     sample = json.loads((inputs/"sample.json").read_text())
     events = args.events if args.events is not None else sample["events"]
     if not 1 <= args.workers <= events <= sample["events"] or not 0 < args.step <= 5:
@@ -127,14 +141,14 @@ def run(args):
     command = [sys.executable, "-u", str(ddsim), "--compactFile", str(geometry/"detector.xml"),
         "--steeringFile", str(HERE/"steering.py"), "--runType", "batch",
         "--inputFiles", str(inputs/"particles.HEPEvt"), "--numberOfEvents", str(events),
-        "--numberOfThreads", str(args.workers), "--random.seed", str(SEED), "--random.enableEventSeed",
+        "--numberOfThreads", str(args.workers), "--random.seed", str(seed), "--random.enableEventSeed",
         "--physics.list", "FTFP_BERT", "--physics.rangecut", str(args.cut),
         "--part.userParticleHandler", "", "--outputConfig.forceEDM4HEP",
         "--outputFile", str(folder/"events.root")]
     sources = [HERE/name for name in ("transport.py", "steering.py", "Audit.cpp", "CMakeLists.txt")]
     if args.diagnostic:
         sources.append(HERE/"Midpoint.cpp")
-    record = dict(diagnostic=args.diagnostic, option=tag, events=events, workers=args.workers, seed=SEED, cut_mm=args.cut,
+    record = dict(diagnostic=args.diagnostic, option=tag, events=events, workers=args.workers, seed=seed, cut_mm=args.cut,
         active_step_mm=args.step, physics="FTFP_BERT", datasets=datasets, compact=hashes,
         geant4=subprocess.check_output(["geant4-config", "--version"], text=True).strip(),
         sha256={p.name: sha(p) for p in [*libs, *sources, ddsim, inputs/"sample.json"]},
@@ -157,7 +171,9 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="mode", required=True)
-    sub.add_parser("prepare").add_argument("--repeats", default=12, type=int)
+    generate = sub.add_parser("prepare")
+    generate.add_argument("--repeats", default=12, type=int)
+    generate.add_argument("--mirror", action="store_true")
     launch = sub.add_parser("run")
     launch.add_argument("option", choices=["F1", "F0"])
     launch.add_argument("label")
@@ -169,6 +185,6 @@ if __name__ == "__main__":
     launch.add_argument("--cut", type=float, default=.7)
     args = parser.parse_args()
     if args.mode == "prepare":
-        prepare(args.repeats)
+        prepare(args.repeats, args.mirror)
     else:
         run(args)
