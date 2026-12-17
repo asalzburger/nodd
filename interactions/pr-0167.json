@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "curated": {
+    "journal_links": [
+      "SESSION-2026-12-17-e600-forward-integration"
+    ],
+    "agents": [
+      {
+        "id": "assigned:gap_sysarch",
+        "name": "/root/gap_sysarch",
+        "role": "SysArch",
+        "thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md",
+        "limitation": "Explicit assignment and recorded thread identity. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:gap_physval",
+        "name": "/root/gap_physval",
+        "role": "PhysVal",
+        "thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md",
+        "limitation": "Explicit assignment and recorded thread identity. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:calo_layouts",
+        "name": "/root/calo_layouts",
+        "role": "CaloTech",
+        "thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md",
+        "limitation": "Explicit assignment and recorded thread identity. Execution model and native profile loading unverified."
+      }
+    ],
+    "tools": [
+      {
+        "name": "ROOT",
+        "category": "instructed_software",
+        "version": "6.40.04",
+        "calls": null,
+        "source": "docs/validation/e600-forward/README.md",
+        "evidence": "TGeo geometry, overlaps, mass and navigation.",
+        "token_account": "SESSION-2026-12-17-e600-forward-integration",
+        "provenance": "Existing node-specific runtime. No installation or transport."
+      }
+    ],
+    "events": [
+      {
+        "id": "curated:pr167-request",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "agent:SESSION-2026-12-17-e600-forward-integration"
+        ],
+        "text": "Ok, let go with E and move to the next PR",
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-17-e600-forward-integration"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "captured_at": "2026-12-17T13:49:56.886726Z",
+    "pull_request": {
+      "number": 167,
+      "url": "https://github.com/asalzburger/nodd/pull/167",
+      "title": "Calorimeter: integrate the forward collar with E and a 600 mm service exit",
+      "head": "codex/e600-forward-integration",
+      "head_sha": "925a15db252e0fe5a3612526f25a0a243f987548",
+      "state": "open",
+      "body": "## Forward integration for E with a 600 mm exit\n\n**Draft PROTOTYPE** for DES-032/033/039/046 and ADR-010. Stacked on #166 while it remains open. E is the selected study layout. Production defaults are unchanged.\n\n**Carry F1 into the combined geometry trial.** Move the full collar 450 mm upstream. Its collector ends 60 mm before the ECAL. F1 preserves the vessel and fills the forward sampling gap on the regular grid. Aligned seams remain uncovered and need a dedicated test.\n\n| Option | Regular rays without EM sampling at 3.20 ≤ abs(η) ≤ 3.60 |\n| --- | ---: |\n| F0, no collar | 3,332 / 4,018 |\n| F1, full collar upstream | 0 / 4,018 |\n| F2, narrow collar | 2,548 / 4,018 |\n| F3, stepped ECAL pocket | 0 / 4,018 |\n\nF2 saves about 704 kg per end in the partial inventory. F3 removes up to 21.88 X₀ of ECAL sampling and creates a lower-depth band at 2.84–3.02. Its closure is an analytical replacement. Machine aperture, shielding, mounting, thermal motion and response remain open.\n\n[Study](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/README.md) · [Reproduce](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/reproduce.md) · [Material SVG](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/figures/material.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/figures/material.png) · [Coverage SVG](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/figures/coverage.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/figures/coverage.png)\n\n## Checks\n\n- Rebuilt the 43-row HCAL with endcaps at 6340–8930 mm. Traced 30,910 common directions per geometry in six native runs. Separate component sums, no shower transport.\n- ROOT found zero flagged overlaps in the four forward fixtures at 0.001 mm. All 128 external coolant probes passed. Independent reduction checked counts, medians and the ECAL material subtraction.\n- 17 forward tests passed. Four paired SVG and PNG figures.\n\n## Accounting\n\nThree completed specialist turns recorded 10,103,688 input and 26,375 output tokens, **10,130,063 total**. Lower bound pending the final coordinator counter. Cached and reasoning subsets counted once.\n",
+      "actor": "asalzburger",
+      "created_at": "2026-12-17T13:49:44Z"
+    },
+    "comments": [],
+    "issues": []
+  },
+  "derived": {
+    "parties": [
+      {
+        "id": "agent:SESSION-2026-12-17-e600-forward-integration",
+        "name": "Codex",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:calo_layouts",
+        "name": "/root/calo_layouts",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:gap_physval",
+        "name": "/root/gap_physval",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:gap_sysarch",
+        "name": "/root/gap_sysarch",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "Codex parent thread 01a261c2-8913-7eb2-b327-6a09859b4540",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "name": "Codex thread 01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "name": "Codex thread 01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "name": "Codex thread 01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "kind": "agent"
+      },
+      {
+        "id": "github:asalzburger",
+        "name": "asalzburger",
+        "kind": "account"
+      },
+      {
+        "id": "unknown:project-user",
+        "name": "Project user (name unrecorded)",
+        "kind": "human"
+      }
+    ],
+    "journals": [
+      {
+        "session_id": "SESSION-2026-12-17-e600-forward-integration",
+        "record": "logs/design/SESSION-2026-12-17-e600-forward-integration.json",
+        "attribution": [
+          "curated_session_link",
+          "recorded_branch",
+          "explicit_PR_reference"
+        ],
+        "snapshot": null,
+        "snapshot_sha256": null,
+        "record_sha256": "9648fd2005fd0bfd90bd4da7123168b795c5879ce7b9b689bedf7fbd1885e9d9",
+        "narrative_sha256": "7a9376ad639e8dbb0ed34493d7de984b682ddea6704d6dba2dc90d0d44cc0ca4"
+      }
+    ],
+    "token_accounts": [
+      {
+        "id": "SESSION-2026-12-17-e600-forward-integration",
+        "record": "logs/design/SESSION-2026-12-17-e600-forward-integration.json",
+        "scope": "canonical_session; shared PR references are not allocations",
+        "status": "observed",
+        "usage_sha256": "5d0e629ccf1c546402e952880be59755d375232e733e6bed7f64cbcfeec5db27",
+        "turns": [
+          {
+            "client_thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+            "turn_id": "01a2843c-ab3b-7fe1-9d5a-05f2a19afb97",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+            "turn_id": "01a28440-b1ce-7d63-9056-7140c3c90a3d",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+            "turn_id": "01a2843c-b579-7ca2-80cf-9ccad76ac401",
+            "model": null
+          }
+        ]
+      }
+    ],
+    "visible_sources": [
+      {
+        "path": "interactions/pr-0167/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2843c-ab3b-7fe1-9d5a-05f2a19afb97.json",
+        "sha256": "9388615f10fac2419b6f3701e67d887e1856a285a64c6058b68cbc5fd7ce83a2"
+      },
+      {
+        "path": "interactions/pr-0167/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a28440-b1ce-7d63-9056-7140c3c90a3d.json",
+        "sha256": "9b2c635c0689137340670804703a68ab36fb6d93c91e79491e399d73f67df2de"
+      },
+      {
+        "path": "interactions/pr-0167/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2843c-b579-7ca2-80cf-9ccad76ac401.json",
+        "sha256": "861366c96ef02eb0b4ad15e6d9680176677e52992654a181b57381f6f256c513"
+      }
+    ],
+    "agents": [
+      {
+        "id": "agent:SESSION-2026-12-17-e600-forward-integration",
+        "name": "Codex",
+        "role": "session_agent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.json",
+        "limitation": "Usage may include children; model/role is not assigned to every response."
+      },
+      {
+        "id": "assigned:gap_sysarch",
+        "name": "/root/gap_sysarch",
+        "role": "SysArch",
+        "thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md",
+        "limitation": "Explicit assignment and recorded thread identity. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:gap_physval",
+        "name": "/root/gap_physval",
+        "role": "PhysVal",
+        "thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md",
+        "limitation": "Explicit assignment and recorded thread identity. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:calo_layouts",
+        "name": "/root/calo_layouts",
+        "role": "CaloTech",
+        "thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md",
+        "limitation": "Explicit assignment and recorded thread identity. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "models": [],
+        "source": "interactions/pr-0167/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2843c-ab3b-7fe1-9d5a-05f2a19afb97.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-thread:01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "models": [],
+        "source": "interactions/pr-0167/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a28440-b1ce-7d63-9056-7140c3c90a3d.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-thread:01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "models": [],
+        "source": "interactions/pr-0167/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2843c-b579-7ca2-80cf-9ccad76ac401.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      }
+    ],
+    "tools": {
+      "native_codex": [
+        {
+          "name": "commandExecution",
+          "category": "native_codex",
+          "version": null,
+          "calls": 12,
+          "source": "interactions/pr-0167/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2843c-ab3b-7fe1-9d5a-05f2a19afb97.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-17-e600-forward-integration",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        },
+        {
+          "name": "fileChange",
+          "category": "native_codex",
+          "version": null,
+          "calls": 7,
+          "source": "interactions/pr-0167/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2843c-ab3b-7fe1-9d5a-05f2a19afb97.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-17-e600-forward-integration",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        },
+        {
+          "name": "commandExecution",
+          "category": "native_codex",
+          "version": null,
+          "calls": 5,
+          "source": "interactions/pr-0167/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a28440-b1ce-7d63-9056-7140c3c90a3d.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-17-e600-forward-integration",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        },
+        {
+          "name": "commandExecution",
+          "category": "native_codex",
+          "version": null,
+          "calls": 17,
+          "source": "interactions/pr-0167/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2843c-b579-7ca2-80cf-9ccad76ac401.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-17-e600-forward-integration",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        }
+      ],
+      "codex_installed": [],
+      "instructed_software": [
+        {
+          "name": "ROOT",
+          "category": "instructed_software",
+          "version": "6.40.04",
+          "calls": null,
+          "source": "docs/validation/e600-forward/README.md",
+          "evidence": "TGeo geometry, overlaps, mass and navigation.",
+          "token_account": "SESSION-2026-12-17-e600-forward-integration",
+          "provenance": "Existing node-specific runtime. No installation or transport."
+        }
+      ],
+      "unresolved": [
+        {
+          "name": "Command execution, collaboration, visual checks, Git, GitHub connector and gh",
+          "category": "unresolved",
+          "version": null,
+          "calls": null,
+          "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.json",
+          "evidence": "See the paired journal for assignments, checks and publication.",
+          "token_account": "SESSION-2026-12-17-e600-forward-integration",
+          "provenance": "Operation recorded; installation provenance needs explicit evidence."
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "github:https://github.com/asalzburger/nodd/pull/167",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "github:asalzburger",
+        "recipients": [],
+        "text": "## Forward integration for E with a 600 mm exit\n\n**Draft PROTOTYPE** for DES-032/033/039/046 and ADR-010. Stacked on #166 while it remains open. E is the selected study layout. Production defaults are unchanged.\n\n**Carry F1 into the combined geometry trial.** Move the full collar 450 mm upstream. Its collector ends 60 mm before the ECAL. F1 preserves the vessel and fills the forward sampling gap on the regular grid. Aligned seams remain uncovered and need a dedicated test.\n\n| Option | Regular rays without EM sampling at 3.20 ≤ abs(η) ≤ 3.60 |\n| --- | ---: |\n| F0, no collar | 3,332 / 4,018 |\n| F1, full collar upstream | 0 / 4,018 |\n| F2, narrow collar | 2,548 / 4,018 |\n| F3, stepped ECAL pocket | 0 / 4,018 |\n\nF2 saves about 704 kg per end in the partial inventory. F3 removes up to 21.88 X₀ of ECAL sampling and creates a lower-depth band at 2.84–3.02. Its closure is an analytical replacement. Machine aperture, shielding, mounting, thermal motion and response remain open.\n\n[Study](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/README.md) · [Reproduce](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/reproduce.md) · [Material SVG](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/figures/material.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/figures/material.png) · [Coverage SVG](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/figures/coverage.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/e600-forward-integration/docs/validation/e600-forward/figures/coverage.png)\n\n## Checks\n\n- Rebuilt the 43-row HCAL with endcaps at 6340–8930 mm. Traced 30,910 common directions per geometry in six native runs. Separate component sums, no shower transport.\n- ROOT found zero flagged overlaps in the four forward fixtures at 0.001 mm. All 128 external coolant probes passed. Independent reduction checked counts, medians and the ECAL material subtraction.\n- 17 forward tests passed. Four paired SVG and PNG figures.\n\n## Accounting\n\nThree completed specialist turns recorded 10,103,688 input and 26,375 output tokens, **10,130,063 total**. Lower bound pending the final coordinator counter. Cached and reasoning subsets counted once.\n",
+        "source": "https://github.com/asalzburger/nodd/pull/167",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [],
+        "timestamp": "2026-12-17T13:49:44Z",
+        "remote_input": null
+      },
+      {
+        "id": "journal:SESSION-2026-12-17-e600-forward-integration:fd3790344a6b8731",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "agent:SESSION-2026-12-17-e600-forward-integration"
+        ],
+        "text": "User, verbatim — “Ok, let go with E and move to the next PR”\n\nThe preceding recommendation paired E with a 600 mm exit. The user chose E and requested the next PR in the agreed sequence. The coordinator interpreted this as the forward integration study. [Draft PR #167](https://github.com/asalzburger/nodd/pull/167) is based on the clean #166 head a145c72383c5091dc8860cdd1d386523de29aaf6 while #166 is open. The original workspace is untouched. The authenticated CLI published the branch and draft with enhancement, campaign:calorimeters and scope:baseline-design.",
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md#request-and-scope",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-17-e600-forward-integration"
+        ],
+        "content_kind": "curated_excerpt; retain original qualifiers and speaker labels"
+      },
+      {
+        "id": "journal:SESSION-2026-12-17-e600-forward-integration:outcome",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "agent:SESSION-2026-12-17-e600-forward-integration",
+        "recipients": [],
+        "text": "Forward integration for E with a 600 mm service exit — see the canonical narrative for outcomes and checks.",
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-17-e600-forward-integration"
+        ],
+        "content_kind": "reference_summary"
+      },
+      {
+        "id": "curated:pr167-request",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "agent:SESSION-2026-12-17-e600-forward-integration"
+        ],
+        "text": "Ok, let go with E and move to the next PR",
+        "source": "logs/design/SESSION-2026-12-17-e600-forward-integration.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-17-e600-forward-integration"
+        ]
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b23e7ac46e887d29206f0328e1d9855",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "**E600-INTERFACES complete**, source **a145c72383c5091dc8860cdd1d386523de29aaf6**.\n\nAdded e600_services.py [local path omitted] and interfaces.md [local path omitted].\n\nChecked F0–F3 envelopes, proper signed-end transforms, corrected R444 takeoff, F2 partial-arc bend, mount/service angular separation and outer-before-inner rear routing. Retained failed quarter-turn and25 mm shielding controls. Rebuilt narrow collar mass: **401.1373 kg/end**.\n\nFinite JSON, numeric assertions, local links and whitespace pass. No native runtime, installed-fit claim, commits or publication.",
+        "source": "interactions/pr-0167/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2843c-ab3b-7fe1-9d5a-05f2a19afb97.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-17-e600-forward-integration"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b23e7db51f887d28736c87887a016db",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "**E600-REVIEW: no substantive arithmetic correction found at `9642530a06e3c9a9b8761fb4efcbdb727ca682e5`.**\n\nIndependent reduction of all six hash-matched scans reproduced the four options’ EM/total X₀ and λᵢ medians, transition zero counts and zero-EM intervals. The common core is counted once. F3 correctly subtracts the clipped ECAL contents before adding the exclusive stepped aluminium closure.\n\nKey limits remain clear:\n\n- F1/F3 remove the sampled regular-grid transition deficit; F2 retains |η|=3.25–3.50.\n- F3 introduces a separate below-20-X₀ region at |η|=2.84–3.02.\n- Aligned seams remain uncovered; regular-grid closure does not establish continuous angular acceptance.\n- F3 is an analytical material replacement, not a constructed revised ECAL vessel.\n\nNo edits, native rebuild or shower simulation performed. Collector-order metadata reconciliation remains separate, as assigned. These checks support a geometry-study recommendation, not physics or engineering acceptance.",
+        "source": "interactions/pr-0167/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a28440-b1ce-7d63-9056-7140c3c90a3d.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-17-e600-forward-integration"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_094f80b3d76336e9016b23e6fbc9e087d2999ad3ee94791d62",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "**E600-COLLAR complete at `a145c72383c5091dc8860cdd1d386523de29aaf6`.** Added the design and comparison note [local path omitted] and reproducible collar model [local path omitted].\n\nF2 reduces partial mass by 704.03 kg per end while retaining 96 signals and 1,536 pixels. Its sampling starts at |η| ≈ 3.510. F1 loses the collar’s η = 5 ray. F3 requires ECAL wall, support and sampling changes.\n\nVerified finite-volume closure, fibre IDs, pixel and cartridge clearances, thermal and routing ledgers, 63 signed-ray comparisons, adverse pipe and cartridge controls, JSON serialization, links and whitespace. The coolant calculation uses the numerical R444 full-collar inlet, resolving the older R435 sketch explicitly. Native assembly, optical transport and engineering approval remain open.",
+        "source": "interactions/pr-0167/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2843c-b579-7ca2-80cf-9ccad76ac401.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-17-e600-forward-integration"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      }
+    ],
+    "coverage": {
+      "github_captured_at": "2026-12-17T13:49:56.886726Z",
+      "prompts": "Available account-matched user-visible messages, public Codex inputs and curated journal excerpts. Historical full input coverage is unknown.",
+      "recovered_visible_turns": 3,
+      "unrecovered_account_turns": [],
+      "responses": "Public responses and recorded outcomes; no private model state or hidden reasoning.",
+      "token_accounting": "References only. Never sum accounts across PRs or assign a shared turn by text length.",
+      "unknowns": "Unrecorded names, models, tools, subagent identities and response links remain unknown; empty lists are not zero activity.",
+      "remote": "Snapshot, not live synchronization; deleted/edited history and emoji reactions are not recovered.",
+      "branch_only": "Pinned branch journal snapshots are references, not imported counters. Unretained or other-device inputs remain unknown."
+    }
+  }
+}
