@@ -66,6 +66,10 @@ The [400 mm ECAL checks](../../validation/lar-gap400/README.md) cover geometry, 
 3. **Test the combined energy estimate.** LAr and scintillator signals have different sampling fractions. Keep raw signals separate. Compare a common reconstruction procedure and independently trained, geometry-specific calibrations on held-out events. Measure total bias, width and tail probabilities at fixed energy. Check whether apparent recovery in HCAL preserves resolution. A mixed-spectrum raw width alone cannot answer that question.
 4. **Control uncertainty.** Define margins, bins, tail cuts and decision precision before confirmatory runs. Retain all primaries and use paired whole-event comparisons with covariance, calibration refits and simultaneous coverage where needed. Bound unseen tails with binomial limits. Check transport cuts, step size, upstream material, field, service variations and accepted-step to native-cell to saved-hit closure, including the historical midpoint losses. Reserve independent data to confirm the selected pair.
 
+## First comparison results
+
+The [five-layout prototype study](../../validation/coupled-calorimeters/README.md) provides the R–Z overlay, signed material and sensitive-depth maps, and common-grid controls for steps 1–3. The [interface options](../../validation/coupled-calorimeters/interfaces.md) and [pilot protocol](../../validation/coupled-calorimeters/protocol.md) identify open decisions. These results leave the maintained geometry and approval status unchanged.
+
 ## First deliverable
 
 Steps 1–3 should produce one comparison sheet for the paired layouts, overlaid r–z views with access and service space, common η–φ maps of weak regions, a dimensioned sector and forward solution for each surviving pair, and a pilot protocol. The first review selects **which ECAL–HCAL pairs to prototype together** and identifies the measurements most likely to change that choice.
