@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import unittest
+import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parents[1] / "docs/validation/coupled-calorimeters"
@@ -16,6 +17,27 @@ class CoupledMaps(unittest.TestCase):
     report = load("results.json")
     layouts = report["layouts"]
     models = report["components"]
+
+    def test_standalone_vector_figures(self):
+        directory = BASE / "figures"
+        readme = (BASE / "README.md").read_text()
+        pngs = {p.stem for p in directory.glob("*.png")}
+        self.assertEqual(len(pngs), 8)
+        self.assertEqual(pngs, {p.stem for p in directory.glob("*.svg")})
+        for stem in sorted(pngs):
+            with self.subTest(figure=stem):
+                self.assertIn(f"(figures/{stem}.svg)", readme)
+                root = ET.parse(directory / (stem + ".svg")).getroot()
+                self.assertIn("viewBox", root.attrib)
+                self.assertFalse(root.findall(".//{*}image"))
+                self.assertTrue(root.findall(".//{*}path"))
+                ids = {el.get("id") for el in root.iter() if el.get("id")}
+                for node in root.findall(".//{*}use"):
+                    ref = node.get("{http://www.w3.org/1999/xlink}href", "")
+                    self.assertTrue(ref.startswith("#") and ref[1:] in ids)
+                panels = sum(key.startswith("grid-") for key in ids)
+                expected = {"layouts": 0, "interfaces": 0, "profiles": 0, "forward": 10}
+                self.assertEqual(panels, expected.get(stem, 15))
 
     def test_provenance(self):
         for name, digest in self.report["sources"].items():

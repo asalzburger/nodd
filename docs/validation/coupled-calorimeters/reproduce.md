@@ -1,6 +1,6 @@
 # Reproduce the five-pair material comparison
 
-**PROTOTYPE · DES-032/046**. Use the scripts from this change with the model inputs at `7221ea21b2c928ea45f8720045b4397e2154e8f4`. Run from the checkout root, with a fresh ignored `build/coupled` directory. The [receipt](results.json) contains the four script fingerprints, native compact, material and local library hashes, scan checksums, software versions, counts, probes and summaries. Compiled library fingerprints can vary by platform and build path.
+**PROTOTYPE · DES-032/046**. Use the scripts from this change with the model inputs at `7221ea21b2c928ea45f8720045b4397e2154e8f4`. Run from the checkout root, with a fresh ignored `build/coupled` directory. The [receipt](results.json) contains the script fingerprints, native compact, material and local library hashes, scan checksums, software versions, counts, probes and summaries. Compiled library fingerprints can vary by platform and build path.
 
 ## Build and scan
 
@@ -22,6 +22,8 @@ export MPLBACKEND=Agg
 python3 -B tools/hcal_response/coupled_maps.py
 python3 -B tools/hcal_response/coupled_rz.py
 ```
+
+Both plotting commands generate PNG previews and standalone SVG figures in [figures](figures). The [SVG exporter](../../../tools/hcal_response/coupled_svg.py) uses Matplotlib paths for the outlines, labels and curves. For the maps it draws equally coloured runs of the original 401 × 97 grid as vector strokes, reuses identical grids and clips the forward panels to the plotted range. Masked bins remain transparent. No raster image is embedded. A fixed SVG hash salt and omitted creation date keep repeat exports stable in the recorded environment.
 
 The R–Z script runs independently of native exports and checks the five rows against the plan, layout records and packing model. The [summary test](../../../tools/hcal_response/test_coupled_maps.py) requires only the committed files and standard-library Python.
 

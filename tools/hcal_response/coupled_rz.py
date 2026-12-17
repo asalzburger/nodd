@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch, Rectangle
 from matplotlib.ticker import FuncFormatter
 
+from coupled_svg import save_svg
 from coupled_geometry import PAIRS, OUT
 import model
 
@@ -113,6 +114,7 @@ def finish(fig, name):
     FIGURES.mkdir(parents=True, exist_ok=True)
     path = FIGURES / name
     fig.savefig(path, dpi=170, facecolor="white")
+    save_svg(fig, path.with_suffix(".svg"))
     plt.close(fig)
     print(name, path.stat().st_size, "bytes")
 

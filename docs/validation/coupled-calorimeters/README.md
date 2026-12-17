@@ -6,6 +6,17 @@
 
 **Keep C and D together for the next engineering comparison.** Both shorten the HCAL envelope by 520 mm and use the same 45-row HCAL. C gives more ECAL sampling depth at η = 1.40 and 260 mm more rear space. D retains twice C’s median ECAL sampling depth at η = 3.20 and reduces interference with the historical forward collar. E is the compact limit to test if the extra 520 mm saving matters. A and B remain essential controls. This is a proposed study priority. The maintained 1000 mm ECAL selection is unchanged.
 
+## SVG figures
+
+| Geometry and profiles | Material and depth |
+| --- | --- |
+| [R–Z layouts and overlay](figures/layouts.svg) | [Sensitive paths and combined depth](figures/depth.svg) |
+| [Services and forward interfaces](figures/interfaces.svg) | [Radiation lengths](figures/material.svg) |
+| [Transition profiles](figures/profiles.svg) | [Interaction lengths](figures/interaction.svg) |
+| [Forward weak regions](figures/forward.svg) | [ECAL passive material](figures/passive.svg) |
+
+The PNG previews below use the same data and scales. Open the SVG files to zoom in on individual cells or use the figures in a document.
+
 ## The comparison sheet
 
 All lengths are mm. The gap is the nominal axial separation of the ECAL warm packages. H is the HCAL barrel half-length. Saving compares both ends of the **HCAL envelope** with A. The last three columns give medians over 97 global φ values at each specified positive η. The middle depth column sums both calorimeters ray by ray before taking the median.

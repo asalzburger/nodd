@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 import numpy as np
 
+from coupled_svg import save_svg
 from coupled_scan import FIELDS, ETA, PHI, SPECIAL, PAIRS, OUT, WORK, model
 
 FIG = OUT / "figures"
@@ -129,6 +130,7 @@ def header(fig, title, description):
 
 def save(fig, name):
     fig.savefig(FIG / (name + ".png"), dpi=155, facecolor="white")
+    save_svg(fig, FIG / (name + ".svg"))
     plt.close(fig)
 
 
