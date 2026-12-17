@@ -38,6 +38,8 @@ def assemble(option):
         raise ValueError(option)
     out = WORK / option
     screen = interfaces.check()
+    if min(screen["world_margin_xyz_mm"]) <= 0:
+        raise ValueError("Insufficient world clearance")
     doc = ET.Element("lccdd")
     ET.SubElement(doc, "info", name="CombinedCalo", title=f"ADR-012 E/600 {option}",
                   author="nODD", version="0.1", status="prototype")

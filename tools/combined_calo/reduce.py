@@ -28,7 +28,7 @@ def compare(a, e, h, core, fc, collar):
     forward = a[:, -len(ETA):]
     diff = forward[..., :2]-forward[..., 8:10]-e[..., :2]-h[..., :2]
     ref = forward[..., 11:13]-fc[..., :2]
-    silica = forward[..., 3]-forward[..., 10]-core[..., 3]
+    silica = forward[..., 5]-forward[..., 10]-core[..., 3]
     mask = forward[..., 2:5].sum(-1) < TOL
     previous = e[..., 2]+core[..., 2]+(fc[..., 2] if collar else 0.)
     residuals = dict(central_X0=maximum(diff[..., 0]), central_lambda=maximum(diff[..., 1]),
@@ -51,13 +51,13 @@ def summarize(a):
     band = (np.array(GRID) >= 3.2) & (np.array(GRID) <= 3.6)
     bridge = (np.array(GRID) >= 3.25) & (np.array(GRID) <= 3.58)
     selected = em[:, band, :len(PHI)]
-    silica = regular[:, bridge, :, 3]
+    silica = regular[:, bridge, :, 5]
     seam = em[:, bridge, len(PHI)+SPECIAL.index(90.)]
     return dict(transition_rays=selected.size, no_sampling=int((selected < TOL).sum()),
                 transition_median_X0_lambda=np.median(regular[:, band, :, :2], axis=(0, 1, 2)).tolist(),
                 bridge_rays=silica.size, crossing_silica=int((silica >= TOL).sum()),
                 seam_rays=seam.size, seam_missing=int((seam < TOL).sum()),
-                regular_medians={str(eta): np.median(regular[:, GRID.index(eta), :, :7],
+                regular_medians={str(eta): np.median(regular[:, GRID.index(eta), :, :8],
                                  axis=(0, 1)).tolist() for eta in (.3, .94, 1.2, 2., 3.2, 3.4, 3.6, 4., 5.)})
 
 

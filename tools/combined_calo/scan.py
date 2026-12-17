@@ -109,6 +109,9 @@ def scan(folder, R, dd4hep, detector, g, mm):
         raise RuntimeError("Trace compilation failed")
     endcap = json.loads((ROOT/"build/e600/e400/endcaps/expected.json").read_text())
     blades = {p["name"] for w in endcap["wheels"] for p in w["pieces"]}
+    barrel = json.loads((ROOT/"build/e600/e400/barrel/expected.json").read_text())
+    blades.update(p["name"] for p in barrel["pieces"])
+    del barrel, endcap
     found = set()
     reference = forward_model.load_config()["materials"]
     lengths = {}
@@ -139,7 +142,7 @@ def scan(folder, R, dd4hep, detector, g, mm):
         R.coupled.mark(v, role, x, l)
     (folder/"lengths.json").write_text(json.dumps(lengths, indent=2)+"\n")
     if found != blades or not found:
-        raise ValueError("Endcap sampling mask changed")
+        raise ValueError("ECAL sampling mask changed")
     with (folder/"rays.dat").open("w") as f:
         for side in (-1, 1):
             for eta in GRID:
