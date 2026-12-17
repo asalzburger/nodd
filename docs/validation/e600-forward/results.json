@@ -8,8 +8,8 @@
     "tools/forward_calorimeter/e600_collar.py": "5b7857d2ce117c315e798069c415c1d23ccc1a4c94c7803b6d1143950880159a",
     "tools/forward_calorimeter/e600_scan.py": "395521c380a6f9620f2765ddaf7ffdf935e1d80d949d4da64c61f137ed1835d5",
     "tools/forward_calorimeter/e600_native.py": "79ea5b90752438a67b273603f799d8303ae79fe191ede5f748593a98757f470c",
-    "tools/forward_calorimeter/e600_services.py": "cb3d81c90f2847c0828721212495e4ea6668e71e011ae2e3b43c15a5c8bf9172",
-    "tools/forward_calorimeter/e600_reduce.py": "ca57a67428adbbfda90743186421176c11fe6a4c492fef6fa24ab1c7aab4fab3",
+    "tools/forward_calorimeter/e600_services.py": "b24c016e10dc5a1e7e6d69124a20e4050c075f87eb917248031acab9d2b22718",
+    "tools/forward_calorimeter/e600_reduce.py": "cc221e5e3b5f46613eef282b84bef875cc2702bc4f3e7d1e145477a54a2723c8",
     "tools/hcal_response/e600_export.py": "f7a73a1995e579535227d7cd9cc3fed27514983ddd71fcdb2e2089c44eab5c1e"
   },
   "grid": {
@@ -298,7 +298,8 @@
       "docs/validation/service-sector/results.json": "2deb7c34084c7674dce89068748bda31613b0b4922c9c972c8b13c5b27f890f3",
       "docs/layouts/tracker-baseline-des043.json": "7a2d2f3f483fc709779b2f5877b24d45954a84530fb1931c7b9dbcaddc0c3b3d",
       "docs/layouts/LAYOUT-002-restored.json": "9ddfd8fc09b5184c18fc0253abb9b9c5ad2a0870e5b58f091e99bc83e37dbf99",
-      "docs/validation/DES-039/geometry.json": "4041422221242e3f2cc4cbcf50870946093126e815c0ecf80e82d2791628db74"
+      "docs/validation/DES-039/geometry.json": "4041422221242e3f2cc4cbcf50870946093126e815c0ecf80e82d2791628db74",
+      "tools/forward_calorimeter/e600_collar.py": "5b7857d2ce117c315e798069c415c1d23ccc1a4c94c7803b6d1143950880159a"
     },
     "frame": "Both ends: global z=side*u, side=+-1, u=abs(z), R cylindrical; dimensions mm",
     "signed_ends": [
@@ -2073,7 +2074,7 @@
     },
     "rear_allocations": [
       {
-        "owner": "core_coolant",
+        "owner": "collar_coolant",
         "u_mm": [
           8990.0,
           9032.0
@@ -2084,7 +2085,7 @@
         ]
       },
       {
-        "owner": "collar_coolant",
+        "owner": "core_coolant",
         "u_mm": [
           9050.0,
           9092.0
@@ -2095,9 +2096,20 @@
         ]
       },
       {
-        "owner": "purge_and_electrical",
+        "owner": "collar_purge_and_electrical",
         "u_mm": [
           9100.0,
+          9108.0
+        ],
+        "phi_deg": [
+          101.25,
+          56.25
+        ]
+      },
+      {
+        "owner": "core_purge_and_electrical",
+        "u_mm": [
+          9112.0,
           9120.0
         ],
         "phi_deg": [
@@ -2117,7 +2129,8 @@
       "core_mount_to_hcal": 4.95763,
       "rear_band_separations": [
         18.0,
-        8.0
+        8.0,
+        4.0
       ],
       "last_band_to_plane_end": 10.0
     },
@@ -2126,8 +2139,9 @@
       "full_collar_mass_kg": 1105.167081,
       "core_gravity_kN": 47.482364,
       "full_collar_gravity_kN": 10.841689,
-      "narrow_collar_mass_kg": null,
-      "provenance": "Retained DES039 partial inventory; no mount rating or full installed mass"
+      "narrow_collar_mass_kg": 401.13728,
+      "narrow_collar_gravity_kN": 3.935157,
+      "provenance": "Retained DES039 core/full inventory; rebuilt E600 narrow inventory; no mount rating or full installed mass"
     },
     "thermal_per_component_per_end": {
       "nominal": {
@@ -2139,11 +2153,33 @@
         "ideal_water_kg_s_per_end": 0.036527
       }
     },
-    "thermal_reference_scope": "Unchanged core/full-collar96tower electronics allocation only; F2 inventory must be rebuilt",
+    "narrow_collar_thermal": {
+      "physical_sipm_pixels_per_end": 1536,
+      "beam_deposition_heat_w": null,
+      "nominal": {
+        "detector_subtotal_w": 93.05152,
+        "conversion_efficiency": 0.85,
+        "pixel_bias_heat_w": 6.25152,
+        "front_end_heat_w": 76.8,
+        "local_heat_per_end_w": 109.472376,
+        "both_ends_heat_w": 218.944753,
+        "ideal_water_flow_per_end_kg_s": 0.008722
+      },
+      "stress": {
+        "detector_subtotal_w": 389.7152,
+        "conversion_efficiency": 0.85,
+        "pixel_bias_heat_w": 62.5152,
+        "front_end_heat_w": 307.2,
+        "local_heat_per_end_w": 458.488471,
+        "both_ends_heat_w": 916.976941,
+        "ideal_water_flow_per_end_kg_s": 0.036527
+      }
+    },
+    "thermal_reference_scope": "Core/full-collar96tower reference; narrow collar thermal ledger rebuilt separately",
     "unknowns": [
       "No downstream machine pipe/shielding or beam-heat design.",
       "Mount keys are exclusions; capacities, common frame, reinforcement and motions unknown.",
-      "F2 needs new electronics/optics/collector inventory; F3 needs pressure/vacuum pocket design.",
+      "F2 has a rebuilt local inventory but unqualified electronics/optics/collector; F3 needs pressure/vacuum pocket design.",
       "Corrected cooling paths are geometric sweeps, no native tees, seals or hydraulic rating.",
       "Sector evidence does not qualify combined forward services or optical/shower coverage."
     ]
@@ -2226,6 +2262,8 @@
       ],
       "transition_min_median_X0": 0.0,
       "transition_no_EM_rays": 3332,
+      "bridge_no_silica_rays": 3332,
+      "bridge_rays": 3332,
       "transition_rays": 4018,
       "median": {
         "2.9": {
@@ -2390,6 +2428,8 @@
       ],
       "transition_min_median_X0": 28.5832,
       "transition_no_EM_rays": 0,
+      "bridge_no_silica_rays": 2886,
+      "bridge_rays": 3332,
       "transition_rays": 4018,
       "median": {
         "2.9": {
@@ -2562,6 +2602,8 @@
       ],
       "transition_min_median_X0": 0.0,
       "transition_no_EM_rays": 2548,
+      "bridge_no_silica_rays": 3278,
+      "bridge_rays": 3332,
       "transition_rays": 4018,
       "median": {
         "2.9": {
@@ -2730,6 +2772,8 @@
       ],
       "transition_min_median_X0": 28.5832,
       "transition_no_EM_rays": 0,
+      "bridge_no_silica_rays": 2970,
+      "bridge_rays": 3332,
       "transition_rays": 4018,
       "median": {
         "2.9": {

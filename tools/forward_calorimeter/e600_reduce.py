@@ -75,12 +75,15 @@ def stats(fields):
     med = {k: np.median(v, axis=(0, 2)) for k, v in a.items()}
     seam = fields["EM_X0"][:, :, len(PHI)+SPECIAL.index(90.)]
     band = (np.array(ETA) >= 3.2) & (np.array(ETA) <= 3.6)
+    bridge = (np.array(ETA) >= 3.25) & (np.array(ETA) <= 3.58)
     special = [2.9, 3., 3.1, 3.2, 3.25, 3.3, 3.4, 3.5, 3.55, 3.6, 3.8, 4., 4.95, 5., 5.2]
     return dict(no_EM_all_rays=spans(np.max(a["EM_X0"], axis=(0, 2)) < 1.e-7),
                 seam_no_EM_both_ends=spans(np.max(seam, axis=0) < 1.e-7),
                 median_below_20_X0=spans(med["EM_X0"] < 20),
                 transition_min_median_X0=min(med["EM_X0"][band]),
                 transition_no_EM_rays=int(np.sum(a["EM_X0"][:, band, :] < 1.e-7)),
+                bridge_no_silica_rays=int(np.sum(a["silica_mm"][:, bridge, :] < 1.e-7)),
+                bridge_rays=a["silica_mm"][:, bridge, :].size,
                 transition_rays=a["EM_X0"][:, band, :].size,
                 median={str(eta): {k: float(value[ETA.index(eta)]) for k, value in med.items()}
                         for eta in special},

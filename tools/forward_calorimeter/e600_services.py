@@ -1,7 +1,7 @@
 """E600 forward interface arithmetic; no native geometry or installed hardware.
 
 See docs/validation/e600-forward/interfaces.md for proposed choices before code.
-Only stdlib imports; deliberately does not import any ambiguously named model.
+Uses the same local forward geometry module as the native scans.
 """
 import hashlib
 import json
@@ -29,9 +29,12 @@ def _thermal(config):
     return out
 
 
-def build():
+def build(collar_summary=None):
     c = json.loads((ROOT / 'tools/forward_calorimeter/inputs.json').read_text())
     service = json.loads((ROOT / 'docs/validation/service-sector/results.json').read_text())
+    if collar_summary is None:
+        import e600_collar
+        collar_summary = e600_collar.summary()
     if c['collar']['thermal']['pipe_radius_mm'] != 444 or c['thermal']['pipe_radius_mm'] != 284:
         raise ValueError('Changed source cooling takeoffs; re-review E600 routes')
     cases = {}
@@ -133,7 +136,7 @@ def build():
     sources = ['tools/forward_calorimeter/inputs.json', 'tools/forward_calorimeter/model.py',
                'docs/validation/service-sector/results.json',
                'docs/layouts/tracker-baseline-des043.json', 'docs/layouts/LAYOUT-002-restored.json',
-               'docs/validation/DES-039/geometry.json']
+               'docs/validation/DES-039/geometry.json', 'tools/forward_calorimeter/e600_collar.py']
     result = dict(schema_version=1, status='DRAFT / isolated E600 interface screen', source_revision=REVISION,
         source_sha256={p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sources},
         frame='Both ends: global z=side*u, side=+-1, u=abs(z), R cylindrical; dimensions mm',
@@ -146,23 +149,27 @@ def build():
                 clearance_mm=50 - 27.8 - v, status='PASS envelope only' if 27.8 + v <= 50 else 'FAIL aperture')
                 for v in (0., 10., 20., 25.)],
             shielding_material=None, beam_heat_W=None, downstream_machine_approval=None),
-        rear_allocations=[dict(owner='core_coolant', u_mm=[8990., 9032.], phi_deg=[11.25, 191.25]),
-                          dict(owner='collar_coolant', u_mm=[9050., 9092.], phi_deg=[11.25, 191.25]),
-                          dict(owner='purge_and_electrical', u_mm=[9100., 9120.], phi_deg=[101.25, 56.25])],
+        rear_allocations=[dict(owner='collar_coolant', u_mm=[8990., 9032.], phi_deg=[11.25, 191.25]),
+                          dict(owner='core_coolant', u_mm=[9050., 9092.], phi_deg=[11.25, 191.25]),
+                          dict(owner='collar_purge_and_electrical', u_mm=[9100., 9108.], phi_deg=[101.25, 56.25]),
+                          dict(owner='core_purge_and_electrical', u_mm=[9112., 9120.], phi_deg=[101.25, 56.25])],
         clearances_mm=dict(core_to_ecal=11., core_to_hcal=10., neck_to_ecal=3., neck_to_hcal=2.,
             neck_tube_to_core=1., distinct_same_phi_coolant_tubes=4.,
             collar_electrical_to_neck=298 - math.hypot(297, 3),
             core_mount_to_hcal=300 - math.hypot(295, 5),
-            rear_band_separations=[18., 8.], last_band_to_plane_end=10.),
+            rear_band_separations=[18., 8., 4.], last_band_to_plane_end=10.),
         partial_loads=dict(core_mass_kg=4840.20024681, full_collar_mass_kg=1105.16708096,
             core_gravity_kN=4840.20024681 * 9.81 / 1000,
             full_collar_gravity_kN=1105.16708096 * 9.81 / 1000,
-            narrow_collar_mass_kg=None, provenance='Retained DES039 partial inventory; no mount rating or full installed mass'),
+            narrow_collar_mass_kg=collar_summary['narrow']['inventory']['partial_mass_per_end_kg'],
+            narrow_collar_gravity_kN=collar_summary['narrow']['inventory']['partial_mass_per_end_kg'] * 9.81 / 1000,
+            provenance='Retained DES039 core/full inventory; rebuilt E600 narrow inventory; no mount rating or full installed mass'),
         thermal_per_component_per_end=_thermal(c),
-        thermal_reference_scope='Unchanged core/full-collar96tower electronics allocation only; F2 inventory must be rebuilt',
+        narrow_collar_thermal=collar_summary['narrow']['thermal'],
+        thermal_reference_scope='Core/full-collar96tower reference; narrow collar thermal ledger rebuilt separately',
         unknowns=['No downstream machine pipe/shielding or beam-heat design.',
             'Mount keys are exclusions; capacities, common frame, reinforcement and motions unknown.',
-            'F2 needs new electronics/optics/collector inventory; F3 needs pressure/vacuum pocket design.',
+            'F2 has a rebuilt local inventory but unqualified electronics/optics/collector; F3 needs pressure/vacuum pocket design.',
             'Corrected cooling paths are geometric sweeps, no native tees, seals or hydraulic rating.',
             'Sector evidence does not qualify combined forward services or optical/shower coverage.'])
     json.dumps(result, allow_nan=False)
