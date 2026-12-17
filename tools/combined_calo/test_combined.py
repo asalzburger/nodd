@@ -36,6 +36,7 @@ class Combined(unittest.TestCase):
         self.assertEqual({s for s, _ in SYSTEMS.values()}, {10, 11, 13, 14, 15})
         for case, count in [(self.a, 48648), (self.b, 94272)]:
             self.assertEqual(case["overlaps"]["findings"], [])
+            self.assertLess(case["forward_material_max_error_g"], 1.e-4)
             self.assertEqual(case["audit"]["15"]["physical_sensitive"], count)
             self.assertEqual(set(case["readback"]), {r for _, r in SYSTEMS.values()})
             self.assertGreater(min(case["readback"].values()), 0)

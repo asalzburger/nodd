@@ -40,7 +40,9 @@ libraries in [scan.py](../../../tools/combined_calo/scan.py) before opening
 `materials.xml`. The [assembler](../../../tools/combined_calo/assemble.py)
 preserves the component detector and readout elements, namespaces the HCAL
 aluminium recipe (2.700 versus 2.699 g/cm³) and isolates the forward file's
-auxiliary Air and Vacuum definitions. Conflicting duplicates fail. Its
+auxiliary Air and Vacuum definitions. It marks FCAL water as liquid,
+correcting the standalone writer’s default solid tag for non-gases.
+Density and composition are unchanged. Conflicting duplicates fail. Its
 manifest records the six source files and the two outputs by SHA-256.
 Regenerate all stages if sources change.
 
@@ -58,7 +60,10 @@ Regenerate all stages if sources change.
   Boolean tiles and contained recesses with the existing native helper.
   Source mass agreement requires 2 × 10⁻⁸ relative or 0.0001 g absolute.
   Forward primitives use native capacities less daughters, including
-  bridge walls and water. Air navigation containers are excluded.
+  bridge walls and water. The reduction independently sums both source
+  body inventories and the annular area times centreline length of each
+  straight or toroidal collector segment. The maximum discrepancy per
+  material was below 2 × 10⁻⁹ g. Air navigation containers are excluded.
   Forward placement checks use a 10⁻⁷ mm centre tolerance.
 * [Readback](../../../tools/combined_calo/readback.py) takes sensitive-step
   midpoints along 24 rays (six absolute η values, two signs, two azimuths)

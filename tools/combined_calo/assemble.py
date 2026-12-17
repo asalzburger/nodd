@@ -57,6 +57,10 @@ def assemble(option):
             tree = ET.parse(path).getroot()
             aliases = {"Aluminium": "HCAL_Aluminium"} if directory == SOURCES[1] else {}
             if directory == out/"forward":
+                if tree.tag == "materials":
+                    # The standalone writer defaults all non-gases to solid.
+                    # Correct only the phase metadata in this opt-in compact.
+                    tree.find("material[@name='FCAL_water']").set("state", "liquid")
                 aliases = {"Air": "FCAL_Air", "Vacuum": "FCAL_Vacuum"}
             if aliases:
                 for node in tree.iter():

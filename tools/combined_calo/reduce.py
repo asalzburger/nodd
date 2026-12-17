@@ -1,5 +1,8 @@
 """Reduce signed native scans, retaining the independent #167 control."""
+from collections import Counter
 import json
+import math
+import xml.etree.ElementTree as ET
 
 import numpy as np
 
@@ -61,6 +64,39 @@ def summarize(a):
                                  axis=(0, 1)).tolist() for eta in (.3, .94, 1.2, 2., 3.2, 3.4, 3.6, 4., 5.)})
 
 
+def forward_mass(folder, observed):
+    """Cross-check native exclusive masses against source bodies and swept bridges."""
+    recipes = ET.parse(folder/"materials.xml")
+    if recipes.find("material[@name='FCAL_water']").get("state") != "liquid":
+        raise ValueError("Check forward water phase")
+    density = {m.get("name"): float(m.find("D").get("value")) for m in recipes.findall("material")
+               if m.get("name").startswith("FCAL_")}
+    volumes = Counter()
+    bodies = json.loads((folder/"forward/cells.json").read_text())["components"]
+    for body in bodies.values():
+        for key, value in body["exclusive_material_mm3_per_end"].items():
+            volumes["FCAL_"+key] += value
+    for v in ET.parse(folder/"forward/detector.xml").findall(".//volume"):
+        if v.get("role") != "collector":
+            continue
+        shape = v.find("shape")
+        def field(name, unit="mm"):
+            return float(shape.attrib[name].removesuffix("*"+unit))
+        if shape.get("kind") == "tube":
+            length = field("length")
+        elif shape.get("kind") == "torus":
+            length = field("major")*math.radians(field("delta_deg", "deg"))
+        else:
+            raise ValueError("Unrecognised collector shape")
+        volumes[v.get("material")] += math.pi*(field("rmax")**2-field("rmin")**2)*length
+    if set(volumes) != set(observed):
+        raise ValueError("Forward material inventory mismatch")
+    error = max(abs(2*volume*density[k]/1000-observed[k]) for k, volume in volumes.items())
+    if error > 1.e-4:
+        raise ValueError("Forward mass mismatch")
+    return error
+
+
 def reduce():
     refs = {k: read(REF/(k+".dat"), ETA, 7) for k in ("ecal", "hcal", "core", "F1")}
     records, arrays = {}, {}
@@ -74,13 +110,17 @@ def reduce():
         manifest = data.pop("manifest")
         if data["overlaps"]["findings"] or len(data["readback"]) != 5 or min(data["readback"].values()) < 1:
             raise ValueError(tag)
+        for path, digest in manifest["sha256"].items():
+            if sha(ROOT/path) != digest:
+                raise ValueError("Changed compact input: "+path)
+        data["forward_material_max_error_g"] = forward_mass(folder, data["audit"]["15"]["mass_g"])
         records[tag] = dict(**data, **matched, **summarize(a), rays=a[..., 0].size,
                             sha256=manifest["sha256"], rays_sha256=sha(folder/"rays.dat"))
     control, test = records["F0"], records["F1"]
     for k in ("10", "11", "13", "14"):
         if control["audit"][k] != test["audit"][k]:
             raise ValueError("Shared inventory changed")
-    for key in ("core_sampling_X0", "lar_mm", "scintillator_mm"):
+    for key in ("ecal_sampling_X0", "core_sampling_X0", "lar_mm", "scintillator_mm"):
         index = FIELDS.index(key)
         if maximum(arrays["F0"][..., index]-arrays["F1"][..., index]) > TOL:
             raise ValueError("Shared path changed: "+key)
