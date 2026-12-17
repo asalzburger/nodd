@@ -142,3 +142,7 @@ The paired record lists the revised plan, two design cross-links, tracking
 and PR interaction records. Source calculations used existing Python models.
 No new native geometry or shower results were produced. Exact coordinator
 and specialist token counters were unavailable. Empty usage means unknown.
+
+## Closed counters for PRs 164–167 · 17 December 2026
+
+The [reconciliation](../usage/USAGE-2026-12-17-pr164-167-completion.json) supersedes earlier missing-counter statements. Verified 3 additional completed turn(s) for this session. The canonical session now contains **9,517,484 tokens**. Cached and reasoning subsets are already included.

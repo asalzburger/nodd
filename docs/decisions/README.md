@@ -32,3 +32,4 @@ Preserve historical decisions and evidence. A replacement ADR must link the prio
 | [ADR-008](ADR-008-software-source-layout.md) | Project software source ownership | DRAFT | TBD |
 | [ADR-010](ADR-010-common-forward-calorimeter.md) | Common forward calorimeter | DRAFT | TBD |
 | [ADR-011](ADR-011-prototype-ecal-forward-aperture.md) | Restored ECAL aperture/carriers (historical branch alias ADR008) | DRAFT | TBD |
+| [ADR-012](ADR-012-e600-f1-calorimeters.md) | E/600 with F1 for the combined calorimeter prototype | DRAFT / PROTOTYPE | TBD |
