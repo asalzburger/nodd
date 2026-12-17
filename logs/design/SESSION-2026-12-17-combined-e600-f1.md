@@ -17,6 +17,10 @@ The ACTS Spack setup and lock fingerprints differed from the local reference. Ve
 ## Token accounting
 
 Matched three closed turns to the app and [counter inventory](../usage/USAGE-2026-12-17-combined-e600-f1.json). A dry run and canonical import added SysArch 4,148,032, SoftEng 7,907,660 and PhysVal 3,837,280 tokens. Input 15,868,205 plus output 24,767 gives **15,892,972**. Cached input 15,569,099 and reasoning output 6,633 are subsets. Earlier study records remain with their original sessions. Local paths in assignment evidence are abbreviated.
+## Final material verification
+
+Corrected the inherited solid phase tag for forward water in the combined compact only. Composition, density and dimensions are unchanged. Repeated overlap, readback, audit and scan in sequence in a fresh detector process for each option. Both exited successfully. Their ray tables, material lengths, overlap reports, native audits and synthetic ID readback counts were byte-identical to the preceding run. The new forward component plus swept bridge mass cross-check gave maximum errors per material of 1.86 × 10⁻⁹ g for F0 and 5.82 × 10⁻¹⁰ g for F1. The five combined regressions, 112 existing calorimeter tests and ten inventory tests passed locally.
+
 
 [Draft PR #169](https://github.com/asalzburger/nodd/pull/169) was published from a separate clean worktree with the authenticated CLI and labelled enhancement, campaign:calorimeters and scope:baseline-design. The captured head precedes the journal commit. The active coordinator counter is unavailable until turn closure.
 
