@@ -115,6 +115,35 @@ reordering messages during construction. We kept those solids unchanged.
   the cascades. One shower per sign, particle and direction cannot bound
   numerical bias within a bin.
 
+### Why four deposits were lost
+
+The [diagnostic replay](midpoints.json) reproduced the saved hit fingerprints
+of all 5,184 events. In each failed step the pre-step point lies on the
+inner cylinder within numerical precision, and the post-step point lies
+in the wheel. The straight chord's arithmetic midpoint falls below the
+inner radius by more than the [10⁻⁸ mm segmentation guard](../../../prototypes/calorimeter/LArEndcap.cpp).
+DDG4 rejects the midpoint before creating the cell contribution. The
+observed local points and volume IDs match both sets of DDG4 errors.
+This is the [previously observed turbine problem](../lar-gap10k/README.md).
+
+| Case | Event | Primary | η | Wheel | Midpoint inside bore [µm] | Missing [MeV] |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| F0 | 1280 | 80 GeV π⁻ | −2.5 | 1 | 1.12055 | 0.904979 |
+| F0 | 1714 | 80 GeV γ | −3.2 | 0 | 0.88766 | 0.773369 |
+| F0 | 2182 | 50 GeV γ | +3.2 | 0 | 0.00055 | 0.052871 |
+| F1 | 1715 | 80 GeV π⁻ | −3.2 | 0 | 0.37223 | 0.222145 |
+
+After accounting for the four steps, the largest residual in any event
+and collection is 5.24 × 10⁻¹³ GeV. Their missing energy amounts to 0.514 parts per million
+of the pilot LAr endcap deposit in F0 and 0.076 in F1. The small aggregate
+fractions do not establish a local inefficiency bound or a difference in
+failure rate between designs. No hit was added and no guard was relaxed.
+
+The first diagnostic attempt registered the stepping observer twice.
+Its step counts doubled, so we discarded its results. The corrected replay
+registers one action and checks step counts against the original. Neither
+attempt contributes to the pilot statistics.
+
 ## What remains open
 
 This is raw energy deposition with zero field and no optical transport,
