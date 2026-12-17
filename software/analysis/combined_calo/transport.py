@@ -110,6 +110,9 @@ def run(args):
     libs = [ROOT/"build"/(name+ext) for name in ("e600/ec/libnODDLArBarrelPrototype",
             "e600/ec/libnODDLArEndcapPrototype", "e600/hc/libnODDHCALResponsePrototype",
             "combined/fc/libnODDCombinedForward", "showers/plugin/libnODDCombinedResponseAudit")]
+    env["NODD_MIDPOINT"] = str(int(args.diagnostic))
+    if args.diagnostic:
+        libs[-1] = WORK/"midpoint"/libs[-1].name
     folder = WORK/args.label/tag
     folder.mkdir(parents=True)
     audit = folder/"audit"
@@ -129,7 +132,9 @@ def run(args):
         "--part.userParticleHandler", "", "--outputConfig.forceEDM4HEP",
         "--outputFile", str(folder/"events.root")]
     sources = [HERE/name for name in ("transport.py", "steering.py", "Audit.cpp", "CMakeLists.txt")]
-    record = dict(option=tag, events=events, workers=args.workers, seed=SEED, cut_mm=args.cut,
+    if args.diagnostic:
+        sources.append(HERE/"Midpoint.cpp")
+    record = dict(diagnostic=args.diagnostic, option=tag, events=events, workers=args.workers, seed=SEED, cut_mm=args.cut,
         active_step_mm=args.step, physics="FTFP_BERT", datasets=datasets, compact=hashes,
         geant4=subprocess.check_output(["geant4-config", "--version"], text=True).strip(),
         sha256={p.name: sha(p) for p in [*libs, *sources, ddsim, inputs/"sample.json"]},
@@ -158,6 +163,7 @@ if __name__ == "__main__":
     launch.add_argument("label")
     launch.add_argument("--data", type=Path, required=True)
     launch.add_argument("--workers", type=int, default=8)
+    launch.add_argument("--diagnostic", action="store_true")
     launch.add_argument("--events", type=int)
     launch.add_argument("--step", type=float, default=5.)
     launch.add_argument("--cut", type=float, default=.7)

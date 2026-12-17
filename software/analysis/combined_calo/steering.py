@@ -35,3 +35,5 @@ SIM.action.event = "nODDCombinedObserver/CombinedObserver"
 SIM.action.step = "nODDCombinedStepObserver/CombinedStepObserver"
 SIM.action.calo = "Geant4CalorimeterAction"
 SIM.filter.calo = "edep0"
+if os.environ["NODD_MIDPOINT"] == "1":
+    SIM.action.step = "nODDCombinedMidpoint/Midpoint"
