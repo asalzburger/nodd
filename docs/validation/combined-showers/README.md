@@ -6,11 +6,10 @@
 At |η| = 3.4 and φ = 10°, all 24 electrons and all 24 photons at 50 GeV
 deposited energy in the collar. On the seam, 22 of 24 electrons and all
 24 photons deposited **zero** there. The downstream core and HCAL still
-see energy. The seam is a local gap in forward sampling, not a dead detector.
+see energy. The observed gap is specific to forward sampling.
 
 We transported 2,592 primaries in each [combined E/600 geometry](../combined-calo/README.md).
-F0 includes the forward core. F1 adds the collar and its cooling. The same
-400 mm ECAL and 600 mm HCAL service exits are present in both. Their
+F0 includes the forward core. F1 adds the collar and its cooling. Both use a 400 mm ECAL warm gap and a 600 mm HCAL exit reservation. Their
 dimensions are fixed here. This comparison cannot determine an optimal exit.
 Both designs remain unsigned.
 
@@ -67,9 +66,29 @@ cannot measure a crack width or a solid-angle average.
 At |η| = 3.4 and 10°, the F1 electron silica means are **73.89 MeV at −z**
 and **24.03 MeV at +z**. The [negative assembly](../combined-calo/forward.md)
 is rotated around x by π. The same global φ samples different local azimuths
-and fibre positions. The difference warrants a mirrored scan before making
-any claim about end symmetry. Small error bars at a fixed direction omit
+and fibre positions. Small error bars at a fixed direction omit
 the variation across directions.
+
+### Does the difference follow the end or the local angle?
+
+![Independent F1 check at matched local azimuths](mirror.svg)
+
+[PNG](mirror.png) · [SVG](mirror.svg) · [Mirrored results](mirror.json)
+
+A separate exploratory run used 240 new F1 electrons at 50 GeV and a
+fresh seed. It crossed both signs with global φ = ±10° at five absolute η
+values. At |η| = 3.4, comparing opposite global angles gives the following
+means in MeV for matching local directions.
+
+| Local φ | −z | +z | −z minus +z |
+| ---: | ---: | ---: | ---: |
+| −10° | 72.45 | 71.06 | +1.39 ± 3.30 |
+| +10° | 26.40 | 25.38 | +1.03 ± 1.82 |
+
+The large split follows **local azimuth** at this pointing. No end difference
+is resolved here. The test samples only two local angles and cannot establish
+uniformity or exclude smaller end effects. All 22,329 saved hits passed
+readback. There were no step-to-cell discrepancies above 10⁻⁸ GeV.
 
 ## Validation status
 
@@ -106,7 +125,7 @@ There is no detector acceptance or performance sign-off.
 
 1. Resolve the LAr midpoint policy separately and rerun the affected seeds
    with regression checks against unchanged channels.
-2. Scan both sides of each seam and the |η| = 3.2–4.0 transition at mirrored
+2. Extend the mirrored scan to both sides of each seam and the |η| = 3.2–4.0 transition at mirrored
    local φ with finite angular spreads. Measure leakage at an assembly boundary,
    repeat the cut and step variations with statistics and resolve the pion tails.
 3. Define the optical response, common reconstruction method and regional

@@ -37,10 +37,23 @@ def classify(r, radii, half):
     return margins
 
 
+def compare_events(pilot, replay):
+    # Native per-layer sums can accumulate equal deposits in different
+    # orders across workers. Keep strict fingerprint equality for all hits.
+    max_rounding = 0.
+    for x, y in zip(pilot, replay, strict=True):
+        a, b = x.copy(), y.copy()
+        delta = abs(a.pop("layer_max_abs_GeV") - b.pop("layer_max_abs_GeV"))
+        max_rounding = max(max_rounding, delta)
+        if a != b or not delta <= 1e-12:
+            raise ValueError(f"Replay changed event {x['event']}")
+    return max_rounding
+
+
 def diagnose(tag):
     pilot, original = check_run(tag, "pilot")
-    replay, info = check_run(tag, "replay")
-    for key in ("datasets", "compact", "geant4", "hits", "raw_ids", "readback_sha256"):
+    replay, info = check_run(tag, "diagnostic")
+    for key in ("datasets", "compact", "geant4", "hits", "raw_ids", "positive_sensitive_steps"):
         if info[key] != original[key]:
             raise ValueError("Changed "+key)
     for name, digest in original["sha256"].items():
@@ -48,9 +61,8 @@ def diagnose(tag):
             continue
         if info["sha256"][name] != digest:
             raise ValueError("Changed "+name)
-    if pilot != replay:
-        raise ValueError("Replay changed event data")
-    directory = WORK/"replay"/tag
+    rounding = compare_events(pilot, replay)
+    directory = WORK/"diagnostic"/tag
     failures = []
     for tid in info["worker_events"]:
         first, *records = rows(directory/f"audit/midpoint-{tid}.jsonl")
@@ -65,7 +77,7 @@ def diagnose(tag):
               for i, piece in enumerate(w.findall("piece"))}
     for r in failures:
         r["physical_volume"] = placed[r["wheel"], r["volume"]]
-    for job in ("pilot", "replay"):
+    for job in ("pilot", "diagnostic"):
         check_messages((WORK/job/tag/"transport.log").read_text(errors="replace"), failures)
     seg = root.find(".//readout[@name='LArEndcapHits']/segmentation")
     radii = list(map(float, seg.get("wheel_table_mm").split()))
@@ -84,7 +96,8 @@ def diagnose(tag):
     if not residual <= 1e-8:
         raise ValueError("Unexplained loss")
     total = math.fsum(row["saved_GeV"][1]+row["step_minus_native_GeV"][1] for row in pilot)
-    return dict(replay=info, identical_events=len(pilot), max_unexplained_GeV=residual,
+    return dict(replay=info, identical_hit_fingerprints=len(pilot), max_unexplained_GeV=residual,
+                max_change_layer_closure_GeV=rounding,
                 lost_MeV=math.fsum(unassigned)*1000, fraction_of_endcap_deposit=math.fsum(unassigned)/total,
                 steps=sorted(failures, key=lambda r: r["event"]))
 

@@ -4,9 +4,10 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from midpoints import check_messages, classify
+from midpoints import check_messages, classify, compare_events
 from reduce import FIELDS, LAYERS, stats_by_sign, summarize
-from transport import primaries
+from transport import primaries, mirror_primaries
+from mirror import compare
 
 
 class PilotTest(unittest.TestCase):
@@ -26,6 +27,29 @@ class PilotTest(unittest.TestCase):
         self.assertEqual((len(bins), len(profiles)), (108, 72))
         for row in bins:
             self.assertEqual(row["paired_delta_se"], [[5., 0.]]*len(FIELDS))
+
+    def test_replay_fingerprint_and_rounding(self):
+        e = dict(event=0, cells_sha256="one", layer_max_abs_GeV=1e-9, step_minus_native_GeV=[0.])
+        second = dict(e, layer_max_abs_GeV=1e-9+1e-16)
+        self.assertLess(compare_events([e], [second]), 1e-12)
+        for update in [dict(cells_sha256="changed"), dict(layer_max_abs_GeV=2e-9),
+                       dict(step_minus_native_GeV=[1.])]:
+            with self.assertRaises(ValueError):
+                compare_events([e], [dict(second, **update)])
+
+    def test_mirrored_angles(self):
+        sample = mirror_primaries(12)
+        def event(p):
+            local = p["phi_deg"] * (1 if p["eta"] > 0 else -1)
+            return dict(event=p["event"], values=[.02 + local/1000]*len(FIELDS))
+        events = list(map(event, sample))
+        self.assertEqual(len(events), 240)
+        for row in compare(sample, events):
+            self.assertEqual(row["negative_minus_positive_MeV"], 0.)
+            self.assertEqual(row["negative"]["global_phi_deg"], -row["local_phi_deg"])
+            self.assertEqual(row["positive"]["global_phi_deg"], row["local_phi_deg"])
+        with self.assertRaises(ValueError):
+            compare(sample[:-1], events[:-1])
 
     def test_guard(self):
         r = dict(reason="Hit outside turbine wheel/depth", wheel=0, edep_MeV=.5,

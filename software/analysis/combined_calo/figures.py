@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT/"tools/hcal_response"))
 from coupled_svg import save_svg
 from reduce import FIELDS, OUT, TAGS, load
+from transport import MIRROR_POINTS
 
 INK, GREY = "#172c42", "#dce4eb"
 EC, HC, FC = "#cccc00", "#cc6600", "#99ccff"
@@ -103,8 +104,33 @@ def signed(bins):
     axes[0].set_ylabel("Mean silica deposit [MeV]")
     fig.legend(*axes[1].get_legend_handles_labels(), frameon=False, loc="upper right", ncol=2, bbox_to_anchor=(.97, .965))
     fig.text(.068, .12, "Means ± one statistical standard error from 12 showers per marker. The negative end is rotated by 180° about x.")
-    fig.text(.068, .063, "The same global φ samples different local azimuths. A dedicated mirrored scan is needed to compare equivalent positions.")
+    fig.text(.068, .063, "The same global φ samples different local azimuths. The separate mirrored scan compares equivalent positions.")
     save(fig, "ends")
+
+
+def mirrored(rows):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.9), sharey=True)
+    fig.subplots_adjust(left=.076, right=.98, top=.715, bottom=.26, wspace=.08)
+    fig.text(.068, .89, "Matching the local azimuth", size=18, weight="bold")
+    fig.text(.068, .80, "F1   /   50 GeV electrons   /   separate mirrored sample   /   absolute η on the horizontal axis")
+    for ax, phi, label in zip(axes, (-10, 10), ("−10°", "+10°")):
+        points = [next(r for r in rows if r["point"] == k and r["local_phi_deg"] == phi)
+                  for k in MIRROR_POINTS]
+        for tag, end, dx, marker, color in [("negative", "−z end", -.09, "o", INK), ("positive", "+z end", .09, "s", FC)]:
+            ax.errorbar(np.arange(len(points))+dx, [r[tag]["mean_MeV"] for r in points],
+                        yerr=[r[tag]["se_MeV"] for r in points], label=end, fmt=marker, ms=7,
+                        mec=INK, mfc=color, ecolor=INK, capsize=3, elinewidth=1.2)
+        ax.set_xticks(range(5), ["3.20", "3.40", "3.60", "4.00", "5.00"])
+        ax.set_xlim(-.45, 4.45)
+        ax.set_ylim(bottom=0)
+        ax.set_title("Local φ = "+label, loc="left", pad=9)
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color=GREY)
+    axes[0].set_ylabel("Mean silica deposit [MeV]")
+    fig.legend(*axes[1].get_legend_handles_labels(), frameon=False, loc="upper right", ncol=2, bbox_to_anchor=(.97, .965))
+    fig.text(.068, .12, "Each marker shows a mean ± one statistical standard error from 12 showers. Both core and collar silica are included.")
+    fig.text(.068, .063, "Opposite global azimuths select the same local direction. Compare the two ends within a panel, then compare panels.")
+    save(fig, "mirror")
 
 
 if __name__ == "__main__":
@@ -112,3 +138,4 @@ if __name__ == "__main__":
     transition(bins)
     angular(bins)
     signed(bins)
+    mirrored(load(OUT/'mirror.json')['comparisons'])

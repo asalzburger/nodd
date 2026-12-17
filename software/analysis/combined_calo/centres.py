@@ -41,6 +41,6 @@ def check(tag, job):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("tag", choices=TAGS)
-    parser.add_argument("job", choices=JOBS)
+    parser.add_argument("job", choices=[*JOBS, "mirror"])
     args = parser.parse_args()
     check(args.tag, args.job)

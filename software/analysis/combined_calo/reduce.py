@@ -10,7 +10,7 @@ import statistics as stats
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from transport import HERE, ROOT, SEED, SOURCE, WORK, POINTS, primaries, sha, write
+from transport import HERE, ROOT, SEED, MIRROR_SEED, SOURCE, WORK, POINTS, primaries, sha, write
 
 OUT = ROOT/"docs/validation/combined-showers"
 TAGS = ("F0", "F1")
@@ -41,7 +41,7 @@ def check_workers(folder, info, tag):
         rec = load(f)
         if (rec["status"] != "complete" or rec["maximum_abs_magnetic_field_tesla"] != 0
                 or set(rec["sensitive_calo"]) != set(READOUTS) or not rec["maps_initialized_serially"]
-                or rec["rng_engine"] != "MixMaxRng" or rec["begin_run_rng_seed"] != SEED):
+                or rec["rng_engine"] != "MixMaxRng" or rec["begin_run_rng_seed"] != info["seed"]):
             raise ValueError(f)
         if not rec["region_cuts"] or any(r["mm"] != [info["cut_mm"]]*4 for r in rec["region_cuts"]):
             raise ValueError("Wrong range cuts")
@@ -58,10 +58,13 @@ def check_workers(folder, info, tag):
 def check_run(tag, job):
     folder = WORK/job/tag
     info = load(folder/"run.json")
-    if (info["events"], info["workers"], info["active_step_mm"], info["cut_mm"]) != JOBS["pilot" if job == "replay" else job]:
+    seed = MIRROR_SEED if job == "mirror" else SEED
+    inputs = WORK/("mirror-sample" if job == "mirror" else "sample")
+    settings = {**JOBS, "diagnostic": JOBS["pilot"], "mirror": (240, 4, 5., .7)}
+    if (info["events"], info["workers"], info["active_step_mm"], info["cut_mm"]) != settings[job]:
         raise ValueError("Settings")
-    if (info["option"] != tag or info["exit_code"] != 0 or info["seed"] != SEED
-            or info["physics"] != "FTFP_BERT" or info["sha256"]["sample.json"] != sha(WORK/"sample/sample.json")):
+    if (info["option"] != tag or info["exit_code"] != 0 or info["seed"] != seed
+            or info["physics"] != "FTFP_BERT" or info["sha256"]["sample.json"] != sha(inputs/"sample.json")):
         raise ValueError("Run identity")
     for filename, digest in info["compact"].items():
         if load(SOURCE)["cases"][tag]["sha256"][f"build/combined/{tag}/{filename}"] != digest:
@@ -69,7 +72,7 @@ def check_run(tag, job):
     names = ["Audit.cpp", "CMakeLists.txt", "transport.py", "steering.py"]
     if info.get("diagnostic"):
         names.append("Midpoint.cpp")
-    if bool(info.get("diagnostic")) != (job == "replay"):
+    if bool(info.get("diagnostic")) != (job == "diagnostic"):
         raise ValueError("Wrong observer")
     for name in names:
         if sha(HERE/name) != info["sha256"][name]:
@@ -90,7 +93,7 @@ def check_run(tag, job):
     # differ under MT. Require the same seed every time an ID is mentioned.
     info["seed_log_entries"] = len(seeds)
     seeds = sorted({tuple(map(int, s)) for s in seeds})
-    if [s[0] for s in seeds] != list(range(info["events"])) or any(s[1] != SEED for s in seeds):
+    if [s[0] for s in seeds] != list(range(info["events"])) or any(s[1] != seed for s in seeds):
         raise ValueError(("Event seed records", len(seeds)))
     native = sorted((d for p in folder.glob("audit/events-*.jsonl") for d in rows(p)), key=lambda d: d["event"])
     saved = rows(folder/"readback.jsonl")
@@ -112,6 +115,7 @@ def check_run(tag, job):
     if len({x["seed"] for x in joined}) != len(joined):
         raise ValueError("Duplicate event seeds")
     discrepancies = [x for x in saved if x["step_native_max_abs_GeV"] > 1e-8]
+    info["positive_sensitive_steps"] = sum(a["positive_sensitive_steps"] for a in native)
     by_system = list(zip(*(x["step_minus_native_GeV"] for x in saved)))
     info.update(raw_ids=ids, worker_events=workers, hits=[sum(c) for c in zip(*(x["counts"] for x in saved))],
                 affected_events=len(discrepancies), step_minus_native_sum_GeV=[math.fsum(v) for v in by_system],
@@ -120,7 +124,7 @@ def check_run(tag, job):
                     "primary_max_abs_rad", "native_saved_max_abs_GeV", "layer_max_abs_GeV")},
                 readback_sha256=sha(folder/"readback.jsonl"), readback_bytes=(folder/"readback.jsonl").stat().st_size,
                 g4_exception_lines=log.count("G4Exception"), log_bytes=(folder/"transport.log").stat().st_size)
-    if job == "replay":
+    if job == "diagnostic":
         return joined, info
     info["fibre_centres"] = load(folder/"centres.json")
     if sum(info["fibre_centres"]["counts"]) != info["hits"][-1]:

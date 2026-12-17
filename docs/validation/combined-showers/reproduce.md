@@ -46,7 +46,7 @@ run_case() {
   shift 2
   software/env/run.sh python3 -B "$src/transport.py" run "$case_id" "$job" --data "$G4_DATA" "$@"
   software/env/run.sh python3 -B "$src/readback.py" "$work/$job/$case_id" "$work/sample" "$case_id"
-  if test "$job" != replay
+  if test "$job" != diagnostic
   then
     software/env/run.sh python3 -B "$src/centres.py" "$case_id" "$job"
   fi
@@ -57,16 +57,21 @@ do
   run_case "$tag" serial --events 72 --workers 1
   run_case "$tag" step --events 72 --workers 2 --step 1
   run_case "$tag" cut --events 72 --workers 2 --cut 0.35
-  run_case "$tag" replay --diagnostic
+  run_case "$tag" diagnostic --diagnostic
 done
 python3 -B "$src/reduce.py"
 python3 -B "$src/midpoints.py"
+python3 -B "$src/transport.py" prepare --mirror
+software/env/run.sh python3 -B "$src/transport.py" run F1 mirror --workers 4 --data "$G4_DATA"
+software/env/run.sh python3 -B "$src/readback.py" "$work/mirror/F1" "$work/mirror-sample" F1
+software/env/run.sh python3 -B "$src/centres.py" F1 mirror
+python3 -B "$src/mirror.py"
 python3 -B -m unittest discover -s "$src"
 MPLBACKEND=Agg python3 -B "$src/figures.py"
 ```
 
 To replot independently, run only the final line with NumPy and Matplotlib
-(2.5.4 and 3.11.2 here). The figures read the checked-in bins. ROOT files,
+(2.5.4 and 3.11.2 here). The figures read the checked-in bins and mirrored results. ROOT files,
 per-worker records, raw event rows and logs stay under ignored `build/showers`.
 Wall times, worker event partitions, logs, binary hashes and ROOT file bytes
 can vary. Use primary and cell comparisons for physics reproducibility.
@@ -101,7 +106,16 @@ can vary. Use primary and cell comparisons for physics reproducibility.
   pre-step touchable frame. [Diagnosis](../../../software/analysis/combined_calo/midpoints.py)
   compares both error logs, the pre-step volume, raw ID, local coordinates
   at printed precision, wheel bounds and every event's energy residual.
-  The replay changes no hits, random draws, geometry or tolerances.
+  Only one stepping action is registered. The replay requires identical
+  hit fingerprints, counts, step sums and event observables. A difference
+  of up to 10⁻¹² GeV is allowed in the maximum HCAL layer rounding residual
+  because native sums depend on addition order. The replay changes no hits,
+  random draws, geometry or segmentation tolerances.
+* [Mirrored check](../../../software/analysis/combined_calo/mirror.py)
+  uses its own primary ledger and verifies no repeated pilot event seeds.
+  A rotation by π around x flips y and z. Thus each local angle corresponds
+  to opposite global angles at the two ends. The two independent means
+  have a difference variance estimated as the sum of their squared errors.
 
 ## Reading the summaries
 
