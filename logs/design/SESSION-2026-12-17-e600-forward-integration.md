@@ -105,3 +105,7 @@ The [inventory](../usage/USAGE-2026-12-17-e600-forward-integration.json) contain
   "completion": "Report exact input revision, actual checks, key numerical conclusions and limitations to coordinator. No design sign-off."
 }
 ```
+
+## Closed counters for PRs 164–167 · 17 December 2026
+
+The [reconciliation](../usage/USAGE-2026-12-17-pr164-167-completion.json) supersedes earlier missing-counter statements. Verified 1 additional completed turn(s) for this session. The canonical session now contains **25,679,990 tokens**. Cached and reasoning subsets are already included.

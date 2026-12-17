@@ -17,3 +17,7 @@ Ran the project recovery tool against the coordinator and three verified special
 The import preview and actual import each reported five new observations in the [canonical study account](../design/SESSION-2026-12-16-coupled-calorimeter-maps.md). Its PR165 link labels the dashboard contribution. This journal owns no copy. A repository summary after import showed 683 observations, 3,959,915,508 input and 16,094,066 output tokens, with 113 sessions lacking usage. Those are repository-wide figures. The publication turn is still active and excluded.
 
 Use the standard session, project records, interaction ledger, software inventory and token dashboard validators, the committed coupled-map regression tests and the token site build. The PR snapshot records its observed head before the accounting commit. Git history identifies the enclosing revision.
+
+## Closed counters for PRs 164–167 · 17 December 2026
+
+The [reconciliation](../usage/USAGE-2026-12-17-pr164-167-completion.json) supersedes earlier missing-counter statements. Verified 1 additional completed turn(s) for this session. The canonical session now contains **6,177,998 tokens**. Cached and reasoning subsets are already included.

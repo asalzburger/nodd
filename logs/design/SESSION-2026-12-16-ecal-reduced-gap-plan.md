@@ -246,3 +246,7 @@ Closeout correction: the validator rejected a qualitative source-review entry
 represented as a PASS command check without an observed exit code. Removed that
 entry from command checks; the separate assessment findings remain in this
 narrative. Preserved the failed validation and reran record/interaction checks.
+
+## Closed counters for PRs 164–167 · 17 December 2026
+
+The [reconciliation](../usage/USAGE-2026-12-17-pr164-167-completion.json) supersedes earlier missing-counter statements. Verified 5 additional completed turn(s) for this session. The canonical session now contains **11,042,089 tokens**. Cached and reasoning subsets are already included.
