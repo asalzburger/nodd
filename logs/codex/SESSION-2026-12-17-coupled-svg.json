@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "session_id": "SESSION-2026-12-17-coupled-svg",
+  "title": "Add vector exports to the coupled ECAL and HCAL study",
+  "recorded_at": "2026-12-17T08:49:53Z",
+  "started_at": null,
+  "ended_at": "2026-12-17T08:53:50Z",
+  "status": "closed",
+  "collection": "contemporaneous",
+  "completeness": "partial",
+  "limitations": [
+    "The active SVG follow-up has no finalized counters. The existing five study turns remain with the original journal."
+  ],
+  "client": {
+    "name": "unspecified",
+    "version": null,
+    "thread_id": null
+  },
+  "git": {
+    "start_commit": "aae011bdd453a20fd8241d08324e9d1fec849bd3",
+    "branch": "codex/coupled-calorimeter-maps",
+    "initial_changes": [],
+    "result_commits": [
+      "a9c87b47e7b4601cb2ed53020d3e64f60239a6f4"
+    ],
+    "changed_files": [
+      "docs/software-inventory.md",
+      "docs/validation/coupled-calorimeters/README.md",
+      "docs/validation/coupled-calorimeters/figures/depth.svg",
+      "docs/validation/coupled-calorimeters/figures/forward.svg",
+      "docs/validation/coupled-calorimeters/figures/interaction.svg",
+      "docs/validation/coupled-calorimeters/figures/interfaces.svg",
+      "docs/validation/coupled-calorimeters/figures/layouts.svg",
+      "docs/validation/coupled-calorimeters/figures/material.svg",
+      "docs/validation/coupled-calorimeters/figures/passive.svg",
+      "docs/validation/coupled-calorimeters/figures/profiles.svg",
+      "docs/validation/coupled-calorimeters/reproduce.md",
+      "docs/validation/coupled-calorimeters/results.json",
+      "project/tracking.json",
+      "software/inventory.json",
+      "tools/hcal_response/coupled_maps.py",
+      "tools/hcal_response/coupled_rz.py",
+      "tools/hcal_response/coupled_svg.py",
+      "tools/hcal_response/test_coupled_maps.py",
+      "logs/codex/SESSION-2026-12-17-coupled-svg.json",
+      "logs/codex/SESSION-2026-12-17-coupled-svg.md",
+      "interactions/pr-0165.json"
+    ]
+  },
+  "work": {
+    "milestone": "M1",
+    "components": [
+      "ECAL",
+      "HCAL",
+      "vector figures"
+    ],
+    "related_ids": [
+      "PR165",
+      "TASK-COUPLED-CALO-MAPS",
+      "DES-032",
+      "DES-046"
+    ]
+  },
+  "narrative": "logs/codex/SESSION-2026-12-17-coupled-svg.md",
+  "activities": [
+    {
+      "kind": "tool",
+      "name": "exec_command",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "See figure journal for rendering, verification, publication and limitations."
+    },
+    {
+      "kind": "tool",
+      "name": "view_image",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "See figure journal for rendering, verification, publication and limitations."
+    },
+    {
+      "kind": "tool",
+      "name": "GitHub connector and gh CLI",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "See figure journal for rendering, verification, publication and limitations."
+    }
+  ],
+  "usage": [],
+  "checks": [
+    {
+      "command": "python3 -B tools/hcal_response/test_coupled_maps.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Four tests passed including standalone vector and link checks."
+    },
+    {
+      "command": "python3 -B tools/project_records/validate.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "122 tasks, 56 documents and 24 review rounds."
+    },
+    {
+      "command": "python3 -B tools/software_inventory/inventory.py check",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "71 components, 110 code families, 59 reviewed inputs, 12 software pins."
+    },
+    {
+      "command": "shasum -a 256 -c build/svg-check/hashes",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Eight PNGs and eight SVGs reproduced byte for byte."
+    }
+  ]
+}
