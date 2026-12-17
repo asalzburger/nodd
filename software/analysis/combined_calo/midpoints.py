@@ -13,7 +13,7 @@ def check_messages(log, records):
         raw = int(re.search(r"VolumeID: \w+ \[(\d+)\]", msg)[1])
         xyz = [float(x) for x in re.search(r"G4-local:\s*\(([^)]+)\)", msg)[1].split(",")]
         volume = re.search(r"Pre-step:\s*(\S+)\s+SD: LArEndcaps", msg)[1]
-        record, = [r for r in remaining if r["raw_volume"] == raw and r["volume"] == volume
+        record, = [r for r in remaining if r["raw_volume"] == raw and r["physical_volume"] == volume
                    and r["reason"] in msg and len(xyz) == 3
                    and max(abs(a-b) for a, b in zip(xyz, r["mid_local_mm"])) <= .50001e-6]
         remaining.remove(record)
@@ -57,9 +57,16 @@ def diagnose(tag):
         if first != {"active": True}:
             raise ValueError("Inactive observer")
         failures.extend(records)
+    root = ET.parse(ROOT/"build/combined"/tag/"detector.xml")
+    # DDG4 prints the placed name including the zero-based daughter index.
+    # The independent observer records the logical volume name.
+    placed = {(int(w.get("index")), piece.get("name")): f"{piece.get('name')}_{i}"
+              for w in root.findall(".//detector[@name='LArEndcaps']/wheel")
+              for i, piece in enumerate(w.findall("piece"))}
+    for r in failures:
+        r["physical_volume"] = placed[r["wheel"], r["volume"]]
     for job in ("pilot", "replay"):
         check_messages((WORK/job/tag/"transport.log").read_text(errors="replace"), failures)
-    root = ET.parse(ROOT/"build/combined"/tag/"detector.xml")
     seg = root.find(".//readout[@name='LArEndcapHits']/segmentation")
     radii = list(map(float, seg.get("wheel_table_mm").split()))
     half = float(seg.get("sampling_depth_mm"))/2

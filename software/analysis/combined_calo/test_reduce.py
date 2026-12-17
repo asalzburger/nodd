@@ -38,7 +38,7 @@ class PilotTest(unittest.TestCase):
     def test_message_must_match_once(self):
         msg = ("cellID: failed to access segmentation for VolumeID: 000A [10] [outside]\n"
                "G4-local: (1.000000, 2.000000, 3.000000)\nPre-step: gap SD: LArEndcaps\n")
-        rec = dict(raw_volume=10, volume="gap", reason="outside", mid_local_mm=[1., 2., 3.0000004])
+        rec = dict(raw_volume=10, physical_volume="gap", reason="outside", mid_local_mm=[1., 2., 3.0000004])
         check_messages(msg, [rec])
         for wrong in ("", msg*2, msg.replace("gap", "other"), msg.replace("3.0", "4.0")):
             with self.assertRaises(ValueError):

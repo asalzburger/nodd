@@ -32,8 +32,8 @@ SIM.action.run = "nODDCombinedResponseAudit/CombinedResponseAudit"
 SIM.random.enableEventSeed = True
 
 SIM.action.event = "nODDCombinedObserver/CombinedObserver"
-SIM.action.step = "nODDCombinedStepObserver/CombinedStepObserver"
+# DDSim appends actions on assignment. Register exactly one step observer.
+SIM.action.step = ("nODDCombinedMidpoint/Midpoint" if os.environ["NODD_MIDPOINT"] == "1"
+                   else "nODDCombinedStepObserver/CombinedStepObserver")
 SIM.action.calo = "Geant4CalorimeterAction"
 SIM.filter.calo = "edep0"
-if os.environ["NODD_MIDPOINT"] == "1":
-    SIM.action.step = "nODDCombinedMidpoint/Midpoint"
