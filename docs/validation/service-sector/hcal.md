@@ -9,7 +9,7 @@ for C/D at barrel half-length H=6000 mm and E at H=5740 mm. It is a geometric
 connection/reservation fixture, not a selected cooling circuit or installed
 collector. Existing cassettes, materials and configuration are unchanged.
 
-**Model facts:** the [common cassette](../../design/DES-036-hcal-common-readout-module.md)
+The [common cassette](../../design/DES-036-hcal-common-readout-module.md)
 has two 240 mm Ti/water branches, OD/ID 2/1.6 mm, at local x=−93/+93 and radial
 depth8.5 mm. Each [edge cassette](../../design/DES-046-hcal-sector-edge-coverage.md)
 has one such branch per PCB at its actual board x coordinate. Inlet/outlet are
@@ -25,7 +25,7 @@ end. **Proposed nODD design choice**
 Connect each fixed layer/column/PCB branch
 in series across the barrel rows, joining existing tube endpoints across each
 20 mm row gap. Supply enters the negative end; return leaves the positive end.
-This avoids inventing an axial bypass through the 12 mm cassette or its1 mm
+This avoids inventing an axial bypass through the 12 mm cassette or its 1 mm
 interlayer installation gap. Both ends therefore have real outward-facing ports,
 but are different fluid roles. A same-end supply/return topology remains a separate design alternative.
 
@@ -65,7 +65,7 @@ The flange bores are proposed penetrations; no unmodified flange fit is claimed.
 
 ## Capacity and adverse operating inputs
 
-**Inferences from all 60 layers:** one last row contains 237 common and 120 edge
+Across all 60 layers, one last row contains 237 common and 120 edge
 cassettes with623 cooling branches. The same number occurs at both ends. C/D
 have 45 rows and E 43; all source tiles, PCBs and shared-interface heat are counted.
 The module reports last-row heat separately from the much larger complete
@@ -82,6 +82,8 @@ that load between the two ends would under-size the circuit.
 | Largest nominal branch pressure examples [bar] | 14.48–36.19 | 12.65–31.63 |
 | Largest 1 mA branch pressure examples [bar] | 27.16–67.91 | 23.74–59.35 |
 
+The 22 direct branches end at the near trunk surface. Their lengths are shorter
+than the header path by twice the local half-chord of the trunk.
 The pressure ranges use only the hypothetical factors below. They indicate that
 this series connection is hydraulically demanding; no chosen pressure limit or
 qualified tube/joint rating exists. The many between-row connections also need
@@ -112,20 +114,19 @@ The common source handoffs are read from its built inventory; edge endpoint
 algebra follows [edge_units.py](../../../tools/hcal_response/edge_units.py).
 No native runtime is needed for these source-level checks.
 
-Actual checks for both H values passed: 60 layers, 1246 signed ports, 80 mm minimum
-last-row/flange clearance and 623 branches/end. Minimum branch-axis pitch is
-93.399 mm; proposed 6 mm flange bores retain17.080 mm to the sector face. Header
-end caps retain9.483 mm to the sector face and neighboring radial headers31 mm.
+Both H values gave 60 layers, 1246 signed ports, 80 mm minimum
+last-row/flange clearance and 623 branches per end. Minimum branch-axis pitch is
+93.399 mm; proposed 6 mm flange bores retain 17.080 mm to the sector face. Header
+end caps retain 9.483 mm to the sector face and neighboring radial headers 31 mm.
 Axis-aligned capsule-to-box checks found zero connector/access/support conflicts
 with pipes and zero positive-volume box/box overlaps; their minimum pipe gap is
 9 mm. These checks exclude intentional compound-manifold fluid junctions, native
 tee shapes and any unmodeled reinforcement. Finite JSON, invalid-half guards,
 local links and whitespace were checked.
 
-Remaining gates are a viable hydraulic circuit and differential-pressure budget;
-selected fittings/seals and manifolds; material/mass and native tee geometry;
-flange reinforcement, plate/frame loads and withdrawal sequence; electrical cable
-and connector routing; water quality/leak isolation and instrumented balancing;
-and joint packing with ECAL, endcap and external receiving services. The existing
+Review circuit pressure, fittings, seals, manifold geometry and mass. Check
+flange reinforcement, frame loads, withdrawal and electrical routing. Verify
+water quality, leak isolation and balancing, then check the complete assembly
+against ECAL, endcap and external receiving services. The existing
 2 mm edge guide remains unqualified as a structural plate support. Human design
 and engineering sign-off remain open.
