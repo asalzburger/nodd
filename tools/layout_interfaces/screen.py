@@ -38,7 +38,7 @@ def cable_length(bend=RADIUS):
 
 def clearance(front, bend=RADIUS):
     # Closest distance between second quarter-circle and the warm outer corner.
-    # Before the arc ends, the corner is on its concave side for the trials.
+    # Negative signed distance before subtracting KEEP means the arc enters the vessel.
     along = max(0, 4300 + bend - front)
     return bend - math.hypot(along, 2949 - (ROUTE-bend)) - KEEP
 
@@ -150,6 +150,9 @@ def calculate():
     lo, hi = 5790,5870
     deficit = 6168-5660
     periods = (deficit-120-20)//43
+    # Gross polygon before removing frame and quadrant seams. Not a cassette BOM.
+    steel = load("tools/hcal_response/config.json")["steel_mm"]
+    gross_t = periods*16*math.tan(PI/16)*(2800**2-300**2)*steel*7.85e-9
     return dict(revision=SOURCE, sha256=hashes, panel=panel(),
                 signed={str(s):inventory(load,s) for s in (-1,1)},
                 route=dict(length_mm=cable_length(), ordinary_slot_mm=[
@@ -159,7 +162,7 @@ def calculate():
                     warm_gap_clearance_mm=4300-4100-KEEP,
                     front_corner_mm=[clearance(4500),clearance(4400),clearance(4400,400)]),
                 cyan=dict(gap_mm=4500-4100, rigid_max_mm=4500-env["collector"]["allocation_u_mm"][1]-20),
-                magenta=dict(gap_mm=deficit, periods=periods, first_mm=6168-43*periods,
+                magenta=dict(gross_steel_t_per_end=gross_t, gap_mm=deficit, periods=periods, first_mm=6168-43*periods,
                              residual_mm=deficit-43*periods, corner_mm=2800/COS,
                              bus_margin_mm=ROUTE-70-2800/COS, rigid_max_mm=hi-lo-50,
                              full_sweep_max_mm=6340-hi-470),
