@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "session_id": "SESSION-2026-12-18-compact-hcal",
+  "title": "Close the inner HCAL gap and trim longitudinal size subject to nuclear depth",
+  "recorded_at": "2026-12-18T11:55:09Z",
+  "started_at": null,
+  "ended_at": "2026-12-18T12:10:55Z",
+  "status": "closed",
+  "collection": "contemporaneous",
+  "completeness": "partial",
+  "limitations": [
+    "Active coordinator usage excluded until closure. Exact start and execution model unavailable.",
+    "Native geometry only. No shower validation or detector approval."
+  ],
+  "client": {
+    "name": "Codex",
+    "version": null,
+    "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540"
+  },
+  "git": {
+    "start_commit": "fb6f1be60f59cf6ced66a00810ce5448c43adbfc",
+    "branch": "codex/compact-hcal-z",
+    "initial_changes": [],
+    "result_commits": [
+      "efec697c8b0ffb6f8ef9fdd6ffdbe05d71968825"
+    ],
+    "changed_files": [
+      "docs/design/inputs/DES-046-compact-z.md",
+      "docs/layouts/LAYOUT-002-tracker-3t-lar.md",
+      "docs/layouts/README.md",
+      "docs/software-inventory.md",
+      "docs/validation/compact-hcal/README.md",
+      "docs/validation/compact-hcal/depth.png",
+      "docs/validation/compact-hcal/depth.svg",
+      "docs/validation/compact-hcal/layout.png",
+      "docs/validation/compact-hcal/layout.svg",
+      "docs/validation/compact-hcal/reproduce.md",
+      "docs/validation/compact-hcal/results.json",
+      "interactions/pr-0177.json",
+      "interactions/pr-0177/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a28902-5933-7cb0-b9ae-8be56790328a.json",
+      "interactions/pr-0177/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a28902-6382-7930-8bc5-04d7a860975e.json",
+      "logs/design/SESSION-2026-12-18-compact-hcal.json",
+      "logs/design/SESSION-2026-12-18-compact-hcal.md",
+      "logs/usage/USAGE-2026-12-18-compact-hcal.json",
+      "project/tracking.json",
+      "software/inventory.json",
+      "tools/compact_hcal/build.py",
+      "tools/compact_hcal/figures.py",
+      "tools/compact_hcal/joint.py",
+      "tools/compact_hcal/joints.py",
+      "tools/compact_hcal/layout.py",
+      "tools/compact_hcal/native_check.py",
+      "tools/compact_hcal/reduce.py",
+      "tools/compact_hcal/seams.py",
+      "tools/compact_hcal/test_compact.py",
+      "tools/hcal_interface/compact.py"
+    ]
+  },
+  "work": {
+    "milestone": "M1",
+    "components": [
+      "ECAL",
+      "HCAL",
+      "FCAL",
+      "common services"
+    ],
+    "related_ids": [
+      "TASK-HCAL-COMPACT-Z",
+      "DES-003",
+      "DES-045",
+      "DES-046",
+      "PR177"
+    ]
+  },
+  "narrative": "logs/design/SESSION-2026-12-18-compact-hcal.md",
+  "activities": [
+    {
+      "kind": "skill",
+      "name": "nodd-coordinate / nodd-design-evidence / nodd-review-validation / acts-spack",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired journal, assignments and public discussion snapshot."
+    },
+    {
+      "kind": "tool",
+      "name": "Git, GitHub, Python, collaboration, visible turn recovery, DD4hep, ROOT and figure generation",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired journal, assignments and public discussion snapshot."
+    }
+  ],
+  "usage": [
+    {
+      "client_thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+      "turn_id": "01a28902-5933-7cb0-b9ae-8be56790328a",
+      "model": null,
+      "source": "Codex closed-turn counters recovered 2026-12-18T12:04:04.957020+00:00 in logs/usage/USAGE-2026-12-18-compact-hcal.json. Verified against app turn and role evidence.",
+      "limitations": [
+        "The usage capture does not establish the execution model."
+      ],
+      "input_tokens": 1385667,
+      "cached_input_tokens": 1346465,
+      "output_tokens": 10621,
+      "reasoning_output_tokens": 7825,
+      "total_tokens": 1396288
+    },
+    {
+      "client_thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+      "turn_id": "01a28902-6382-7930-8bc5-04d7a860975e",
+      "model": null,
+      "source": "Codex closed-turn counters recovered 2026-12-18T12:04:04.957020+00:00 in logs/usage/USAGE-2026-12-18-compact-hcal.json. Verified against app turn and role evidence.",
+      "limitations": [
+        "The usage capture does not establish the execution model."
+      ],
+      "input_tokens": 2399904,
+      "cached_input_tokens": 2338544,
+      "output_tokens": 8722,
+      "reasoning_output_tokens": 5015,
+      "total_tokens": 2408626
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 -B tools/compact_hcal/build.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Both versions built from the pinned ADR-014 control."
+    },
+    {
+      "command": "software/env/run.sh python3 -B tools/compact_hcal/native_check.py (parent, compact, inspect, overlaps)",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Six collections, 7446 probes, material and overlap checks passed."
+    },
+    {
+      "command": "software/env/run.sh python3 -B tools/compact_hcal/joint.py <panel build>",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Seven systems, 392 passive pieces added, zero findings at 0.001 mm."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/compact_hcal",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Offline regression checks passed."
+    },
+    {
+      "command": "python3 -B tools/software_inventory/inventory.py check",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Checked source inventory."
+    },
+    {
+      "command": "python3 -B tools/session_logging/session_log.py import-usage",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Dry run and import of completed specialist turns only."
+    }
+  ]
+}
