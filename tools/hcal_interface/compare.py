@@ -46,7 +46,7 @@ def case(folder, before, tight):
     # At zero, retain both grid entries for the parent comparison.
     profile = []
     for j, eta in enumerate(GRID):
-        if eta not in (0,.8,.9,.92,1.,1.1,1.2,1.26,1.28,1.3,1.32,1.36,1.4,
+        if eta not in (0,.8,.9,.92,1.,1.1,1.2,1.26,1.28,1.3,1.32,1.34,1.36,1.38,1.4,
                         1.42,1.44,1.46,1.48,1.5,1.52,1.6,2.,3.,3.7,4.):
             continue
         values = regular[:,j]
