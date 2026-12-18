@@ -62,6 +62,8 @@ native detector. The solenoid remains an unconstructed allocation.
 No field or combined-detector response is inferred. Calibration models retain
 ECAL-only identity guards; they are not automatically transferred to this union.
 
+The [compact Endcap prototype](../validation/compact-hcal/README.md) preserves the 400 mm ECAL opening and tests a rear face at |z| = 8304 mm. ADR-014 remains the control.
+
 ## Deep segmented HCAL proposal — 2026-11-20
 
 [DES-045](../design/DES-045-hcal-restored-ecal-pion50.md) adapts the unchanged

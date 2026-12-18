@@ -35,6 +35,11 @@ Si–W remains available as a comparison; engineering sign-off is unchanged. The
 
 ## Earlier composite views and controls
 
+The [compact Endcap prototype](../validation/compact-hcal/README.md) moves
+the HCAL rear to |z| = 8304 mm while preserving the ECAL service opening.
+See its [signed section](../validation/compact-hcal/layout.svg) and
+[depth controls](../validation/compact-hcal/depth.svg). ADR-014 remains selected.
+
 The [November20 deep-HCAL proposal](../design/DES-045-hcal-restored-ecal-pion50.md)
 fits60 common-hardware sampling layers around the restored ECAL. Its
 [dimensioned view](../validation/hcal50/figures/hcal-fit-segmentation.png) and
