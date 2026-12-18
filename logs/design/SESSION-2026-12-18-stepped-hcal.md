@@ -1,4 +1,4 @@
-# Calorimeters: prototype B with a 20.3 mm central ECAL–HCAL gap
+# Calorimeter: prototype B with a 20.3 mm central ECAL–HCAL gap
 
 User request, verbatim — “We should go with B, let's do a stepped HCAL barrel - the idea is to keep the gap as small as possible”
 
@@ -29,7 +29,9 @@ The 16 nearby controls agreed. We retain the four as navigation failures,
 exclude diagnostic azimuths from regular summaries and make no performance
 claim. We visually checked both SVG renderings and generated PNG versions.
 The GitHub connector returned 403 on draft creation. The authenticated CLI
-created #171 and applied the labels.
+created #171 and applied the labels. The first project policy check
+rejected the plural area in the PR title. We changed it to the required
+singular Calorimeter area and refreshed the PR snapshot.
 
 The explicit SysArch and SoftEng assignments examined the parent at 11872c80.
 SysArch provided the analytic corner test and identified the blocked radial
