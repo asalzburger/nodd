@@ -63,12 +63,12 @@ std::vector<double> trace(TGeoManager* g, double mm, double eta, double phi) {
 """
 
 
-def run(option, action):
+def run(option, action, *, work=WORK, systems=SYSTEMS):
     import ROOT as R
     import dd4hep
     if option not in ("F0", "F1"):
         raise ValueError(option)
-    folder = WORK/option
+    folder = work/option
     manifest = json.loads((folder/"manifest.json").read_text())
     for path, digest in manifest["sha256"].items():
         if sha(ROOT/path) != digest:
@@ -94,7 +94,7 @@ def run(option, action):
         if half != manifest["interfaces"]["proposed_navigation_world_half_xyz_mm"] or (
                 str(world.GetMaterial().GetName()) != "Air"):
             raise ValueError("World changed")
-        for name, (system, collection) in SYSTEMS.items():
+        for name, (system, collection) in systems.items():
             if detector.detector(name).id() != system or detector.sensitiveDetector(
                     name).readout().name() != collection:
                 raise ValueError(name)
@@ -104,7 +104,7 @@ def run(option, action):
         dd4hep.Detector.destroyInstance()
 
 
-def scan(folder, R, dd4hep, detector, g, mm):
+def scan(folder, R, dd4hep, detector, g, mm, *, grid=GRID, phis=PHI+SPECIAL, output="rays.dat"):
     if not R.gInterpreter.Declare(TRACE):
         raise RuntimeError("Trace compilation failed")
     endcap = json.loads((ROOT/"build/e600/e400/endcaps/expected.json").read_text())
@@ -143,15 +143,15 @@ def scan(folder, R, dd4hep, detector, g, mm):
     (folder/"lengths.json").write_text(json.dumps(lengths, indent=2)+"\n")
     if found != blades or not found:
         raise ValueError("ECAL sampling mask changed")
-    with (folder/"rays.dat").open("w") as f:
+    with (folder/output).open("w") as f:
         for side in (-1, 1):
-            for eta in GRID:
-                for phi in PHI+SPECIAL:
+            for eta in grid:
+                for phi in phis:
                     row = list(R.coupled.trace(g, mm, side*eta, math.radians(phi)))
                     if len(row) != len(FIELDS) or not all(math.isfinite(x) and x >= 0 for x in row):
                         raise ValueError((side, eta, phi, row))
                     print(side, eta, phi, *row, file=f)
-    print(folder.name, sha(folder/"rays.dat"), flush=True)
+    print(folder.name, sha(folder/output), flush=True)
 
 
 if __name__ == "__main__":

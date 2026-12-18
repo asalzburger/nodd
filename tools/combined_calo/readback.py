@@ -25,7 +25,7 @@ def points(g, dd4hep, mm, eta, phi):
     return probes
 
 
-def identify(g, detector, R, dd4hep, point):
+def identify(g, detector, R, dd4hep, point, systems=SYSTEMS):
     node = g.FindNode(*point)
     if not dd4hep.Volume(node.GetVolume()).isSensitive():
         raise ValueError(point)
@@ -40,7 +40,7 @@ def identify(g, detector, R, dd4hep, point):
     for name, value in tags.items():
         fields.emplace_back(name, value)
     system = tags["system"]
-    readout = detector.readout(dict(SYSTEMS.values())[system])
+    readout = detector.readout(dict(systems.values())[system])
     raw = int(readout.idSpec().encode(fields))
     local = array("d", [0.]*3)
     nav.MasterToLocal(array("d", point), local)
@@ -51,20 +51,20 @@ def identify(g, detector, R, dd4hep, point):
     centre = seg.position(cell)
     if not all(math.isfinite(x) for x in (centre.x(), centre.y(), centre.z())):
         raise ValueError("Nonfinite cell reference")
-    if system in (13, 14, 15) and int(seg.volumeID(cell)) != raw:
+    if system in (13, 14, 15, 16) and int(seg.volumeID(cell)) != raw:
         raise ValueError("Tile or fibre raw ID changed")
     return system, raw, cell
 
 
-def readback(folder, R, dd4hep, detector, g, mm):
+def readback(folder, R, dd4hep, detector, g, mm, *, systems=SYSTEMS, forward=None):
     probes = []
     for eta in (.3, 1., 1.6, 2.5, 3.4, 4.2):
         for sign in (-1, 1):
             for phi in (.123, .41):
                 probes.extend(points(g, dd4hep, mm, sign*eta, phi))
-    cells = json.loads((folder/"forward/cells.json").read_text())["cells"]
+    cells = json.loads(((forward or folder)/"forward/cells.json").read_text())["cells"]
     probes += [[x*mm for x in row["centre_mm"]] for row in cells[::4000]]
-    expected = [identify(g, detector, R, dd4hep, p) for p in probes]
+    expected = [identify(g, detector, R, dd4hep, p, systems) for p in probes]
     path = str(folder/"probes.root")
     with R.TFile(path, "RECREATE") as output:
         tree = R.TTree("probes", "Synthetic sensitive point identifiers")
@@ -80,7 +80,7 @@ def readback(folder, R, dd4hep, detector, g, mm):
         rows = [(int(r.system), int(r.raw), int(r.cell)) for r in saved.Get("probes")]
     if rows != expected:
         raise ValueError("Raw or segmented ID changed in ROOT I/O")
-    counts = {name: sum(s == system for s, _, _ in rows) for system, name in SYSTEMS.values()}
+    counts = {name: sum(s == system for s, _, _ in rows) for system, name in systems.values()}
     if min(counts.values()) == 0:
         raise ValueError(counts)
     print(counts, flush=True)

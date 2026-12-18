@@ -122,7 +122,9 @@ Solid shape(Handle_t h) {
 }
 Ref_t createHCAL(Detector& detector,Handle_t h,SensitiveDetector sd) {
   const std::string name=h.attr<std::string>("name");const int system=h.attr<int>("id");
-  if(system!=13&&system!=14)throw std::runtime_error("HCAL system mapping");
+  const bool step = system == 16 && name == "HCALBarrelStep" &&
+                    h.attr<std::string>("readout") == "HCALBarrelStepHits";
+  if(system!=13&&system!=14&&!step)throw std::runtime_error("HCAL system mapping");
   DetElement result(name,system);sd.setType("calorimeter");
   std::map<std::string,Handle_t> definitions;
   std::map<std::string,Volume> volumes;

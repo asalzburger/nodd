@@ -86,15 +86,16 @@ def barrel(root,r,unit):
     defs=[]
     for layer in r['barrel_layers']:
         li=layer['layer'];front=layer['steel_front_mm'];name=f'BarrelSteel{li}'
-        steel=template(root,name,'Steel235');trapezoid(steel,front,front+c['steel_mm'],usable,c['steel_mm'],t,inset)
-        place(sector,name,[0,0,front+c['steel_mm']/2-zmid])
+        thickness=layer.get('steel_mm',c['steel_mm'])
+        steel=template(root,name,'Steel235');trapezoid(steel,front,front+thickness,usable,thickness,t,inset)
+        place(sector,name,[0,0,front+thickness/2-zmid])
         entries=barrel_row_units(layer)
         for row,y in enumerate(layer['rows_mm']):
             for col,entry in enumerate(entries):
                 uid=entry['unit'];ref='BarrelCarrier' if uid==0 else f'BarrelEdgeU{uid}'
                 place(sector,ref,[entry['x'],y+layer['axial_phase_mm'],layer['carrier_front_mm']+6-zmid],
                       layer=li,carrier=row*len(entries)+col)
-    sampling=c['layers']*(c['steel_mm']+12+c['installation_gap_mm']);back=a+sampling
+    sampling=depth-c['back_cover_mm'];back=a+sampling
     for sign in (-1,1):
         name=f'BarrelRail{sign}';q=template(root,name,'Aluminium')
         if sign==1:trapezoid(q,a,back,usable,sampling,t,left=-inset,right=-b['sector_half_seam_mm'])
@@ -149,21 +150,25 @@ def endcaps(root,r,unit):
     root.set('root_template','EndcapRoot')
 
 
+def tile_readout(readouts,ro,selected):
+    readout=ET.SubElement(readouts,'readout',name=ro)
+    table=[]
+    for uid,u in sorted(selected.items(),key=lambda kv:int(kv[0])):
+        anchor=u['active_offset_from_carrier_front_mm']
+        for tile in u['channel_map']:
+            table += [int(uid),tile['module'],tile['sensor']]+[v-a for v,a in zip(tile['tile_center_mm'],anchor)]+tile['tile_size_mm']
+    ET.SubElement(readout,'segmentation',type='nODDHCALTileGrid',tile_table_mm=' '.join(format(v,'.17g') for v in table))
+    ET.SubElement(readout,'id').text=DESCRIPTOR
+
+
 def compact(report,out):
     unit,_=common();doc=ET.Element('lccdd');ET.SubElement(doc,'info',name='StandaloneHCAL',title='DES046 physical edge-filled standalone HCAL',author='nODD',version='0.2',status='prototype')
     ET.SubElement(ET.SubElement(doc,'includes'),'gdmlFile',ref='materials.xml');defs=ET.SubElement(doc,'define')
     for name,v in zip(('world_x','world_y','world_z'),report['config']['world_half_xyz_mm']):ET.SubElement(defs,'constant',name=name,value=f'{v}*mm')
     readouts=ET.SubElement(doc,'readouts');detectors=ET.SubElement(doc,'detectors')
     for system,name,ro,producer in ((13,'HCALBarrel','HCALBarrelHits',barrel),(14,'HCALEndcaps','HCALEndcapHits',endcaps)):
-        readout=ET.SubElement(readouts,'readout',name=ro)
-        table=[]
         selected=report['units'] if system==13 else {'0':report['units']['0']}
-        for uid,u in sorted(selected.items(),key=lambda kv:int(kv[0])):
-            anchor=u['active_offset_from_carrier_front_mm']
-            for tile in u['channel_map']:
-                table += [int(uid),tile['module'],tile['sensor']]+[v-a for v,a in zip(tile['tile_center_mm'],anchor)]+tile['tile_size_mm']
-        ET.SubElement(readout,'segmentation',type='nODDHCALTileGrid',tile_table_mm=' '.join(format(v,'.17g') for v in table))
-        ET.SubElement(readout,'id').text=DESCRIPTOR
+        tile_readout(readouts,ro,selected)
         root=ET.SubElement(detectors,'detector',name=name,id=str(system),type='nODDHCALResponsePrototype',readout=ro)
         ET.SubElement(root,'sensitive',type='calorimeter');producer(root,report,unit)
     write(out/'detector.xml',doc)
