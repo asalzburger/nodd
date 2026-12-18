@@ -8,9 +8,19 @@ rises from 0 to 28.60 radiation lengths, while the median straight path in
 silica remains zero. A particle crossing tungsten can miss every fibre.
 The next physics check needs showers on and off the seam.
 
-![R–Z envelopes and forward sampling](overview.svg)
+![E/600 R–Z layout, forward sampling and the proposed barrel service routes](overview.svg)
 
 [PNG overview](overview.png) · [Vector overview](overview.svg)
+
+## What occupies the barrel gap?
+
+**In both DD4hep models the 488.3 mm radial gap contains air.** Panel C
+shows where the proposed ECAL services would run. The warm barrel ends at
+R2641.7 mm and the nearest HCAL face starts at R3130 mm. The central span
+has no assigned continuous fill. Near each end, the dashed routes carry
+cryogenic lines, warm water, power and readout from the side of the ECAL
+toward the 600 mm exit. The [service allocation](interfaces.md#barrel-service-space)
+explains why the full gap cannot be counted as free clearance.
 
 ## Matched comparison
 

@@ -46,6 +46,15 @@ Density and composition are unchanged. Conflicting duplicates fail. Its
 manifest records the six source files and the two outputs by SHA-256.
 Regenerate all stages if sources change.
 
+The overview also calls [barrel_gap.py](../../../tools/combined_calo/barrel_gap.py)
+in a separate Python process to keep the two studies’ model imports apart.
+It checks the E/600 record and samples the existing
+[sector centre lines](../../../tools/hcal_response/sector_model.py) for both
+ECAL sources. Panel C magnifies the radial scale. Its coloured envelopes
+and dashed service proposals are drawing overlays only. To redraw from
+the retained scan files, run the figure command above. No new DD4hep
+assembly or transport run is needed.
+
 ## Methods and limits
 
 * [Overlap screen](../../../tools/combined_calo/overlaps.py) checks each

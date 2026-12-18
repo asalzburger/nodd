@@ -1,5 +1,7 @@
 """Offline regression checks for the recorded ADR-012 native run."""
 import json
+import subprocess
+import sys
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -54,6 +56,21 @@ class Combined(unittest.TestCase):
         self.assertEqual(self.b["seam_missing"], 68)
         self.assertGreater(self.b["regular_medians"]["3.4"][4], 28)
         self.assertEqual(self.b["regular_medians"]["3.4"][5], 0)
+
+    def test_barrel_service_projection(self):
+        gap = json.loads(subprocess.check_output(
+            [sys.executable, "-B", ROOT/"tools/combined_calo/barrel_gap.py"]))
+        lo, hi = gap["lane_mm"]
+        self.assertAlmostEqual(gap["face_mm"] - gap["barrel_mm"], 488.3)
+        self.assertEqual([lo-gap["endcap_mm"], hi-lo, gap["face_mm"]-hi], [20.5, 140, 20.5])
+        self.assertEqual(gap["neck_mm"], [3000, 4000])
+        self.assertAlmostEqual(gap["bus_u_mm"][0], 3838.5416373)
+        self.assertEqual(gap["bus_u_mm"][1], 5825)
+        for path in gap["routes"].values():
+            self.assertIn([5825, 3039.5], path)
+            self.assertEqual(path[-1], [6225, 5950])
+        # The figure uses the existing air-world simulation in both cases.
+        self.assertIn("Omitted", self.report["interfaces"]["ownership"]["ecal_external_services"])
 
     def test_figure_pairs(self):
         for name in ("overview", "material"):

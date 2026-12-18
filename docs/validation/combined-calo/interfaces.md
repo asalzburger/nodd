@@ -46,6 +46,38 @@ An R296 HCAL bore intersects the collar tube by 1. Moving the collector
 downstream by 65 costs 5 beyond its allocation. Restoring the old collar
 at 4400–4840 overlaps ECAL by 340 axially where their radii intersect.
 
+## Barrel service space
+
+**INFERENCE from the envelopes above.** The barrel separation at the
+nearest HCAL face is 3130 − 2641.7 = **488.3 mm**. It increases toward a
+polygon corner. Both F0 and F1 leave air here. The cold electronics,
+internal supports and local cooling already lie inside the ECAL warm
+vessel. No continuous layer is assigned outside it.
+
+**NODD DESIGN CHOICE under study.** Panel C of the [overview](overview.svg)
+projects the [E/600 service routes](../service-sector/README.md#how-to-read-the-exit-test)
+at different azimuths onto the same plane. The projections can coincide.
+They reserve space in individual sectors and add no simulated material.
+
+| Location, u = &#124;z&#124; in mm | Proposed use |
+| --- | --- |
+| Central barrel, u below 3000 | No external trunk is specified here. Support, installation and access needs remain open. |
+| Barrel side, u = 3000–4000 | The side takeoff bends from R2547 through the warm vessel to R3039.5 at u ≈ 3839. |
+| Alongside the endcap, u = 4500–5660 | The endcap reaches R2949. The remaining 181 mm allows a 140 mm lane at R2969.5–3109.5 with 20.5 mm nominal margin on either side. |
+| Beyond the HCAL barrel, u = 5740–6340 | Barrel and rear endcap services turn outward through this 600 mm window. The illustrated trial turn starts at u = 5825. |
+
+The [16 stations per end](../coupled-calorimeters/interfaces.md#representative-service-sector)
+provide for jacketed nitrogen lines, warm water, power and HV, controls,
+grounding and data cables or fibres. Dedicated utility stations also carry
+liquid argon. The 140 mm dimension is the radial budget of the straight
+lane. It does not apply across the entire barrel.
+
+The [port study](../service-sector/ports.md) identified conflicts with
+boards and cooling branches. Sealed penetrations, headers and supports
+still need design. The [HCAL collector study](../service-sector/hcal.md)
+covers a separate interface. Neither its external hardware nor shared
+mounts have been allocated to the ECAL lane.
+
 ## What enters the mass and path totals
 
 Both models contain the ECAL local hardware, HCAL cassettes and local
