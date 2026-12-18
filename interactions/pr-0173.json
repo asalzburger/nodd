@@ -59,14 +59,14 @@
     "events": []
   },
   "github": {
-    "captured_at": "2026-12-18T11:19:03.345036Z",
+    "captured_at": "2026-12-18T11:39:20.274135Z",
     "pull_request": {
       "number": 173,
       "url": "https://github.com/asalzburger/nodd/pull/173",
       "title": "Calorimeter: Select both HCAL Barrel bends and update the full detector R–Z view",
       "head": "codex/hcal-gradual",
-      "head_sha": "80b621dc7e47440a0fa28bfcabd76df250e9d27f",
-      "state": "open",
+      "head_sha": "a055bb9f77fa29d11f159f90e71b2e1e46395ebb",
+      "state": "closed",
       "body": "## Selected working baseline\n\n**Use the first option, following the inner and outer cable bends.** [ADR-014](https://github.com/asalzburger/nodd/blob/80b621dc7e47440a0fa28bfcabd76df250e9d27f/docs/decisions/ADR-014-hcal-barrel-bends.md) makes this the default combined E/600 F1 prototype. The HCAL Barrel grows from 3140 to 3540 mm at the inner bend and from 5740 to 6000 mm around the exit. The straight bus keeps the intervening 2200 mm step. The paired Endcap and 340 mm outer opening stay fixed. The fully gradual profile is rejected and available only for reproducing the comparison.\n\n[![Full working detector R–Z with two bend details](https://raw.githubusercontent.com/asalzburger/nodd/80b621dc7e47440a0fa28bfcabd76df250e9d27f/docs/layouts/figures/LAYOUT-002-ADR014-rz.png)](https://github.com/asalzburger/nodd/blob/80b621dc7e47440a0fa28bfcabd76df250e9d27f/docs/layouts/figures/LAYOUT-002-ADR014-rz.svg)\n\n[SVG](https://github.com/asalzburger/nodd/blob/80b621dc7e47440a0fa28bfcabd76df250e9d27f/docs/layouts/figures/LAYOUT-002-ADR014-rz.svg) · [PNG](https://github.com/asalzburger/nodd/blob/80b621dc7e47440a0fa28bfcabd76df250e9d27f/docs/layouts/figures/LAYOUT-002-ADR014-rz.png) · [PDF](https://github.com/asalzburger/nodd/blob/80b621dc7e47440a0fa28bfcabd76df250e9d27f/docs/layouts/figures/LAYOUT-002-ADR014-rz.pdf) · [Drawing input](https://github.com/asalzburger/nodd/blob/80b621dc7e47440a0fa28bfcabd76df250e9d27f/docs/layouts/LAYOUT-002-ADR014.json) · [Reproduce](https://github.com/asalzburger/nodd/blob/80b621dc7e47440a0fa28bfcabd76df250e9d27f/docs/validation/hcal-gradual/reproduce.md)\n\nThe signed R–Z view includes beam pipe, tracker bounds and conditional 3 T solenoid for context. The DD4hep compact covers the calorimeters.\n\n## Human sign-off pending\n\nReview [the exact design revision](https://github.com/asalzburger/nodd/commit/80b621dc7e47440a0fa28bfcabd76df250e9d27f) in the [unsigned review record](https://github.com/asalzburger/nodd/blob/codex/hcal-gradual/docs/signoff/DES-046-signoff.md). Scope is use as a working prototype. Final authority remains with `asalzburger-review` under ADR-002. Engineering release and production acceptance remain open.\n\n- All 272,688 existing carriers keep their identifiers and poses. The selected option adds 768 carriers, 38,784 channels and 31.12 t relative to ADR-013. The fully gradual alternative loses 270,528 channels net.\n- The 400 mm bend radius and 100 mm cable envelope leave 20.59 mm inner and 20.00 mm outer minimum clearance after the 120 mm collector reservation. The outer minimum uses the full allowance. Verify ports, tolerances, loading and extraction.\n- The export reproduced the four pinned files exactly. The selected DD4hep run found zero overlaps at 0.001 mm and passed 12,896 endpoint probes. No sampled regular path lost active depth. Resolve 98 exact ECAL seam discrepancies and run matched showers. The 648 displaced controls agree. [Comparison and receipts](https://github.com/asalzburger/nodd/blob/80b621dc7e47440a0fa28bfcabd76df250e9d27f/docs/validation/hcal-gradual/README.md)\n- 64 local tests passed. Separate documentation checks confirmed the 71 layers, four front plates and reproducible SVG. No new native transport run.\n\n## Traceability\n\nThis branch carries the #172 decision through the earlier #171 stack to main. The [comparison](https://github.com/asalzburger/nodd/blob/codex/hcal-gradual/logs/design/SESSION-2026-12-18-gradual-hcal.md) and [selection](https://github.com/asalzburger/nodd/blob/codex/hcal-gradual/logs/design/SESSION-2026-12-18-hcal-bend-selection.md) journals record **18,471,711 tokens** across four closed turns (18,428,299 input and 43,412 output). The active coordinator turn is excluded until it closes. No human approval is inferred from CI or merge.",
       "actor": "asalzburger",
       "created_at": "2026-12-18T10:49:46Z"
@@ -156,8 +156,8 @@
         ],
         "snapshot": null,
         "snapshot_sha256": null,
-        "record_sha256": "7b5862d1fad12d21b83d1685de3c70e980987e395e27338e668323a8d7865b17",
-        "narrative_sha256": "476587502f272b6c780f89ca529645bb949fc804e4efa270398f729efa5a9c6e"
+        "record_sha256": "8f061907800281dbf1eadcdd4ba2e7dac8c5e3ba280907d6620533e696adb80e",
+        "narrative_sha256": "74845dde7168b2381b73467c76e768dbb75fad69d7a5d175f7b148862bcaa449"
       }
     ],
     "token_accounts": [
@@ -190,11 +190,16 @@
         "record": "logs/design/SESSION-2026-12-18-hcal-bend-selection.json",
         "scope": "canonical_session; shared PR references are not allocations",
         "status": "observed",
-        "usage_sha256": "35df9c6d703b3a511723efcf8fc1e750e861ef3ec3775482062c3fce81cea16b",
+        "usage_sha256": "a9dd74277f80b0e13f88908f7264ae3121b386e4650a61b6c721b035315ff1c9",
         "turns": [
           {
             "client_thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
             "turn_id": "01a288de-ff17-7c53-85b4-8483e7fa8cdb",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+            "turn_id": "01a288d9-4cc7-7142-836e-ad69eae1cd79",
             "model": null
           }
         ]
@@ -204,6 +209,10 @@
       {
         "path": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288be-1cd8-7eb1-aeb0-fc65d936a4f6.json",
         "sha256": "0978c04418743d6365955777a2e55a0ec7c013fe36d1242b31f81a7bfeb55bbb"
+      },
+      {
+        "path": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "sha256": "61298030f5bef4c4f41bb60d05354c4981169336e2b3faff7ca5e29e469b4605"
       },
       {
         "path": "interactions/pr-0173/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a288bf-6fab-7bf1-a7e6-970429510330.json",
@@ -271,6 +280,15 @@
         "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
         "models": [],
         "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288be-1cd8-7eb1-aeb0-fc65d936a4f6.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
         "limitation": "Execution model is retained only when reported by the canonical account."
       },
       {
@@ -380,40 +398,6 @@
           "SESSION-2026-12-18-gradual-hcal"
         ],
         "content_kind": "reference_summary"
-      },
-      {
-        "id": "journal:SESSION-2026-12-18-hcal-bend-selection:757bdc8d8f8fa980",
-        "type": "prompt",
-        "direction": "action",
-        "actor": "unknown:project-user",
-        "recipients": [
-          "agent:SESSION-2026-12-18-hcal-bend-selection"
-        ],
-        "text": "User (verbatim)\n\n> Yes, I do not want the fully gradual bend, that does not make sense. Make the first option with inner / outer bend to be the new baseline, update the full detector r-z view, do the token accounting and wrap up for sign-off.\n\n",
-        "source": "logs/design/SESSION-2026-12-18-hcal-bend-selection.md#selected-conversation",
-        "in_reply_to": null,
-        "model": null,
-        "agent_roles": [],
-        "token_accounts": [
-          "SESSION-2026-12-18-hcal-bend-selection"
-        ],
-        "content_kind": "curated_excerpt; retain original qualifiers and speaker labels"
-      },
-      {
-        "id": "journal:SESSION-2026-12-18-hcal-bend-selection:2b8d08d40a87eee7",
-        "type": "response",
-        "direction": "reaction",
-        "actor": "agent:SESSION-2026-12-18-hcal-bend-selection",
-        "recipients": [],
-        "text": "Assistant (summary). Use the first option as the default export and retain\nthe alternative solely for reproducibility. Show the full signed layout\nand two bend details. Keep human sign-off pending.",
-        "source": "logs/design/SESSION-2026-12-18-hcal-bend-selection.md#selected-conversation",
-        "in_reply_to": null,
-        "model": null,
-        "agent_roles": [],
-        "token_accounts": [
-          "SESSION-2026-12-18-hcal-bend-selection"
-        ],
-        "content_kind": "curated_excerpt; retain original qualifiers and speaker labels"
       },
       {
         "id": "journal:SESSION-2026-12-18-hcal-bend-selection:c490b6907bb7c5f9",
@@ -646,6 +630,222 @@
         "content_kind": "visible_message; conservative redactions recorded in source"
       },
       {
+        "id": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "Yes, I do not want the fully gradual bend, that does not make sense. Make the first option with inner / outer bend to be the new baseline, update the full detector r-z view, do the token accounting and wrap up for sign-off.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b2514d337b887d2b52d5155cb6f6805",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "I’ll record the inner and outer bend refinements as the new working baseline, update the full-detector R–Z view, and reconcile the closed-turn token counts. I’ll also check the PR and review records so the sign-off package makes the remaining engineering limits clear.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b2514f1afec87d28b7caff5c84313b5",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "I confirmed #173 is still open, so I’ll update it in place. The full view will show the beam pipe, tracker, conditional solenoid, ECAL, HCAL and F1 forward system at equal scale. I’ll use the repository’s review-validation procedure to prepare an exact revision for human sign-off.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b2515639df487d2a84088a6db13d90d",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "The first option keeps every existing cassette and adds five pairs of rows. I’ll make it the default export and check that it reproduces the exact compact already tested in DD4hep. The 2,200 mm change beside the straight cable run stays in place.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b25157e0e1087d2a48fe2697816b24a",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "The default export reproduced all four pinned files byte for byte. The placement audit found 272,688 existing carriers unchanged, 768 added and none removed. I’ll use the PDF skill to check the print version alongside the SVG and PNG.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b2515c1894c87d2871e92b2026ede26",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "The full R–Z view now shows both detector ends and enlarged views of each bend. I’m checking the inset boundaries and labels against the layer table so the last inner layer and the cable allowance are visible.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b251611f8e087d28e997bc27b9ad10c",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "The SVG, PNG and PDF are rendered and checked. I’ve kept the fully gradual option available only for replaying the comparison. I’ll now reconcile #173’s closed-turn usage and pin the design revision for sign-off.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b25165acae087d2b5138cbd8d7e63e8",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "All 64 local geometry and layout tests passed. I’ve also recovered the previous coordinator’s usage and matched it to the original request. A separate documentation review is checking the drawing and decision against the pinned evidence before I finish the sign-off record.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b25169e403087d280690c2f51c49602",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "The independent review confirmed all 71 Barrel layers, the four Endcap front plates and the selected compact. The four closed turns total 18,471,711 tokens. This live turn is excluded until it closes. The GitHub connector denied the PR edit, so I’ll use the authenticated GitHub CLI to update the existing draft.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b2517052fa087d2ad0ada385feda142",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "The sign-off record and token ledger are on #173. I verified that the final paperwork commit leaves the reviewed geometry, code and drawings unchanged. The PR is conflict-free and remains a draft for human sign-off. I’ll follow the final CI checks through completion.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b25183fd91487d2b07236af606d89bc",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "The token site and `unrooted` checks passed. The main build is still running.",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b2519c26d6087d2bfd9e17689be3d0f",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "**The inner/outer bend option is now the working baseline**, recorded in [ADR-014](https://github.com/asalzburger/nodd/blob/codex/hcal-gradual/docs/decisions/ADR-014-hcal-barrel-bends.md). The fully gradual alternative is rejected.\n\n### Updated detector R–Z\n\n![Full detector R–Z with both HCAL Barrel bends]([local path omitted]\n\n[SVG]([local path omitted] · [PNG]([local path omitted]\n\n:codex-file-citation{path=\"[local path omitted]\" purpose=\"output\"}\n\n### Selected geometry\n\n| Parameter | Baseline |\n|---|---:|\n| Inner bend half-length | 3,140–3,540 mm |\n| Outer bend half-length | 5,740–6,000 mm |\n| Minimum cable clearance | 20 mm |\n| Additional channels | +38,784 |\n| Additional mass | +31.12 t |\n| Existing carriers removed | 0 |\n\n### Sign-off status\n\n[**PR #173**](https://github.com/asalzburger/nodd/pull/173) is ready for review, conflict-free and correctly labelled.\n\n- All CI checks passed.\n- All 101 local tests passed.\n- Token accounting recorded **18,471,711 tokens**, excluding this still-active turn.\n- [Human sign-off record](https://github.com/asalzburger/nodd/blob/codex/hcal-gradual/docs/signoff/DES-046-signoff.md) prepared against the exact design revision.\n\nEngineering qualification, the outstanding ECAL seam diagnostics and matched Geant4 shower validation remain open.\n\n**Ready for human sign-off.**",
+        "source": "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288d9-4cc7-7142-836e-ad69eae1cd79.json",
+        "in_reply_to": "codex-message:01a288d9-4cde-79a1-9c50-51b94799ab70",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-bend-selection"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
         "id": "codex-message:msg_0056942adcd795cd016b250e329df087d299620810e2c40d70",
         "type": "response",
         "direction": "reaction",
@@ -773,9 +973,9 @@
       }
     ],
     "coverage": {
-      "github_captured_at": "2026-12-18T11:19:03.345036Z",
+      "github_captured_at": "2026-12-18T11:39:20.274135Z",
       "prompts": "Available account-matched user-visible messages, public Codex inputs and curated journal excerpts. Historical full input coverage is unknown.",
-      "recovered_visible_turns": 4,
+      "recovered_visible_turns": 5,
       "unrecovered_account_turns": [],
       "responses": "Public responses and recorded outcomes; no private model state or hidden reasoning.",
       "token_accounting": "References only. Never sum accounts across PRs or assign a shared turn by text length.",

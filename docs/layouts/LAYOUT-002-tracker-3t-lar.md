@@ -20,6 +20,10 @@ show the nominal service route at |z| = 5825 mm for the exit turn.
 The separate tracker plus ECAL export retains its 1 m control. Full
 integration, engineering sign-off and matched showers remain open.
 
+[Tracker patch locations and the two marked endcap gaps](../validation/layout-174/README.md)
+explains the services omitted from this view, possible cable routes and
+the limits of stepped faces. These trials leave ADR-014 unchanged.
+
 ### Component selections
 
 The user selected the restored LAr technology on 2026-11-18.
