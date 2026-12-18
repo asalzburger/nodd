@@ -1,16 +1,26 @@
 # Detector layouts and selected calorimeter baseline
 
-## HCAL Barrel entry proposal · 2026-12-18
+## Tracker and calorimeter prototype · 2026-12-18
 
-[Move the ECAL service bend to 3660 mm](../validation/hcal-entry/README.md)
-and extend the inner HCAL Barrel by 560 mm per end. The proposal uses
-the compact Endcap and the passive tracker routes. ADR-014 remains selected.
+The 400 mm warm ECAL opening carries tracker signals at |z| = 4300 mm.
+The ECAL Barrel route bends at 3660 mm and reaches R3039.5 at 4398.54 mm.
+The two routes share the exit in projection and use different azimuths.
+The outer HCAL opening is 316 mm. The central radial clearance stays 20.3 mm.
 
-[Signed R–Z](../validation/hcal-entry/layout.svg) ·
-[Entry detail](../validation/hcal-entry/entry.svg) ·
+[![Signed R–Z and enlargements of the two HCAL Barrel bends](figures/LAYOUT-002-prototype-rz.png)](figures/LAYOUT-002-prototype-rz.svg)
+
+[R–Z SVG](figures/LAYOUT-002-prototype-rz.svg) · [PNG](figures/LAYOUT-002-prototype-rz.png) ·
+[PDF](figures/LAYOUT-002-prototype-rz.pdf) · [Drawing inputs](LAYOUT-002-prototype.json)
+
+[End views](figures/LAYOUT-002-prototype-xy.svg) ·
+[Prototype scope, source PRs and reproduction](LAYOUT-002-tracker-3t-lar.md) ·
 [Depth changes](../validation/hcal-entry/paths.svg)
 
-## Full detector R–Z · 2026-12-18
+The drawing combines the merged #176–178 studies. Only passive tracker
+services enter the calorimeter overlap check. The active tracker and
+conditional magnet provide context. Joint shower validation is pending.
+
+## Selected control · ADR-014
 
 [ADR-014](../decisions/ADR-014-hcal-barrel-bends.md) selects the HCAL
 Barrel following the inner and outer service bends. The 2200 mm change
@@ -44,7 +54,7 @@ Si–W remains available as a comparison; engineering sign-off is unchanged. The
 
 | Option | EM selection | Current integration scope |
 | --- | --- | --- |
-| [LAYOUT-002 — selected baseline](LAYOUT-002-tracker-3t-lar.md) | Restored1.8mmPb/1248period barrel and650mm turbine endcaps | Combined E/600 F1 calorimeters and separate tracker + ECAL compact |
+| [LAYOUT-002 — prototype and selected control](LAYOUT-002-tracker-3t-lar.md) | Restored1.8mmPb/1248period barrel and650mm turbine endcaps | Combined E/600 F1 calorimeters, passive service overlay and separate tracker + ECAL compact |
 | [LAYOUT-001 — comparison](LAYOUT-001-tracker-3t-siw.md) | Retained Si–W | Explicit comparison export; historical FCAL context |
 
 ## Earlier composite views and controls

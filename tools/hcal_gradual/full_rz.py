@@ -61,11 +61,19 @@ def capture():
 
 
 def render(d):
+    joint = d.get("prototype")
+    inner = (3300, 4700) if joint else (2900, 4300)
+    end_z = 7300 if joint else 7550
     items = ['<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1370" viewBox="0 0 1920 1370">',
              '<title>LAYOUT-002 · ADR-014 · Detector R–Z and two HCAL Barrel bends</title>',
              '<desc>Symmetric E/600 and F1 composite. The two enlarged views show the positive end.</desc>',
              '<rect width="100%" height="100%" fill="white"/>',
              '<g font-family="Helvetica, Arial, sans-serif" fill="' + INK + '">']
+    if joint:
+        items[1:3] = [
+            '<title>LAYOUT-002 · Tracker and calorimeter prototype</title>',
+            '<desc>Signed R–Z composite with the compact HCAL Endcap, 3660 mm ECAL bend '
+            'and tracker lanes in separate azimuths. Enlargements at positive z.</desc>']
     add = items.append
 
     def label(x, y, msg, size=20, anchor="start", color=INK, weight=400):
@@ -81,13 +89,17 @@ def render(d):
             f'stroke="{color}" stroke-width="{width}" stroke-dasharray="{dash}"/>')
 
     label(65, 53, "LAYOUT-002    /    Detector R–Z", 38, weight=700)
-    label(1850, 50, "ADR-014    ·    E/600    +    F1    ·    WORKING PROTOTYPE", 21, "end", BUS, 700)
-    label(65, 92, "HCAL Barrel follows both cable bends. The straight service run separates the two sets of layers.", 24, color=MUTED)
+    if joint:
+        label(1850, 50, "TRACKER + CALORIMETERS    /    PROTOTYPE    ·    #176–178", 21, "end", BUS, 700)
+        label(65, 92, "The 3660 mm ECAL bend frees 560 mm at each end of the inner HCAL Barrel layers. Tracker signals cross at |z| = 4300 mm.", 24, color=MUTED)
+    else:
+        label(1850, 50, "ADR-014    ·    E/600    +    F1    ·    WORKING PROTOTYPE", 21, "end", BUS, 700)
+        label(65, 92, "HCAL Barrel follows both cable bends. The straight service run separates the two sets of layers.", 24, color=MUTED)
     for x, name, color in [(67,"Beam pipe","#ffcc66"), (236,"Pixels","#0066cc"),
                            (363,"Short strips","#ff9933"), (556,"Long strips","#009999"),
                            (741,"3 T conditional","#999999"), (965,"ECAL",EC),
-                           (1095,"HCAL",HC), (1228,"FCAL",FC), (1358,"Service route",BUS),
-                           (1575,"Collector reserve",RES)]:
+                           (1095,"HCAL",HC), (1228,"FCAL",FC), (1358,"ECAL route" if joint else "Service route",BUS),
+                           (1575,"Tracker route" if joint else "Collector reserve",RES)]:
         box(x, 121, 24, 15, color)
         label(x+34, 136, name, 19)
 
@@ -159,10 +171,25 @@ def render(d):
                                    (d["diameter_mm"],BUS,.43,"none"), (2/scale,BUS,1,"7 5")]:
                 add(f'<polyline points="{coords}" stroke="{c}" stroke-width="{w*scale}" '
                     f'stroke-opacity="{alpha}" stroke-dasharray="{dash}" fill="none" stroke-linejoin="round"/>')
+            if joint:
+                def trace(points, color, width, dash="none"):
+                    xy = " ".join(f"{x(s*u):.3f},{y(r):.3f}" for u,r in points)
+                    add(f'<polyline points="{xy}" stroke="{color}" stroke-width="{width}" '
+                        f'stroke-dasharray="{dash}" fill="none" stroke-linejoin="round"/>')
+
+                trace(joint["endcap_mm"], BUS, 2.5)
+                trace(joint["tracker_mm"], RES, 3.5, "9 5")
+                if main:
+                    lo, hi, start, stop = joint["fan_ru_mm"]
+                    band(s*start, s*stop, lo, hi, RES, RES, .55)
+                    u, r = joint["panel_mm"]
+                    box(x(s*u)-4, y(r)-8, 8, 16, RES)
+                    for path in joint["coolant_mm"]:
+                        trace(path, "#255f90", 1.6)
         add('</g>')
         if main:
             for z,r,msg in [(0,4300,"HCAL Barrel"),(0,1970,"ECAL Barrel"),
-                            (-7550,3900,"HCAL Endcap"),(7550,3900,"HCAL Endcap")]:
+                            (-end_z,3900,"HCAL Endcap"),(end_z,3900,"HCAL Endcap")]:
                 if z == 0 and r == 4300:
                     box(x(z)-92,y(r)-25,184,34,"#e79440")
                 label(x(z),y(r),msg,25,"middle",INK,700)
@@ -170,25 +197,33 @@ def render(d):
                 add(f'<g transform="translate({x(s*4950)},{y(1625)}) rotate(-90)">')
                 label(0,7,"ECAL Endcap",19,"middle",INK,700)
                 add('</g>')
-            for a,b,lo,hi,tag in [(2900,4300,2450,3150,"A"),(5400,6800,2900,3600,"B")]:
+            for a,b,lo,hi,tag in [(*inner,2450,3150,"A"),(5400,6800,2900,3600,"B")]:
                 band(a,b,lo,hi,"none",INK,1,2)
                 box(x(a),y(hi)-28,28,28,INK)
                 label(x(a)+14,y(hi)-7,tag,18,"middle","white",700)
-            label(x(-4300),y(780),"F1",17,"middle",INK,700)
-            line(x(-4300),y(710),x(-4220),y(305),INK,1.5)
+            label(x(-4300),y(570 if joint else 780),"F1",17,"middle",INK,700)
+            line(x(-4300),y(505 if joint else 710),x(-4220),y(305),INK,1.5)
 
     panel("overview", 105, 737, -9500,9500,0,6000,.092,1000)
     label(105, 792, "Equal scales   ·   HCAL sector apothems   ·   20.3 mm central ECAL–HCAL clearance   ·   400 mm warm ECAL gap", 20, color=MUTED)
-    for left, tag, title, detail in [
+    bends = [
         (105,"A","Inner bend","11 layers     /     3,140 → 3,540 mm"),
         (1042,"B","Outer bend","5,740 → 6,000 mm     /     340 mm outer opening")
-    ]:
+    ]
+    if joint:
+        bends = [(105,"A","Inner bend","11 layers     /     3,700 → 4,100 mm"),
+                 (1042,"B","Outer bend","5,740 → 6,000 mm     /     316 mm outer opening")]
+    for left, tag, title, detail in bends:
         label(left,839,tag+"    "+title,27,weight=700)
         label(left+756,839,detail,19,"end",MUTED)
-    panel("inner",105,1250,2900,4300,2450,3150,.54,200)
+    panel("inner",105,1250,*inner,2450,3150,.54,200)
     panel("outer",1042,1250,5400,6800,2900,3600,.54,200)
-    label(105,1322,"Positive end   ·   Half-lengths in mm   ·   400 mm bend radius   ·   100 mm cable envelope with 20 mm allowance   ·   120 mm collector reservation",20,weight=700)
-    label(105,1352,"Composite of tracker sensitive bounds, conditional solenoid and combined calorimeters. Services are indicative. Muon system and toroids are outside this view.",19,color=MUTED)
+    if joint:
+        label(105,1322,"Different azimuths project onto the same exit. Dashed violet shows tracker signals. Pale violet reserves 120 mm for HCAL collectors.",20,weight=700)
+        label(105,1352,"Tracker sensitive bounds and conditional solenoid for context. Blue lines show F1 cooling. The wet ECAL launch remains open. Muons and toroids omitted.",19,color=MUTED)
+    else:
+        label(105,1322,"Positive end   ·   Half-lengths in mm   ·   400 mm bend radius   ·   100 mm cable envelope with 20 mm allowance   ·   120 mm collector reservation",20,weight=700)
+        label(105,1352,"Composite of tracker sensitive bounds, conditional solenoid and combined calorimeters. Services are indicative. Muon system and toroids are outside this view.",19,color=MUTED)
     add("</g></svg>")
     return "\n".join(items)+"\n"
 

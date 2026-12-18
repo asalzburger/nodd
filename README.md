@@ -51,20 +51,23 @@ including the HCAL update and permission to use lighter shades for substructure.
 
 ## Current detector layouts
 
-[ECAL reviewer overview](docs/layouts/review/ecal-layout-review.md) retains the historical comparison and bounded transition review; current candidate pages carry later tracker and FCAL changes.
+**[Tracker and calorimeter prototype](docs/layouts/LAYOUT-002-tracker-3t-lar.md)** · 2026-12-18
 
-**[Combined calorimeter working baseline](docs/decisions/ADR-014-hcal-barrel-bends.md)**
-selected on 2026-12-18. LAYOUT-002 combines restored LAr ECAL at a
-400 mm warm gap, the HCAL Barrel following both cable bends, the stepped
-HCAL Endcap and F1 collar and core. The central ECAL–HCAL clearance is
-20.3 mm. The outer HCAL opening is 340 mm. The drawing includes DES043
-tracker bounds and the conditional 3 T solenoid for context.
+The 400 mm ECAL opening carries tracker signals and ECAL services in
+different azimuths. Moving the ECAL bend to |z| = 3660 mm adds 560 mm
+per end to the 11 short HCAL Barrel layers. The compact HCAL Endcap
+ends at |z| = 8304 mm.
 
-[![Detector R–Z with inner and outer bends](docs/layouts/figures/LAYOUT-002-ADR014-rz.png)](docs/layouts/figures/LAYOUT-002-ADR014-rz.svg)
+[![Signed R–Z with tracker panels, ECAL routes and both HCAL bends](docs/layouts/figures/LAYOUT-002-prototype-rz.png)](docs/layouts/figures/LAYOUT-002-prototype-rz.svg)
 
-**[Open the layout main page](docs/layouts/README.md)** ·
-[Reproduce the baseline](docs/validation/hcal-gradual/reproduce.md) ·
-[Material and active path comparison](docs/validation/hcal-gradual/paths.svg)
+[End views](docs/layouts/figures/LAYOUT-002-prototype-xy.svg) ·
+[Layouts and controls](docs/layouts/README.md) ·
+[Measured paths](docs/validation/hcal-entry/paths.svg) ·
+[Usage through #178](logs/usage/USAGE-2026-12-18-joint-prototype-views.md)
+
+This composite shows the merged studies. The native overlap check includes
+passive tracker services. The active tracker is shown for context.
+[ADR-014](docs/decisions/ADR-014-hcal-barrel-bends.md) remains selected.
 
 The [tracker plus ECAL export](tools/calorimeter_baselines/README.md)
 retains its restored LAr configuration and Si–W comparison. Full-detector
