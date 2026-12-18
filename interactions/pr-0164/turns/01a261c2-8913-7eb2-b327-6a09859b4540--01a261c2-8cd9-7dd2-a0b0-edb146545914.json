@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+  "turn_id": "01a261c2-8cd9-7dd2-a0b0-edb146545914",
+  "status": "completed",
+  "started_at": 1796936469,
+  "completed_at": 1796936522,
+  "token_accounts": [
+    "SESSION-2026-12-16-ecal-reduced-gap-plan"
+  ],
+  "source": "Codex app read_thread; exact recorded thread/turn match",
+  "messages": [
+    {
+      "id": "01a261c2-9097-7a70-a22a-d84fdd76fed0",
+      "role": "user",
+      "phase": null,
+      "text": "Can you clarify if there’s still a 1000mm gap barrel-Endcap in the ECAL ? I remember there was a 400 mm alternative?",
+      "redacted": "no"
+    },
+    {
+      "id": "msg_094ae011afe0573d016b1b1317c10887d2b39be8f59a26be16",
+      "role": "assistant",
+      "phase": "commentary",
+      "text": "I’ll check the detector geometry and notes for the ECAL barrel–endcap gap and the 400 mm alternative.",
+      "redacted": "no"
+    },
+    {
+      "id": "msg_094ae011afe0573d016b1b13333ca887d29d7b565f87cff54c",
+      "role": "assistant",
+      "phase": "commentary",
+      "text": "The repository still has both versions: the default ECAL export uses 1000 mm, while the latest composite layout drawing uses the merged 400 mm variant. I’m checking the dimensions and routing assumptions so I can explain the difference precisely.",
+      "redacted": "no"
+    },
+    {
+      "id": "msg_094ae011afe0573d016b1b1347a12487d29cced4f167cf82d6",
+      "role": "assistant",
+      "phase": "final_answer",
+      "text": "**Yes—the default ECAL export still has a 1000 mm barrel–endcap gap.** Your recollection is correct: the **400 mm alternative was implemented and merged**, and the latest layout drawing uses it. The default exporter still selects the 1000 mm version. [Current layout documentation](https://github.com/asalzburger/nodd/blob/main/docs/layouts/LAYOUT-002-tracker-3t-lar.md)\n\nThese gaps are measured between the **warm cryostat envelopes**, on each side:\n\n| Version | Barrel ends at \\|z\\| | Endcap starts at \\|z\\| | Gap |\n|---|---:|---:|---:|\n| Default | 4100 mm | 5100 mm | **1000 mm** |\n| Reduced-gap variant | 4100 mm | 4500 mm | **400 mm** |\n\nThe 400 mm version moves each complete endcap **600 mm toward the IP**, preserving its **650 mm sampling depth**. It assumes alternative service routing through the barrel side; those routes remain reservations, with physical ports and clearances still unresolved. [400 mm design record](https://github.com/asalzburger/nodd/blob/main/docs/design/inputs/DES-032-gap400-prototype.md)",
+      "redacted": "no"
+    }
+  ],
+  "native_tools": [],
+  "subagents": [],
+  "limitations": [
+    "Only userMessage and agentMessage text retained; reasoning, tool arguments/results and private state excluded.",
+    "Conservative path, credential, email and URL redaction is not a privacy guarantee; review retained text.",
+    "Exposed operation counts are per retained turn; journal counts can describe the same invocations and must not be added.",
+    "Local paths omitted. Tool details excluded. Execution model unverified."
+  ]
+}
