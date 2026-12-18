@@ -1,6 +1,7 @@
 # DES-046 amendment B — stepped HCAL barrel
 
-**DRAFT / isolated PROTOTYPE · 18 December 2026**  
+**DRAFT / isolated PROTOTYPE · 18 December 2026**
+
 The user selected option B to minimise the barrel radial gap. Detailed
 dimensions and engineering approval remain open. This extends
 [DES-046](../DES-046-hcal-sector-edge-coverage.md) for the
