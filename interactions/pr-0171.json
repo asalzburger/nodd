@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "curated": {
+    "journal_links": [
+      "SESSION-2026-12-18-stepped-hcal"
+    ],
+    "agents": [
+      {
+        "id": "assigned:gap_sysarch",
+        "name": "/root/gap_sysarch",
+        "role": "SysArch",
+        "thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:gap_physval",
+        "name": "/root/gap_physval",
+        "role": "PhysVal",
+        "thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:calo_layouts",
+        "name": "/root/calo_layouts",
+        "role": "SoftEng",
+        "thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      }
+    ],
+    "tools": [
+      {
+        "name": "ROOT",
+        "category": "instructed_software",
+        "version": "6.40.04",
+        "calls": null,
+        "source": "docs/validation/stepped-hcal/README.md",
+        "evidence": "Native geometry checks, path scans and synthetic ROOT ID readback.",
+        "token_account": "SESSION-2026-12-18-stepped-hcal",
+        "provenance": "Verified node runtime, no transport data read."
+      },
+      {
+        "name": "DD4hep",
+        "category": "instructed_software",
+        "version": "1.38",
+        "calls": null,
+        "source": "docs/validation/stepped-hcal/results.json",
+        "evidence": "F1 compact with the additional HCAL step.",
+        "token_account": "SESSION-2026-12-18-stepped-hcal",
+        "provenance": "Local ACTS Spack environment, rebuilt HCAL factory."
+      }
+    ],
+    "events": [
+      {
+        "id": "curated:pr171-request",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "agent:SESSION-2026-12-18-stepped-hcal"
+        ],
+        "text": "We should go with B, let's do a stepped HCAL barrel - the idea is to keep the gap as small as possible",
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-stepped-hcal"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "captured_at": "2026-12-18T08:07:43.659039Z",
+    "pull_request": {
+      "number": 171,
+      "url": "https://github.com/asalzburger/nodd/pull/171",
+      "title": "Calorimeters: prototype B with a 20.3 mm central ECAL–HCAL gap",
+      "head": "codex/stepped-hcal",
+      "head_sha": "0dfb1c565abb693e7a3b47feacd60eca6b28b827",
+      "state": "open",
+      "body": "## Selected direction\n\nBuild B on #169 at 11872c80. This isolated DES-046 amendment to ADR-012 leaves the original E/600 F1 detector definitions intact. Eleven short inner layers with 23 rows reach apothem 2662 mm through |z| = 3140 mm. Retain the 3130 mm face at both ends, the outer envelope, 400 mm axial gap and 600 mm service exit.\n\n[Study](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/README.md) · [R–Z SVG](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/layout.svg) · [R–Z PNG](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/layout.png) · [Material SVG](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/paths.svg) · [Material PNG](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/paths.png) · [Recipe](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/reproduce.md)\n\n## Measurement and tradeoffs\n\n- The nominal gap falls from 488.3 to 20.3 mm. The 20 mm allowance and first 15 mm steel plate are provisional. Ten full layers leave 48.3 mm. Eleven full layers leave 5.3 mm.\n- Added mass 323.55 t, 894,240 channels and nominal local heat 91.64 kW. At η = 0 the median change is +2.174 interaction lengths.\n- DD4hep 1.38 / ROOT 6.40.04 found zero overlaps across 10,732 mothers at 0.001 mm. The native mass and carrier checks passed. All 2,685 original probes matched and 29 new system-16 probes passed ROOT I/O. 38 offline tests passed.\n- 45,210 ray entries per layout. Four exact-seam comparisons at φ = 11.25° have inconsistent upstream ECAL navigation. Retain them as invalid diagnostics. All 16 nearby controls matched.\n\n## Review gates\n\nQualify the rear joint, installation, supports and 20 mm trial allowance. Design separate service egress around the long barrel and resolve the seam before matched six-collection shower validation. No production changes or design approval. The task journal and PR ledger record available token counters.",
+      "actor": "asalzburger",
+      "created_at": "2026-12-18T08:07:32Z"
+    },
+    "comments": [],
+    "issues": []
+  },
+  "derived": {
+    "parties": [
+      {
+        "id": "agent:SESSION-2026-12-18-stepped-hcal",
+        "name": "Codex",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:calo_layouts",
+        "name": "/root/calo_layouts",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:gap_physval",
+        "name": "/root/gap_physval",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:gap_sysarch",
+        "name": "/root/gap_sysarch",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "Codex parent thread 01a261c2-8913-7eb2-b327-6a09859b4540",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "name": "Codex thread 01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "name": "Codex thread 01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "name": "Codex thread 01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "kind": "agent"
+      },
+      {
+        "id": "github:asalzburger",
+        "name": "asalzburger",
+        "kind": "account"
+      },
+      {
+        "id": "unknown:project-user",
+        "name": "Project user (name unrecorded)",
+        "kind": "human"
+      }
+    ],
+    "journals": [
+      {
+        "session_id": "SESSION-2026-12-18-stepped-hcal",
+        "record": "logs/design/SESSION-2026-12-18-stepped-hcal.json",
+        "attribution": [
+          "curated_session_link",
+          "recorded_branch",
+          "explicit_PR_reference"
+        ],
+        "snapshot": null,
+        "snapshot_sha256": null,
+        "record_sha256": "eb3b2b543c94c1acc01849f5bbee3ceafacc7e6e26cdd966ddcb001e09226326",
+        "narrative_sha256": "8ed6defe2a3d9c6df7a134ee3fe0a1d60449135d85952502ee43919eb0a01f81"
+      }
+    ],
+    "token_accounts": [
+      {
+        "id": "SESSION-2026-12-18-stepped-hcal",
+        "record": "logs/design/SESSION-2026-12-18-stepped-hcal.json",
+        "scope": "canonical_session; shared PR references are not allocations",
+        "status": "observed",
+        "usage_sha256": "e91dce1654ac3d68b231efb3f4fcb80e2a830cff584cc2ccde198ca75bf4db59",
+        "turns": [
+          {
+            "client_thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+            "turn_id": "01a2882a-3cbf-7030-9531-807d3d2a8c17",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+            "turn_id": "01a2882e-40f0-7d63-9c51-dda1f2ef661e",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+            "turn_id": "01a2882a-4aff-7090-8030-f52073449264",
+            "model": null
+          }
+        ]
+      }
+    ],
+    "visible_sources": [
+      {
+        "path": "interactions/pr-0171/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2882a-3cbf-7030-9531-807d3d2a8c17.json",
+        "sha256": "9621472d138a078dd16f6b17e3d639b92dd9e7566f098c597f266c74cd025d4c"
+      },
+      {
+        "path": "interactions/pr-0171/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a2882e-40f0-7d63-9c51-dda1f2ef661e.json",
+        "sha256": "6a3ea7a96854aed0380080ffaa17de55a496c21890bdea2cb60d663b469cdd70"
+      },
+      {
+        "path": "interactions/pr-0171/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2882a-4aff-7090-8030-f52073449264.json",
+        "sha256": "d7f4116798365cd205a27f2028b64aa347ff4fcf870977542d54b328028f5744"
+      }
+    ],
+    "agents": [
+      {
+        "id": "agent:SESSION-2026-12-18-stepped-hcal",
+        "name": "Codex",
+        "role": "session_agent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.json",
+        "limitation": "Usage may include children; model/role is not assigned to every response."
+      },
+      {
+        "id": "assigned:gap_sysarch",
+        "name": "/root/gap_sysarch",
+        "role": "SysArch",
+        "thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:gap_physval",
+        "name": "/root/gap_physval",
+        "role": "PhysVal",
+        "thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:calo_layouts",
+        "name": "/root/calo_layouts",
+        "role": "SoftEng",
+        "thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "models": [],
+        "source": "interactions/pr-0171/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2882a-3cbf-7030-9531-807d3d2a8c17.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-thread:01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "models": [],
+        "source": "interactions/pr-0171/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a2882e-40f0-7d63-9c51-dda1f2ef661e.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-thread:01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "models": [],
+        "source": "interactions/pr-0171/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2882a-4aff-7090-8030-f52073449264.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      }
+    ],
+    "tools": {
+      "native_codex": [],
+      "codex_installed": [],
+      "instructed_software": [
+        {
+          "name": "ROOT",
+          "category": "instructed_software",
+          "version": "6.40.04",
+          "calls": null,
+          "source": "docs/validation/stepped-hcal/README.md",
+          "evidence": "Native geometry checks, path scans and synthetic ROOT ID readback.",
+          "token_account": "SESSION-2026-12-18-stepped-hcal",
+          "provenance": "Verified node runtime, no transport data read."
+        },
+        {
+          "name": "DD4hep",
+          "category": "instructed_software",
+          "version": "1.38",
+          "calls": null,
+          "source": "docs/validation/stepped-hcal/results.json",
+          "evidence": "F1 compact with the additional HCAL step.",
+          "token_account": "SESSION-2026-12-18-stepped-hcal",
+          "provenance": "Local ACTS Spack environment, rebuilt HCAL factory."
+        }
+      ],
+      "unresolved": [
+        {
+          "name": "Command execution, Git, Codex desktop, gh, collaboration and visual checks",
+          "category": "unresolved",
+          "version": null,
+          "calls": null,
+          "source": "logs/design/SESSION-2026-12-18-stepped-hcal.json",
+          "evidence": "See the paired journal for scope, checks and publication.",
+          "token_account": "SESSION-2026-12-18-stepped-hcal",
+          "provenance": "Operation recorded; installation provenance needs explicit evidence."
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "github:https://github.com/asalzburger/nodd/pull/171",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "github:asalzburger",
+        "recipients": [],
+        "text": "## Selected direction\n\nBuild B on #169 at 11872c80. This isolated DES-046 amendment to ADR-012 leaves the original E/600 F1 detector definitions intact. Eleven short inner layers with 23 rows reach apothem 2662 mm through |z| = 3140 mm. Retain the 3130 mm face at both ends, the outer envelope, 400 mm axial gap and 600 mm service exit.\n\n[Study](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/README.md) · [R–Z SVG](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/layout.svg) · [R–Z PNG](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/layout.png) · [Material SVG](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/paths.svg) · [Material PNG](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/paths.png) · [Recipe](https://github.com/asalzburger/nodd/blob/codex/stepped-hcal/docs/validation/stepped-hcal/reproduce.md)\n\n## Measurement and tradeoffs\n\n- The nominal gap falls from 488.3 to 20.3 mm. The 20 mm allowance and first 15 mm steel plate are provisional. Ten full layers leave 48.3 mm. Eleven full layers leave 5.3 mm.\n- Added mass 323.55 t, 894,240 channels and nominal local heat 91.64 kW. At η = 0 the median change is +2.174 interaction lengths.\n- DD4hep 1.38 / ROOT 6.40.04 found zero overlaps across 10,732 mothers at 0.001 mm. The native mass and carrier checks passed. All 2,685 original probes matched and 29 new system-16 probes passed ROOT I/O. 38 offline tests passed.\n- 45,210 ray entries per layout. Four exact-seam comparisons at φ = 11.25° have inconsistent upstream ECAL navigation. Retain them as invalid diagnostics. All 16 nearby controls matched.\n\n## Review gates\n\nQualify the rear joint, installation, supports and 20 mm trial allowance. Design separate service egress around the long barrel and resolve the seam before matched six-collection shower validation. No production changes or design approval. The task journal and PR ledger record available token counters.",
+        "source": "https://github.com/asalzburger/nodd/pull/171",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [],
+        "timestamp": "2026-12-18T08:07:32Z",
+        "remote_input": null
+      },
+      {
+        "id": "journal:SESSION-2026-12-18-stepped-hcal:outcome",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "agent:SESSION-2026-12-18-stepped-hcal",
+        "recipients": [],
+        "text": "Option B stepped HCAL barrel in E/600 and F1 — see the canonical narrative for outcomes and checks.",
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-stepped-hcal"
+        ],
+        "content_kind": "reference_summary"
+      },
+      {
+        "id": "curated:pr171-request",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "agent:SESSION-2026-12-18-stepped-hcal"
+        ],
+        "text": "We should go with B, let's do a stepped HCAL barrel - the idea is to keep the gap as small as possible",
+        "source": "logs/design/SESSION-2026-12-18-stepped-hcal.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-stepped-hcal"
+        ]
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b24e87fe48487d2ad5e03834a93341c",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "**STEP-INTERFACES**, examined **11872c8081135401682ef3532e7db7cc10d7f730**. Source inspection and independent standard-library geometry arithmetic only; no files changed or native tools run.\n\n**Tight radial study point:** retain the existing43 mm pitch and original3130 mm end-region face.\n\n- **10 inward periods →2700 mm apothem**, leaving **58.3 mm** to the ECAL warm radius2641.7.\n- **11 →2657 mm**, leaving **15.3 mm**, which fails the retained20 mm clearance hypothesis. This could only proceed under an explicit revised margin policy; it is not an established mechanical minimum.\n- Ten added periods supply300 mm additional steel centrally, but directional depth and response require finite-path/shower checks.\n\n**Axial limit from the actual proposed barrel sweep:** conservatively treating the stepped HCAL as a full annulus, the OD100 jacket plus20 mm allowance requires\n\n`sqrt((u−3100)² + (2947−2700)²) ≤400−50−20`.\n\nThus its **outer occupied central-step extent must remain below3318.840 mm**. This bound uses the first S-bend arc, not the coarse3000 mm band boundary.\n\nIf the new step needs the same **120 mm collector/support fixture**, its flange half-length must satisfy **H≤3198.840 mm**. Retaining whole odd rows,240 mm cassettes,260 mm pitch,±60 mm phases,20 mm flange and80 mm cassette margin gives:\n\n| Rows | Minimum H | H+120 |\n|---:|---:|---:|\n|21|2880|3000|\n|**23**|**3140**|**3260**|\n|25|3400|3520—fails|\n\n**Recommended first bounded geometry:** **2700 mm inner face,23 central rows,H3140**, with the original3130 end regions retained. These remain conditional design choices.\n\nThe main unresolved interface is **egress from those new central layers**: a radial trunk at the step cannot pass through the unchanged outer HCAL layers to R5950. Allocate an explicit axial handoff into a jointly budgeted corridor and the existing600 mm exit. The ECAL lane’s nominal area margin is not automatically HCAL capacity. New flange/support loads, access, cooling circuits and added heat remain open; existing ECAL port conflicts also remain unresolved.\n\nIf this adds ten periods below the existing60, the central region has70 layers; the current6-bit layer field needs a separate region/address solution. Preserve originals and validate the new step’s channel maps and both signed placements. No engineering sign-off is supplied.",
+        "source": "interactions/pr-0171/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2882a-3cbf-7030-9531-807d3d2a8c17.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-stepped-hcal"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b24e97f34a087d2b9b50b887365d362",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "STEP-REVIEW at **`6c926a4883db177cdde5000a69d8dcc79c981d42`** independently reproduced:\n\n- **11 layers**, first absorber 15 mm; front **2662 mm**, nominal radial gap **20.3 mm**.\n- **23 rows**, half-length **3140 mm**, collector reservation ending **3260 mm**, bend clearance **23.159 mm**.\n- **282.123 t steel**, **323.548 t total**, **16,928 carriers**, **894,240 channels**.\n- Unchanged original five detector/readout definitions, all 54 regular angular summaries, and zero scan differences at |η|≥1.02.\n\nOne interpretation correction is necessary: the four exact-seam exceptions represent **inconsistent navigation**, not physical ECAL loss. Adding outer HCAL makes unchanged upstream LAr paths of **367/447 mm disappear** at φ=11.25°, |η|=0.50/0.84. Nearby probes recover unchanged ECAL sampling. Retain these as invalid diagnostic rays and require targeted navigation/transport checks before seam-performance claims.\n\nThe regular-grid depth additions are supported. They do not establish improved shower response. The 0.3 mm residual above the trial clearance, new cooling/takeoff routes and six-system transport/readback support remain open.\n\nOffline calculations and raw-scan/hash checks only; no edits or native runs.",
+        "source": "interactions/pr-0171/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a2882e-40f0-7d63-9c51-dda1f2ef661e.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-stepped-hcal"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_094f80b3d76336e9016b24e83114cc87d2a9eded2d668d0abf",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "STEP-READOUT reviewed `11872c8081135401682ef3532e7db7cc10d7f730`. The native HCAL factory rejects system 16 at `prototypes/hcal_response/HCAL.cpp:125`. Add an explicit inner-barrel case and separate readout, preserving systems 13 and 14.\n\nWith a 10 mm rear cover at apothem 3130 mm, 10 layers leave 48.3 mm to the ECAL. Eleven leave 5.3 mm before installation and service allowances. At half-length 4000 mm, the Python dry run found 29 rows and 1,032,864 or 1,127,520 tiles respectively.\n\nChecked the pinned model, exporter, assembly, audit, native factory, edge-unit generator, readback, DES-045/046 and ADR-012. No files changed. Native geometry, readout round trips, overlap and service clearance remain unverified.",
+        "source": "interactions/pr-0171/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2882a-4aff-7090-8030-f52073449264.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-stepped-hcal"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      }
+    ],
+    "coverage": {
+      "github_captured_at": "2026-12-18T08:07:43.659039Z",
+      "prompts": "Available account-matched user-visible messages, public Codex inputs and curated journal excerpts. Historical full input coverage is unknown.",
+      "recovered_visible_turns": 3,
+      "unrecovered_account_turns": [],
+      "responses": "Public responses and recorded outcomes; no private model state or hidden reasoning.",
+      "token_accounting": "References only. Never sum accounts across PRs or assign a shared turn by text length.",
+      "unknowns": "Unrecorded names, models, tools, subagent identities and response links remain unknown; empty lists are not zero activity.",
+      "remote": "Snapshot, not live synchronization; deleted/edited history and emoji reactions are not recovered.",
+      "branch_only": "Pinned branch journal snapshots are references, not imported counters. Unretained or other-device inputs remain unknown."
+    }
+  }
+}
