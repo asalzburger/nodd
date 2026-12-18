@@ -1,5 +1,9 @@
 # Reproduce the shared HCAL interface study
 
+The [combined baseline record](../../../detector/config/combined-calorimeter-baseline.json)
+selects the default export. Verify the detector, materials and source
+hashes against this record. Use `--tight` only for the comparison.
+
 Use the repository root. First follow the [#171 instructions](../stepped-hcal/reproduce.md)
 through the F1 export, native readback and scans. This run reused the
 ignored F1 build products from #171 at

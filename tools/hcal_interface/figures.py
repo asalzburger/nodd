@@ -63,13 +63,15 @@ def layout(report):
     profile = report["selected"]["source"]["profile"]
     fig = plt.figure(figsize=(14,8))
     fig.text(.065,.928,"HCAL Barrel and Endcap   /   Shared service bend",fontsize=21,weight="bold")
-    fig.text(.065,.878,"E/600  ·  F1     /     Selected DD4hep prototype     /     Sector-face apothems in mm     /     Both ends mirrored",fontsize=12)
+    fig.text(.065,.878,"E/600  ·  F1     /     Combined calorimeter working baseline     /     Sector-face apothems in mm     /     Both ends mirrored",fontsize=12)
     ax = fig.add_axes([.065,.422,.385,.366])
     ax.set_title("Coupled calorimeters",loc="left",pad=12)
     outline(ax,profile)
     label(ax,2750,4430,"HCAL Barrel","white",weight="bold",fontsize=13)
     label(ax,7620,3400,"HCAL\nEndcap","white",weight="bold",fontsize=12)
     label(ax,2030,2160,"ECAL barrel",weight="bold")
+    ax.annotate("F1 collar and core",xy=(4180,310),xytext=(410,660),fontsize=9,
+                arrowprops=dict(arrowstyle="->",color=BLUE),color=BLUE)
     label(ax,5080,1625,"ECAL endcap",weight="bold",rotation=90)
     box(ax,5380,2760,1230,1120,"none",ec=INK,ls="--")
     ax.set(xlim=(0,9000),ylim=(0,6000),xlabel="|z|  [mm]",ylabel="R  [mm]",

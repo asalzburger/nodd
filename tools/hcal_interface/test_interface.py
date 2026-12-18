@@ -15,6 +15,20 @@ CASES = [REPORT["selected"], REPORT["tight"]]
 
 
 class Interface(unittest.TestCase):
+    def test_working_baseline(self):
+        selection = json.loads((ROOT/"detector/config/combined-calorimeter-baseline.json").read_text())
+        self.assertEqual((selection["configuration"], selection["forward"], selection["case"]),
+                         ("E/600", "F1", "selected"))
+        self.assertEqual(selection["arguments"], [])
+        self.assertEqual(selection["exporter"], "tools/hcal_interface/compact.py")
+        self.assertEqual(selection["output"], "build/paired/F1")
+        self.assertTrue((ROOT/selection["decision"]).is_file())
+        self.assertEqual(ROOT/selection["evidence"], OUT/"results.json")
+        self.assertEqual(set(selection["sha256"]), {"detector.xml", "materials.xml", "source.json"})
+        for name, digest in selection["sha256"].items():
+            self.assertEqual(digest, CASES[0]["sha256"][name])
+        self.assertNotEqual(selection["sha256"]["detector.xml"], CASES[1]["sha256"]["detector.xml"])
+
     def test_barrel_bounds(self):
         src = solve()
         self.assertEqual((src["barrel_options"],src["feasible"]), (120,55))
