@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "curated": {
+    "journal_links": [
+      "SESSION-2026-12-18-hcal-paired-faces"
+    ],
+    "agents": [
+      {
+        "id": "assigned:gap_sysarch",
+        "name": "/root/gap_sysarch",
+        "role": "SysArch",
+        "thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:gap_physval",
+        "name": "/root/gap_physval",
+        "role": "PhysVal",
+        "thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:calo_layouts",
+        "name": "/root/calo_layouts",
+        "role": "SoftEng",
+        "thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      }
+    ],
+    "tools": [
+      {
+        "name": "ROOT",
+        "category": "instructed_software",
+        "version": "6.40.04",
+        "calls": null,
+        "source": "docs/validation/hcal-interface/README.md",
+        "evidence": "Native geometry checks, path scans and synthetic ROOT ID readback.",
+        "token_account": "SESSION-2026-12-18-hcal-paired-faces",
+        "provenance": "Verified node runtime, no transport data read."
+      },
+      {
+        "name": "DD4hep",
+        "category": "instructed_software",
+        "version": "1.38",
+        "calls": null,
+        "source": "docs/validation/hcal-interface/results.json",
+        "evidence": "Two F1 compacts with matched HCAL interfaces.",
+        "token_account": "SESSION-2026-12-18-hcal-paired-faces",
+        "provenance": "Local ACTS Spack environment, verified HCAL factory from #171."
+      }
+    ],
+    "events": [
+      {
+        "id": "curated:pr172-request",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "agent:SESSION-2026-12-18-hcal-paired-faces"
+        ],
+        "text": "Ok, let's go with the CMS-inspired stepped HCAL Barrel/Endcap interface, optimise both faces together and implement this in DD4hep. Please make this the next PR with SVG and PNG drawings, token counting and labelling.",
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-paired-faces"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "captured_at": "2026-12-18T09:23:32.220916Z",
+    "pull_request": {
+      "number": 172,
+      "url": "https://github.com/asalzburger/nodd/pull/172",
+      "title": "Calorimeter: Optimise both HCAL faces around the E/600 service bend",
+      "head": "codex/hcal-paired-faces",
+      "head_sha": "14f7afd351d9b7f3d87e47c35d04e642b4b3b23a",
+      "state": "open",
+      "body": "## Joint HCAL interface on E/600 F1\n\nStacked on #171. This isolated DD4hep prototype fits whole modules around the existing service bend on both ends. It keeps the central ECAL–HCAL clearance at 20.3 mm.\n\n- Extend 52 outer HCAL Barrel layers by one row at each end. The outer opening falls from 600 to **340 mm**.\n- Bring four HCAL Endcap periods forward by up to **172 mm**, limiting each outer apothem against the same bend.\n- Keep **30 mm** of turn-position range after the 50 mm access allowance. A tighter pair gains active sampling near |η| = 1.28–1.30 but leaves only 0.65 mm.\n- Budget **271.67 t**, **723,072 channels** and **67.41 kW** of extra local heat at 2 µA per device relative to #171.\n\n[Study](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/README.md) · [R–Z SVG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/layout.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/layout.png) · [Material maps SVG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/paths.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/paths.png) · [Reproduce](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/reproduce.md)\n\n![Selected HCAL interface](https://raw.githubusercontent.com/asalzburger/nodd/codex/hcal-paired-faces/docs/validation/hcal-interface/layout.png)\n\n## Validation and limits\n\nBoth variants passed ROOT overlap checks at 0.001 mm. All 356,496 inherited carrier keys and transforms in systems 13 and 14 agree. All 2,714 parent probes and one point per new carrier passed native ID and ROOT readback checks. 47 offline tests passed.\n\nWe compared 45,210 rays per geometry. Exact-seam ECAL anomalies are separate diagnostics. All 80 nearby controls per geometry agree. Neither pair adds active path at the sampled points from |η| = 1.32 to 1.42. The two-plane manifold, service routing, support loads, analysis of layers 60–63 and matched Geant4 showers remain open. The service overlay is an envelope study. No baseline change or sign-off.\n\n## Token accounting\n\nThree completed specialist turns total **4,704,165 tokens** including 4,530,182 cached input tokens. The active coordinator turn has no closed counter yet. [Session journal](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/logs/design/SESSION-2026-12-18-hcal-paired-faces.md).\n",
+      "actor": "asalzburger",
+      "created_at": "2026-12-18T09:23:19Z"
+    },
+    "comments": [],
+    "issues": []
+  },
+  "derived": {
+    "parties": [
+      {
+        "id": "agent:SESSION-2026-12-18-hcal-paired-faces",
+        "name": "Codex",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:calo_layouts",
+        "name": "/root/calo_layouts",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:gap_physval",
+        "name": "/root/gap_physval",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:gap_sysarch",
+        "name": "/root/gap_sysarch",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "Codex parent thread 01a261c2-8913-7eb2-b327-6a09859b4540",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "name": "Codex thread 01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "name": "Codex thread 01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "name": "Codex thread 01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "kind": "agent"
+      },
+      {
+        "id": "github:asalzburger",
+        "name": "asalzburger",
+        "kind": "account"
+      },
+      {
+        "id": "unknown:project-user",
+        "name": "Project user (name unrecorded)",
+        "kind": "human"
+      }
+    ],
+    "journals": [
+      {
+        "session_id": "SESSION-2026-12-18-hcal-paired-faces",
+        "record": "logs/design/SESSION-2026-12-18-hcal-paired-faces.json",
+        "attribution": [
+          "curated_session_link",
+          "recorded_branch",
+          "explicit_PR_reference"
+        ],
+        "snapshot": null,
+        "snapshot_sha256": null,
+        "record_sha256": "359bff69cd69d9615af007e4fdb18cd846f8f15266d840e78144069730a76907",
+        "narrative_sha256": "2134e2ad3c25c1176dc4ee104be5927ebc1c9b4e65f5dff9429d178eeb7d717d"
+      }
+    ],
+    "token_accounts": [
+      {
+        "id": "SESSION-2026-12-18-hcal-paired-faces",
+        "record": "logs/design/SESSION-2026-12-18-hcal-paired-faces.json",
+        "scope": "canonical_session; shared PR references are not allocations",
+        "status": "observed",
+        "usage_sha256": "ea6d8cce1696dd83f41d7b92bd41fdeda3c6614f9645879a331b4f1c9711f7e1",
+        "turns": [
+          {
+            "client_thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+            "turn_id": "01a2886b-941f-7661-baae-973414c878bd",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+            "turn_id": "01a28872-fb39-7de0-8f8b-8c4b81f79563",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+            "turn_id": "01a2886b-a0c8-7d41-a183-0e14d4564a80",
+            "model": null
+          }
+        ]
+      }
+    ],
+    "visible_sources": [
+      {
+        "path": "interactions/pr-0172/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2886b-941f-7661-baae-973414c878bd.json",
+        "sha256": "a87f785f95931b5e3e637195c439506e73e80e1f661373a114c182128bc703e0"
+      },
+      {
+        "path": "interactions/pr-0172/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a28872-fb39-7de0-8f8b-8c4b81f79563.json",
+        "sha256": "c0318fee29e3605969022db2e0f22d1e0cee54425cd10c448ba3970652a55782"
+      },
+      {
+        "path": "interactions/pr-0172/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2886b-a0c8-7d41-a183-0e14d4564a80.json",
+        "sha256": "d367133e02fc039ec22d38b3f9a2392be556f56fcd63d3d52c81527ee7ed8d9a"
+      }
+    ],
+    "agents": [
+      {
+        "id": "agent:SESSION-2026-12-18-hcal-paired-faces",
+        "name": "Codex",
+        "role": "session_agent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.json",
+        "limitation": "Usage may include children; model/role is not assigned to every response."
+      },
+      {
+        "id": "assigned:gap_sysarch",
+        "name": "/root/gap_sysarch",
+        "role": "SysArch",
+        "thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:gap_physval",
+        "name": "/root/gap_physval",
+        "role": "PhysVal",
+        "thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "assigned:calo_layouts",
+        "name": "/root/calo_layouts",
+        "role": "SoftEng",
+        "thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "limitation": "Assigned role. Execution model and native profile loading unverified."
+      },
+      {
+        "id": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "models": [],
+        "source": "interactions/pr-0172/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2886b-941f-7661-baae-973414c878bd.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-thread:01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "models": [],
+        "source": "interactions/pr-0172/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a28872-fb39-7de0-8f8b-8c4b81f79563.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-thread:01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "models": [],
+        "source": "interactions/pr-0172/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2886b-a0c8-7d41-a183-0e14d4564a80.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      }
+    ],
+    "tools": {
+      "native_codex": [],
+      "codex_installed": [],
+      "instructed_software": [
+        {
+          "name": "ROOT",
+          "category": "instructed_software",
+          "version": "6.40.04",
+          "calls": null,
+          "source": "docs/validation/hcal-interface/README.md",
+          "evidence": "Native geometry checks, path scans and synthetic ROOT ID readback.",
+          "token_account": "SESSION-2026-12-18-hcal-paired-faces",
+          "provenance": "Verified node runtime, no transport data read."
+        },
+        {
+          "name": "DD4hep",
+          "category": "instructed_software",
+          "version": "1.38",
+          "calls": null,
+          "source": "docs/validation/hcal-interface/results.json",
+          "evidence": "Two F1 compacts with matched HCAL interfaces.",
+          "token_account": "SESSION-2026-12-18-hcal-paired-faces",
+          "provenance": "Local ACTS Spack environment, verified HCAL factory from #171."
+        }
+      ],
+      "unresolved": [
+        {
+          "name": "Command execution, Git, Codex desktop, gh, collaboration and visual checks",
+          "category": "unresolved",
+          "version": null,
+          "calls": null,
+          "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.json",
+          "evidence": "See the paired journal for scope, checks and publication.",
+          "token_account": "SESSION-2026-12-18-hcal-paired-faces",
+          "provenance": "Operation recorded; installation provenance needs explicit evidence."
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "github:https://github.com/asalzburger/nodd/pull/172",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "github:asalzburger",
+        "recipients": [],
+        "text": "## Joint HCAL interface on E/600 F1\n\nStacked on #171. This isolated DD4hep prototype fits whole modules around the existing service bend on both ends. It keeps the central ECAL–HCAL clearance at 20.3 mm.\n\n- Extend 52 outer HCAL Barrel layers by one row at each end. The outer opening falls from 600 to **340 mm**.\n- Bring four HCAL Endcap periods forward by up to **172 mm**, limiting each outer apothem against the same bend.\n- Keep **30 mm** of turn-position range after the 50 mm access allowance. A tighter pair gains active sampling near |η| = 1.28–1.30 but leaves only 0.65 mm.\n- Budget **271.67 t**, **723,072 channels** and **67.41 kW** of extra local heat at 2 µA per device relative to #171.\n\n[Study](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/README.md) · [R–Z SVG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/layout.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/layout.png) · [Material maps SVG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/paths.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/paths.png) · [Reproduce](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/reproduce.md)\n\n![Selected HCAL interface](https://raw.githubusercontent.com/asalzburger/nodd/codex/hcal-paired-faces/docs/validation/hcal-interface/layout.png)\n\n## Validation and limits\n\nBoth variants passed ROOT overlap checks at 0.001 mm. All 356,496 inherited carrier keys and transforms in systems 13 and 14 agree. All 2,714 parent probes and one point per new carrier passed native ID and ROOT readback checks. 47 offline tests passed.\n\nWe compared 45,210 rays per geometry. Exact-seam ECAL anomalies are separate diagnostics. All 80 nearby controls per geometry agree. Neither pair adds active path at the sampled points from |η| = 1.32 to 1.42. The two-plane manifold, service routing, support loads, analysis of layers 60–63 and matched Geant4 showers remain open. The service overlay is an envelope study. No baseline change or sign-off.\n\n## Token accounting\n\nThree completed specialist turns total **4,704,165 tokens** including 4,530,182 cached input tokens. The active coordinator turn has no closed counter yet. [Session journal](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/logs/design/SESSION-2026-12-18-hcal-paired-faces.md).\n",
+        "source": "https://github.com/asalzburger/nodd/pull/172",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [],
+        "timestamp": "2026-12-18T09:23:19Z",
+        "remote_input": null
+      },
+      {
+        "id": "journal:SESSION-2026-12-18-hcal-paired-faces:outcome",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "agent:SESSION-2026-12-18-hcal-paired-faces",
+        "recipients": [],
+        "text": "HCAL Barrel and Endcap paired service faces in DD4hep — see the canonical narrative for outcomes and checks.",
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-paired-faces"
+        ],
+        "content_kind": "reference_summary"
+      },
+      {
+        "id": "curated:pr172-request",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "agent:SESSION-2026-12-18-hcal-paired-faces"
+        ],
+        "text": "Ok, let's go with the CMS-inspired stepped HCAL Barrel/Endcap interface, optimise both faces together and implement this in DD4hep. Please make this the next PR with SVG and PNG drawings, token counting and labelling.",
+        "source": "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-paired-faces"
+        ]
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b24f8bd366487d2b169d2316462969f",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "I’m checking the paired-face clearance assumptions and will send the limiting dimensions first.",
+        "source": "interactions/pr-0172/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2886b-941f-7661-baae-973414c878bd.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-paired-faces"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b24f8c52db087d2ba55f93297534d9c",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "I’m applying the repository’s design-evidence and review-validation procedures, using the pinned revision and independent geometry arithmetic.",
+        "source": "interactions/pr-0172/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2886b-941f-7661-baae-973414c878bd.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-paired-faces"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b24f90de0e487d29da31e80f9e881ba",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "The fourth front plate is the limiting case. At its proposed 6297 mm position, full radial coverage clears the fixed bend but leaves only 37 mm of turn-position range, short of the 50 mm access test. All four new plates need radial truncation to retain that test.",
+        "source": "interactions/pr-0172/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2886b-941f-7661-baae-973414c878bd.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-paired-faces"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b24f932b65087d29caf0c112097742a",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27e72-91be-75c3-aa70-1a8005f862c5",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "**PAIR-CLEARANCE — reviewed `2b5f0b1e5f8247778511924d6ba487d93fd1ae9a`.** The coupled extension fits conditionally if **all four new endcap periods are radially truncated**. A full-radius fourth period at u6297 fails the 50 mm access budget.\n\nFor turn start \\(u_0\\), the extended barrel’s collector requires:\n\n\\[\nu_0+400\\ge6000+120+50+20,\\qquad u_0\\ge5790.\n\\]\n\nWith 16 polygon sides, the conservative outer-apothem bound at period front \\(U\\) is:\n\n\\[\nA_{\\max}=\\cos(\\pi/16)\\left[3439.5-\\sqrt{470^2-(U-u_0)^2}\\right],\n\\]\n\nwhere 470 = R400 + OD100/2 + 20. Apply this to the **complete material/hardware envelope**, not only its steel.\n\n| Front U [mm] | Largest A retaining exactly 50 mm turn range* | A preserving original 30 mm residual after access** |\n|---:|---:|---:|\n| 6168 | 3043.255 | 3016.944 |\n| 6211 | 3090.409 | 3056.177 |\n| 6254 | 3155.191 | 3107.613 |\n| 6297 | 3265.743 | 3180.790 |\n\n\\* Range 5790–5840; nominal midpoint **5815**. These are boundary maxima with **zero residual** after the access debit.  \n\\** Range 5790–5870; nominal midpoint **5830**. This is the more conservative candidate to carry forward.\n\nAt the inherited fixed turn5825, a full-radius fourth period gives 22 mm skin clearance, but forces \\(u_0≤5827\\): only **37 mm range**, hence **−13 mm** after access. Full radial coverage would require its front at least **6310** for the 50 mm range; a complete 43 mm period there would overlap the existing6340 start unless that interface changes.\n\nRetain adverse controls:\n\n- Collector depth160: lower turn5830; stress slack **−10 mm** even with the original upper5870.\n- Depth200: lower5870; stress slack **−50 mm**.\n- Bore300 retains only **10 mm** to the R290 core, **3 mm** to the bare R297 jacket and **2 mm** to its R298 reservation.\n\nEvidence: pinned [exit screen]([local path omitted] [sector model]([local path omitted] and [combined interfaces]([local path omitted] Independent stdlib arithmetic and 100,001-point arc screens per plate confirmed 20.000 mm limiting skin clearance.\n\nThese conditional envelope inferences do not resolve services across the two barrel faces, supports, insertion, added loads or shower response. **No files changed; no native execution or sign-off.**",
+        "source": "interactions/pr-0172/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2886b-941f-7661-baae-973414c878bd.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-paired-faces"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b24fb2a15dc87d2a7687435272d1a28",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "PAIR-REVIEW at **`9e60b5ca51b382439e6a6f2bcde6f5004af5ec87`**: no substantive numerical correction found.\n\nIndependent checks reproduced both clearance solutions, compact/scan hashes, all 48 angular summaries, and every native material/channel increment against the frozen parent.\n\n- **Selected:** split at 3474 mm; turn range 5790–5870 mm, leaving **30 mm** after the trial movement allowance. Adds **271.671 t** and **723,072 channels**.\n- **Tight:** split at 3345 mm; only **0.647 mm** residual allowance. Adds another **10.032 t** and **28,608 channels**, improving sampled active depth around η=1.28.\n- Regular-grid upstream quantities agree within **1.35×10⁻¹³**, with no sampled regular loss.\n\nRetain exact-seam ECAL changes as **navigation inconsistencies**, excluding them from physical coverage conclusions. The nearby controls support the regular comparison but do not establish continuous seam behaviour.\n\nAdded absorber depth sometimes accompanies zero median scintillator gain; shower improvement cannot be inferred. Loads, services, tolerances and transport validation remain open. No edits or native runs performed.",
+        "source": "interactions/pr-0172/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a28872-fb39-7de0-8f8b-8c4b81f79563.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-paired-faces"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_094f80b3d76336e9016b24f8e2a16887d2baf941d1eabfcaa8",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "PAIR-READOUT completed read-only at `2b5f0b1e5f8247778511924d6ba487d93fd1ae9a`.\n\nThe added barrel rows yield **10,144 more carriers and 581,376 more channels**. They cross the old end flanges, so the outer barrel needs separate flange placement. Both endcap sides passed identifier round trips for layers 60–63. Layer 64 was rejected as expected.\n\nThe native geometry factory supports these IDs. The shower audit and analysis still enforce 60 layers. I recommended checking every existing carrier’s ID and transform, then probing both new rows and all four endcap layers on both sides.\n\nPython 3.14.6 dry checks only. No native geometry, overlap or transport checks were run. No files changed.",
+        "source": "interactions/pr-0172/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a2886b-a0c8-7d41-a183-0e14d4564a80.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-paired-faces"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      }
+    ],
+    "coverage": {
+      "github_captured_at": "2026-12-18T09:23:32.220916Z",
+      "prompts": "Available account-matched user-visible messages, public Codex inputs and curated journal excerpts. Historical full input coverage is unknown.",
+      "recovered_visible_turns": 3,
+      "unrecovered_account_turns": [],
+      "responses": "Public responses and recorded outcomes; no private model state or hidden reasoning.",
+      "token_accounting": "References only. Never sum accounts across PRs or assign a shared turn by text length.",
+      "unknowns": "Unrecorded names, models, tools, subagent identities and response links remain unknown; empty lists are not zero activity.",
+      "remote": "Snapshot, not live synchronization; deleted/edited history and emoji reactions are not recovered.",
+      "branch_only": "Pinned branch journal snapshots are references, not imported counters. Unretained or other-device inputs remain unknown."
+    }
+  }
+}
