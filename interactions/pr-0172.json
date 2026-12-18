@@ -56,40 +56,35 @@
         "provenance": "Local ACTS Spack environment, verified HCAL factory from #171."
       }
     ],
-    "events": [
-      {
-        "id": "curated:pr172-baseline",
-        "type": "prompt",
-        "direction": "action",
-        "actor": "unknown:project-user",
-        "recipients": [
-          "agent:SESSION-2026-12-18-hcal-baseline-172"
-        ],
-        "text": "Record this as new baseline, resolve conflicts in #171, include token accountings in #172 and prepare for merge.",
-        "source": "logs/design/SESSION-2026-12-18-hcal-baseline-172.md",
-        "in_reply_to": null,
-        "model": null,
-        "agent_roles": [],
-        "token_accounts": [
-          "SESSION-2026-12-18-hcal-baseline-172"
-        ]
-      }
-    ]
+    "events": []
   },
   "github": {
-    "captured_at": "2026-12-18T10:15:35.182057Z",
+    "captured_at": "2026-12-18T10:49:38.748453Z",
     "pull_request": {
       "number": 172,
       "url": "https://github.com/asalzburger/nodd/pull/172",
       "title": "Calorimeter: Optimise both HCAL faces around the E/600 service bend",
       "head": "codex/hcal-paired-faces",
-      "head_sha": "cf495ff55c44663893af12eced1c8a714034be10",
-      "state": "open",
+      "head_sha": "9c8d3973203a9c4756175ab5c9f39cd7fd1e933e",
+      "state": "closed",
       "body": "## Combined calorimeter working baseline\n\n[ADR-013](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/decisions/ADR-013-combined-calorimeter-baseline.md) records the user's selection of the E/600 F1 geometry with the stepped HCAL Barrel and Endcap. The [selection record](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/detector/config/combined-calorimeter-baseline.json) pins the DD4hep detector, materials and source hashes. The tracker plus ECAL export retains its own configuration.\n\n**Merge order** — merge #171 into main first, then target this PR at main. Preserve the stack history with a merge commit.\n\nStacked on #171. This isolated DD4hep prototype fits whole modules around the existing service bend on both ends. It keeps the central ECAL–HCAL clearance at 20.3 mm.\n\n- Extend 52 outer HCAL Barrel layers by one row at each end. The outer opening falls from 600 to **340 mm**.\n- Bring four HCAL Endcap periods forward by up to **172 mm**, limiting each outer apothem against the same bend.\n- Keep **30 mm** of turn-position range after the 50 mm access allowance. A tighter pair gains active sampling near |η| = 1.28–1.30 but leaves only 0.65 mm.\n- Budget **271.67 t**, **723,072 channels** and **67.41 kW** of extra local heat at 2 µA per device relative to #171.\n\n[Study](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/README.md) · [R–Z SVG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/layout.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/layout.png) · [Material maps SVG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/paths.svg) · [PNG](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/paths.png) · [Reproduce](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/validation/hcal-interface/reproduce.md)\n\n![Selected HCAL interface](https://raw.githubusercontent.com/asalzburger/nodd/codex/hcal-paired-faces/docs/validation/hcal-interface/layout.png)\n\n## Validation and limits\n\nBoth variants passed ROOT overlap checks at 0.001 mm. All 356,496 inherited carrier keys and transforms in systems 13 and 14 agree. All 2,714 parent probes and one point per new carrier passed native ID and ROOT readback checks. The baseline files match the selected native geometry hashes.\n\nWe compared 45,210 rays per geometry. Exact-seam ECAL anomalies are separate diagnostics. All 80 nearby controls per geometry agree. Neither pair adds active path at the sampled points from |η| = 1.32 to 1.42. The two-plane manifold, service routing, support loads, analysis of layers 60–63 and matched Geant4 showers remain open. The service overlay is an envelope study. Engineering approval and full-detector acceptance remain open.\n\n## Token accounting\n\nFive newly closed coordinator turns add 82,000,993 tokens to the existing records. The #168 and #169 work shared one turn counted once. Totals exclude the live merge-preparation turn.\n\n| Canonical PR owner | Closed turns | Input | Output | Total |\n| --- | ---: | ---: | ---: | ---: |\n| #168, including the shared #169 turn | 1 | 19,056,228 | 46,217 | 19,102,445 |\n| #169, other work | 4 | 31,356,090 | 46,947 | 31,403,037 |\n| #170 | 4 | 32,847,456 | 77,086 | 32,924,542 |\n| #171 | 6 | 27,007,799 | 66,697 | 27,074,496 |\n| #172 | 4 | 18,974,267 | 53,460 | 19,027,727 |\n| **Distinct total** | **19** | **129,241,840** | **290,407** | **129,532,247** |\n\n[Accounting journal](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/logs/design/SESSION-2026-12-18-hcal-baseline-172.md) · [Recovery inventory](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/logs/usage/USAGE-2026-12-18-pr168-172-closure.json)\n",
       "actor": "asalzburger",
       "created_at": "2026-12-18T09:23:19Z"
     },
-    "comments": [],
+    "comments": [
+      {
+        "id": 6408943347,
+        "url": "https://github.com/asalzburger/nodd/pull/172#pullrequestreview-6408943347",
+        "body": "",
+        "actor": "asalzburger-review",
+        "created_at": "2026-12-18T10:39:59Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "in_reply_to_id": null,
+        "path": null,
+        "line": null
+      }
+    ],
     "issues": []
   },
   "derived": {
@@ -145,6 +140,11 @@
         "kind": "account"
       },
       {
+        "id": "github:asalzburger-review",
+        "name": "asalzburger-review",
+        "kind": "human"
+      },
+      {
         "id": "unknown:project-user",
         "name": "Project user (name unrecorded)",
         "kind": "human"
@@ -161,7 +161,7 @@
         ],
         "snapshot": null,
         "snapshot_sha256": null,
-        "record_sha256": "4cd4a216ed26e597e35f05b1c8a9cfce2f4c843cb88b9d7e2e2632fc3593406e",
+        "record_sha256": "53f86f06509c16993a0ea85e5bc4cbbf2c0be2b5bc23dead654c50e387157904",
         "narrative_sha256": "55f10867bf31a6b6b3a76892754b968640ad780ffd63768511fcf3aae20cce36"
       },
       {
@@ -183,9 +183,15 @@
         "id": "SESSION-2026-12-18-hcal-baseline-172",
         "record": "logs/design/SESSION-2026-12-18-hcal-baseline-172.json",
         "scope": "canonical_session; shared PR references are not allocations",
-        "status": "unobserved",
-        "usage_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "turns": []
+        "status": "observed",
+        "usage_sha256": "05eaf076e6a136ee954afa3ec829ec6d61d1e6b0326c5184eb7fa6b2279403cc",
+        "turns": [
+          {
+            "client_thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+            "turn_id": "01a2889f-f1f7-7520-a2b2-f9f2267d57bc",
+            "model": null
+          }
+        ]
       },
       {
         "id": "SESSION-2026-12-18-hcal-paired-faces",
@@ -221,6 +227,10 @@
       {
         "path": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2886a-c7d5-7691-b9fe-b432004d82a4.json",
         "sha256": "39aab4b5687601c2b77a4f4ed6d61ca0a4872f2661c77a2b0be585a1046730fc"
+      },
+      {
+        "path": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "sha256": "616e201c7c0d174e700b92b177692d93821818d4fe8ddbe09ba0b532428fc746"
       },
       {
         "path": "interactions/pr-0172/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a2886b-941f-7661-baae-973414c878bd.json",
@@ -288,6 +298,15 @@
         "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
         "models": [],
         "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2886a-c7d5-7691-b9fe-b432004d82a4.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
         "limitation": "Execution model is retained only when reported by the canonical account."
       },
       {
@@ -383,6 +402,21 @@
         "remote_input": null
       },
       {
+        "id": "github:https://github.com/asalzburger/nodd/pull/172#pullrequestreview-6408943347",
+        "type": "review",
+        "direction": "reaction",
+        "actor": "github:asalzburger-review",
+        "recipients": [],
+        "text": "APPROVED",
+        "source": "https://github.com/asalzburger/nodd/pull/172#pullrequestreview-6408943347",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [],
+        "timestamp": "2026-12-18T10:39:59Z",
+        "remote_input": null
+      },
+      {
         "id": "journal:SESSION-2026-12-18-hcal-baseline-172:outcome",
         "type": "response",
         "direction": "reaction",
@@ -413,23 +447,6 @@
           "SESSION-2026-12-18-hcal-paired-faces"
         ],
         "content_kind": "reference_summary"
-      },
-      {
-        "id": "curated:pr172-baseline",
-        "type": "prompt",
-        "direction": "action",
-        "actor": "unknown:project-user",
-        "recipients": [
-          "agent:SESSION-2026-12-18-hcal-baseline-172"
-        ],
-        "text": "Record this as new baseline, resolve conflicts in #171, include token accountings in #172 and prepare for merge.",
-        "source": "logs/design/SESSION-2026-12-18-hcal-baseline-172.md",
-        "in_reply_to": null,
-        "model": null,
-        "agent_roles": [],
-        "token_accounts": [
-          "SESSION-2026-12-18-hcal-baseline-172"
-        ]
       },
       {
         "id": "codex-message:01a2886a-c7ed-7633-b39a-2a3f70ca81d9",
@@ -684,6 +701,186 @@
         "content_kind": "visible_message; conservative redactions recorded in source"
       },
       {
+        "id": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "Record this as new baseline, resolve conflicts in #171, include token accountings in #172 and prepare for merge.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b250623cbec87d2a69046ff4f665044",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "I’ll check the live PR stack and the repository’s baseline records, then resolve #171, carry the result into #172, and reconcile the closed-turn token counts. I’ll leave the actual merge to you.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b25062e66e487d2abed0d2184068f46",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "I’m using the repository’s coordination and design-evidence procedures to record your baseline decision. I’ll keep the engineering and shower-validation status explicit so the record shows which questions are still open.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b250679d3c887d2b6519425cc085cbd",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "I found why #171 conflicts. #170 merged into #169’s branch after #169 had already merged into its parent, so the shower study hasn’t reached `main`. I’ll preserve both studies in #171 and retarget it to `main`, with #172 still stacked on #171.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b2506f0d8e487d28e8e5091bf23052f",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "#171’s conflict resolution is pushed. The conflicts were confined to project tracking and the software inventory. All 53 relevant offline tests passed. The GitHub connector returned a write-permission error, so I’ll use the authenticated CLI to update the PRs.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b250753152487d295a0fa8e14f8cb18",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "I recovered five closed coordinator turns that were missing from #168–172. The #168 decision and #169 implementation shared one turn, so I counted it once and linked both PRs to it. #172’s original study now totals 19,027,727 tokens, including its three specialist turns.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b2507b429ac87d29ab296d25ea48f09",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "The baseline record now points to the exact DD4hep geometry, and all three recorded file hashes match. A regression test caught that adding a cross-reference to ADR-012 changed a pinned input. I restored ADR-012 byte for byte and put the new decision in ADR-013. The affected test now passes.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b25081c60dc87d293db321939ff9da9",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "Both branches are pushed, and GitHub reports them as conflict-free. The 69 local tests passed, along with the ledger and documentation checks. I’ll mark both PRs ready for review and verify CI on the final commits. Neither PR will be merged.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b2509005b5087d2b22fa1b1d04c40d6",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "Both PRs are now out of draft, and both token-site checks passed. I also verified that #171 contains the #169 and #170 merge commits and that #172 contains the resolved #171 head. The main builds are still running.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0056942adcd795cd016b250b116f6487d2a22a53724126a0e3",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "recipients": [
+          "unknown:project-user"
+        ],
+        "text": "**Both PRs are ready for merge.** All CI checks passed, both are conflict-free and marked ready for review.\n\n| Merge order | PR | Status |\n|---|---|---|\n| 1 | [#171 — Stepped HCAL Barrel](https://github.com/asalzburger/nodd/pull/171) | ✅ Ready |\n| 2 | [#172 — Optimised Barrel/Endcap interface](https://github.com/asalzburger/nodd/pull/172) | ✅ Ready |\n\nThe new combined calorimeter baseline is recorded in [ADR-013](https://github.com/asalzburger/nodd/blob/codex/hcal-paired-faces/docs/decisions/ADR-013-combined-calorimeter-baseline.md), with updated SVG and PNG drawings.\n\n- **ECAL warm gap:** 400 mm\n- **Central ECAL–HCAL clearance:** 20.3 mm\n- **HCAL outer opening:** 340 mm\n- **Forward configuration:** F1\n\n**Token accounting** is reconciled in #172 across PRs #168–172, totalling **129,532,247 tokens** over 19 distinct completed turns. The current turn is excluded.\n\nMerge #171 first, then #172 into `main`. Neither has been merged yet.\n\nEngineering sign-off and matched Geant4 shower validation of the new baseline remain open.",
+        "source": "interactions/pr-0172/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a2889f-f1f7-7520-a2b2-f9f2267d57bc.json",
+        "in_reply_to": "codex-message:01a2889f-f21d-7fd1-90d6-8e41dd8abac7",
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-18-hcal-baseline-172"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
         "id": "codex-message:msg_0056942adcd795cd016b24f8bd366487d2b169d2316462969f",
         "type": "response",
         "direction": "reaction",
@@ -793,9 +990,9 @@
       }
     ],
     "coverage": {
-      "github_captured_at": "2026-12-18T10:15:35.182057Z",
+      "github_captured_at": "2026-12-18T10:49:38.748453Z",
       "prompts": "Available account-matched user-visible messages, public Codex inputs and curated journal excerpts. Historical full input coverage is unknown.",
-      "recovered_visible_turns": 4,
+      "recovered_visible_turns": 5,
       "unrecovered_account_turns": [],
       "responses": "Public responses and recorded outcomes; no private model state or hidden reasoning.",
       "token_accounting": "References only. Never sum accounts across PRs or assign a shared turn by text length.",
