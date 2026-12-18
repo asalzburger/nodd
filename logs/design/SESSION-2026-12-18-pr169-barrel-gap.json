@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "session_id": "SESSION-2026-12-18-pr169-barrel-gap",
+  "title": "Show the barrel radial gap and E/600 service reservations in PR 169",
+  "recorded_at": "2026-12-18T07:30:22Z",
+  "started_at": null,
+  "ended_at": "2026-12-18T07:34:04Z",
+  "status": "closed",
+  "collection": "contemporaneous",
+  "completeness": "partial",
+  "limitations": [
+    "Actual start, execution model and current coordinator turn usage unavailable.",
+    "Drawing and documentation only. Engineering and sign-off remain open."
+  ],
+  "client": {
+    "name": "Codex",
+    "version": null,
+    "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540"
+  },
+  "git": {
+    "start_commit": "0180539e50833dfb1f644d6ad40aa5bd696e13ed",
+    "branch": "codex/e600-f1-dd4hep",
+    "initial_changes": [],
+    "result_commits": [
+      "09ad91febc1b4ca53e9953c6dbbbb33caef9f06e"
+    ],
+    "changed_files": [
+      "docs/validation/combined-calo/README.md",
+      "docs/validation/combined-calo/interfaces.md",
+      "docs/validation/combined-calo/overview.png",
+      "docs/validation/combined-calo/overview.svg",
+      "docs/validation/combined-calo/reproduce.md",
+      "interactions/pr-0169.json",
+      "logs/design/SESSION-2026-12-18-pr169-barrel-gap.json",
+      "logs/design/SESSION-2026-12-18-pr169-barrel-gap.md",
+      "project/tracking.json",
+      "tools/combined_calo/barrel_gap.py",
+      "tools/combined_calo/figures.py",
+      "tools/combined_calo/test_combined.py"
+    ]
+  },
+  "work": {
+    "milestone": "M1",
+    "components": [
+      "ECAL",
+      "HCAL",
+      "services"
+    ],
+    "related_ids": [
+      "PR169",
+      "ADR-012",
+      "DES-032",
+      "DES-033",
+      "DES-046",
+      "TASK-E600-COMBINED"
+    ]
+  },
+  "narrative": "logs/design/SESSION-2026-12-18-pr169-barrel-gap.md",
+  "activities": [
+    {
+      "kind": "skill",
+      "name": "nodd-coordinate / nodd-design-evidence / nodd-review-validation / cloud-environment-runtime",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "See the paired journal for results and corrections."
+    },
+    {
+      "kind": "tool",
+      "name": "Git, shell, Python, Matplotlib, rsvg-convert, GitHub connector and CLI",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "See the paired journal for results and corrections."
+    }
+  ],
+  "usage": [],
+  "checks": [
+    {
+      "command": "python3 -B tools/combined_calo/figures.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Regenerated the overview and verified unchanged material and numerical outputs."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/combined_calo",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Six tests."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/hcal_response -p test_sector.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Six tests."
+    },
+    {
+      "command": "python3 -B tools/software_inventory/inventory.py check",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Software inventory valid."
+    }
+  ]
+}
