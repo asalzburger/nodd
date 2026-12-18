@@ -19,3 +19,7 @@ The first tracking check rejected a directory as evidence. Replaced it with all 
 ## Accounting
 
 The active export turn has no final token measurement. The five study observations retain their original owner and counts. The repository summary showed 683 observations with 3,959,915,508 input and 16,094,066 output tokens. 114 sessions had no usage observations. These totals describe the repository across sessions.
+
+## Closed counters for PRs 164–167 · 17 December 2026
+
+The [reconciliation](../usage/USAGE-2026-12-17-pr164-167-completion.json) supersedes earlier missing-counter statements. Verified 1 additional completed turn(s) for this session. The canonical session now contains **7,427,028 tokens**. Cached and reasoning subsets are already included.
