@@ -1,10 +1,11 @@
-"""Standard-library checks on the B screens and native receipts."""
+"""Standard-library checks on the HCAL Barrel screens and native receipts."""
 import json
 import math
 import unittest
 import xml.etree.ElementTree as ET
 
 from step import ROOT, choose
+from exit_screen import screen
 
 OUT = ROOT/"docs/validation/stepped-hcal"
 
@@ -63,8 +64,31 @@ class Step(unittest.TestCase):
         self.assertGreater(self.record["nearby_min_ecal_X0"], 30)
         self.assertEqual(self.record["nearby_max_abs_ecal_X0_change"], 0)
 
+    def test_service_directions(self):
+        study = screen()
+        self.assertEqual(study, json.loads((OUT/"exit.json").read_text()))
+        for row in study["angles"]:
+            theta = math.radians(row["degrees_from_beam"])
+            self.assertGreater(row["full_axial_run_mm"], 600)
+            self.assertAlmostEqual(row["stressed_tangent_length_mm"]*math.cos(theta), 40.)
+            self.assertAlmostEqual(row["stressed_radial_gain_mm"], 40*math.tan(theta))
+        self.assertAlmostEqual(study["angles"][1]["full_axial_run_mm"], 1944.169449, places=5)
+
+    def test_extra_row(self):
+        study = screen()
+        self.assertEqual(study["extended_layers"], 52)
+        self.assertGreaterEqual(study["transition_mm"], study["bend_end_radius_mm"])
+        self.assertLess(study["transition_mm"]-43, study["bend_end_radius_mm"])
+        original, one, two = study["trials"]
+        self.assertEqual(original["outer_gap_mm"], 600)
+        self.assertEqual(one["outer_gap_mm"], 340)
+        self.assertEqual(one["fixed_turn_outer_clearance_mm"], 55)
+        self.assertEqual(one["stressed_slack_mm"], 30)
+        self.assertLess(two["stressed_slack_mm"], 0)
+        self.assertGreater(two["collector_end_mm"], study["endcap_mm"])
+
     def test_artwork(self):
-        for name in ("layout", "paths"):
+        for name in ("layout", "paths", "exit"):
             self.assertTrue((OUT/(name+".png")).read_bytes().startswith(b"\x89PNG"))
             self.assertFalse(ET.parse(OUT/(name+".svg")).findall(".//{*}image"))
 

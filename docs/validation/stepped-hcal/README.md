@@ -1,16 +1,21 @@
-# Option B · stepped HCAL barrel
+# HCAL Barrel
 
 **DRAFT / PROTOTYPE · E/600 + F1 · 18 December 2026**
 
 The [DES-046 amendment](../../design/inputs/DES-046-stepped-barrel.md)
 reduces the closest central ECAL–HCAL gap from **488.3 to 20.3 mm**.
 It keeps the long barrel and both end regions of [#169](../combined-calo/README.md).
-The user selected the stepped layout. The plate thickness, assembly allowance
+The user selected the stepped layout. Both regions use the same steel
+absorber, scintillator cassettes and SiPM readout. They form one **HCAL Barrel**
+with 71 layers centrally and 60 toward each end. The plate thickness, assembly allowance
 and service scheme remain engineering proposals.
 
 [Vector R–Z drawing](layout.svg) · [PNG](layout.png) · [Numerical results](results.json) · [Reproduction](reproduce.md)
 
 ![Original and stepped barrels with proposed service envelopes](layout.png)
+
+[Can an inclined service exit help?](exit.md) compares the CMS angle with
+the space available between the HCAL Barrel and HCAL Endcap.
 
 ## How close can the HCAL come?
 
@@ -79,14 +84,16 @@ path scans. Existing port and branch conflicts still need resolution.
 
 ## What the native tests establish
 
+The two system IDs are internal address ranges of the HCAL Barrel.
 The rebuilt [HCAL factory](../../../prototypes/hcal_response/HCAL.cpp)
 accepts the additional named system 16 with its own tile table.
 `HCALBarrelStepHits` layers 0–10 precede `HCALBarrelHits` layers 0–59
 radially. A single six-bit layer field cannot hold all 71. The original
 five systems retain their definitions. The six-system geometry passed
 the 0.001 mm ROOT screen across 10,732 mothers. All 2,685 original
-synthetic probes retained their raw and segmented IDs and 29 step probes
-survived ROOT I/O. Physical carrier counts and exclusive masses agree
+synthetic probes retained their raw and segmented IDs. The HCAL Barrel
+accounts for 296 probes after ROOT I/O, 267 in the long layers and 29
+in the additional central layers. Physical carrier counts and exclusive masses agree
 with the source ledger. These are sampled readout checks.
 
 [Vector material maps](paths.svg) · [PNG](paths.png)
@@ -96,7 +103,7 @@ with the source ledger. These are sampled readout checks.
 The two scans each cover 45,210 signed ray entries. The maps use 49 regular
 azimuths. Paths through the added volume shorten around |η| ≈ 0.88–1.00.
 All fields agree for |η| ≥ 1.02. The curves describe material and active
-path length only. No showers were run for B.
+path length only. No showers were run for the selected profile.
 
 **Invalid seam comparisons.** Four of the separate diagnostic rays at
 φ = 11.25°, η = ±0.50 and ±0.84 lose the upstream ECAL sampling path

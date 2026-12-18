@@ -1,6 +1,6 @@
 # E/600 and F1 in a common DD4hep geometry
 
-**Follow-up.** [Option B](../stepped-hcal/README.md) reduces the central gap with short HCAL layers. The original F1 geometry below remains the control.
+**Follow-up.** [The HCAL Barrel with a stepped profile](../stepped-hcal/README.md) reduces the central gap with short HCAL layers. The original F1 geometry below remains the control.
 
 **DRAFT / PROTOTYPE** · 17 December 2026 · [ADR-012](../../decisions/ADR-012-e600-f1-calorimeters.md) · [Reproduce](reproduce.md) · [Results](results.json)
 

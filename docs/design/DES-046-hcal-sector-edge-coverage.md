@@ -3,7 +3,7 @@
 - Status: **DRAFT**; type: **PROTOTYPE**
 - Engineering sign-off and production acceptance pending.
 - Date: 2026-11-20.
-- [Option B](inputs/DES-046-stepped-barrel.md) adds a short inner barrel in
+- [The HCAL Barrel](inputs/DES-046-stepped-barrel.md) has a stepped inner profile in
   a separate E/600 F1 prototype. See the [native comparison](../validation/stepped-hcal/README.md).
 - Follow-up: [axial compaction feasibility screen](inputs/DES-046-axial-compaction-screen.md)
   identifies a shorter candidate around the moved ECAL. It is a proposal only;

@@ -1,8 +1,8 @@
-# DES-046 amendment B — stepped HCAL barrel
+# DES-046 amendment — HCAL Barrel
 
 **DRAFT / isolated PROTOTYPE · 18 December 2026**
 
-The user selected option B to minimise the barrel radial gap. Detailed
+The user selected the stepped profile to minimise the barrel radial gap. Detailed
 dimensions and engineering approval remain open. This extends
 [DES-046](../DES-046-hcal-sector-edge-coverage.md) for the
 [ADR-012](../../decisions/ADR-012-e600-f1-calorimeters.md) F1 prototype only.
@@ -14,8 +14,9 @@ end regions, all 60 long layers, the 5720 mm outer apothem, the 400 mm ECAL
 axial break, 600 mm exit and F1. DES-046 uses 30 mm steel, a 12 mm cassette,
 1 mm installation space and a final 10 mm rear cover.
 
-**NODD DESIGN CHOICE.** Add a short inner course of 16 sectors backed
-directly by the long barrel. Keep its own rear cover. Require a provisional
+**NODD DESIGN CHOICE.** Use one HCAL Barrel with 16 sectors and the same steel, scintillator and
+readout technology throughout. The extra central layers back directly onto
+the full-length layers. Keep its own rear cover. Require a provisional
 20 mm to the warm vessel, borrowing the scale of the service study for
 a clearance sensitivity test. Actual tolerances, deflection and relative
 motion have yet to be budgeted. Maximise whole cassettes then minimise
@@ -44,3 +45,13 @@ leave 21 rows. The short section has its own end faces. Its collectors cannot ru
 through the long barrel. Require a separate takeoff design before adoption.
 Test native overlaps, readout, installed mass and material paths, including
 the step and seam, before making a shower comparison.
+
+## Local service exit study
+
+**NODD DESIGN CHOICE for screening only.** Keep the selected HCAL Barrel
+profile as the reference. Test an inclined passage over the common radial
+span, a tangent between two parts of the current bend, and one extra 260 mm
+row per end where the services have already turned radially. Start the extra
+rows at the first full 43 mm period beyond the bend. Preserve the 120 mm
+collector provision on both faces. Compare clearances and access before
+considering any new geometry. See the [angle study](../../validation/stepped-hcal/exit.md).

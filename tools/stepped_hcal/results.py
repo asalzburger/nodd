@@ -67,7 +67,7 @@ def calculate():
                    nearby_max_abs_ecal_X0_change=float(np.max(abs(extra))),
                    nearby_min_ecal_X0=float(np.min(nearby[:,5])), profiles=path_metrics)
     if summary["overlaps"]["findings"]:
-        raise ValueError("Overlaps in B")
+        raise ValueError("Overlaps in the selected layout")
     (OUT/"results.json").write_text(json.dumps(summary, allow_nan=False, indent=2)+"\n")
     print(path_metrics[0], exceptions, summary["nearby_max_abs_ecal_X0_change"])
     return summary, regular

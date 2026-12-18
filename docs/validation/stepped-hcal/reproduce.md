@@ -1,4 +1,4 @@
-# Reproduce option B
+# Reproduce the HCAL Barrel comparison
 
 Start from the [F1 recipe](../combined-calo/reproduce.md) at this checkout.
 Use its three build blocks, the E/600 export, the F1 forward and assembly
@@ -21,6 +21,7 @@ for stage in overlaps inspect scan parent nearby
 do
   software/env/run.sh python3 -B tools/stepped_hcal/check.py "$stage"
 done
+python3 -B tools/stepped_hcal/exit_screen.py
 MPLBACKEND=Agg python3 -B tools/stepped_hcal/figures.py
 python3 -B -m unittest discover -s tools/stepped_hcal
 python3 -B -m unittest discover -s tools/combined_calo
@@ -55,3 +56,11 @@ use source and committed evidence.
   at each |η|. Ranges are angular variation. No statistical errors are
   assigned to deterministic rays. The near-seam probes follow up the four
   inconsistent rays in the fixed grid.
+
+The [exit screen](exit.md) uses standard-library arithmetic and the
+original E/600 service receipt. It can be repeated without a native build.
+To redraw the two R–Z views alone with the plotting environment, run
+
+```sh
+MPLBACKEND=Agg python3 -B -c 'import sys; sys.path.insert(0,"tools/stepped_hcal"); import figures as f; f.layout(f.json.loads((f.OUT/"results.json").read_text())); f.exit_view()'
+```
