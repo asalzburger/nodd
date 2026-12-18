@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(nODDTrackerPanels LANGUAGES CXX)
+find_package(DD4hep 1.38 REQUIRED CONFIG COMPONENTS DDCore)
+add_library(nODDTrackerPanels SHARED Panels.cpp)
+target_compile_features(nODDTrackerPanels PRIVATE cxx_std_17)
+target_link_libraries(nODDTrackerPanels PUBLIC DD4hep::DDCore)
+dd4hep_generate_rootmap(nODDTrackerPanels)

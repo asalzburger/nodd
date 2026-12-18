@@ -33,7 +33,7 @@ tracker/solenoid reservation and keeps 1.8 mm Pb and ALLEGRO-style inclination.
 
 | Component | Current working selection | Scope |
 | --- | --- | --- |
-| Tracker | Maintained DES043, 46,682 sensitive planes | Included in maintained tracker+ECAL export |
+| Tracker | Maintained DES043, 46,682 sensitive planes | Included in maintained tracker+ECAL export. [Passive signal panels and routes](../validation/tracker-panels/README.md) are a separate prototype through the same 400 mm opening. |
 | LAr barrel | 1248 periods, 50.18°, sampling R1772.8–2350 mm; warm R1700–2641.7 mm, half-length4100 mm | Actual restored geometry and local services |
 | LAr endcaps | 650 mm sampling, three turbine wheels, warm R301–2949 mm, abs(z)=4500–5660 mm | Merged PR151 variant: 400 mm warm barrel/endcap gap; local services retained |
 | Solenoid | Conditional3T, 1640 mm outer assembly reservation +60 mm interface | Envelope context; not built in tracker+ECAL compact |

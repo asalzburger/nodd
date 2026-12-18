@@ -24,6 +24,10 @@ integration, engineering sign-off and matched showers remain open.
 explains the services omitted from this view, possible cable routes and
 the limits of stepped faces. These trials leave ADR-014 unchanged.
 
+The [passive signal prototype](../validation/tracker-panels/README.md) routes
+14 tracker bundles per end through the 400 mm ECAL opening. The pixel
+capacity issue remains open. See the [signed R–Z](../validation/tracker-panels/layout.svg).
+
 The user selected the **restored LAr design as the EM working baseline on
 2026-11-18**. [Selection, dimensions and limits](../design/inputs/ECAL-baseline-selection-2026-11-18.md).
 Si–W remains available as a comparison; engineering sign-off is unchanged. The earlier [2026-11-17 selection](../design/inputs/ECAL-baseline-selection-2026-11-17.md) is retained as historical context; the 2026-11-18 restored-baseline selection supersedes it.
