@@ -9,14 +9,16 @@ from native_check import scan, overlaps, SYSTEMS
 JOINT = WORK.parent/"joint/F1"
 
 
-def overlay(panels):
-    JOINT.mkdir(parents=True,exist_ok=True)
-    doc = ET.parse(WORK/"detector.xml")
+def overlay(panels, *, source=WORK, target=JOINT, extra=None):
+    target.mkdir(parents=True,exist_ok=True)
+    doc = ET.parse(source/"detector.xml")
     fixture = ET.parse(panels/"detector.xml").find("detectors/detector[@id='17']")
     if fixture.get("type")!="nODDTrackerPanels" or len(fixture.findall("piece"))!=392:
         raise ValueError("Expected the 392-piece signal geometry")
     doc.find("detectors").append(fixture)
-    materials = ET.parse(WORK/"materials.xml")
+    if extra is not None:
+        doc.find("detectors").append(extra)
+    materials = ET.parse(source/"materials.xml")
     for node in ET.parse(panels/"materials.xml").findall("material"):
         if not node.get("name").startswith("TPS_"):
             continue
@@ -28,12 +30,12 @@ def overlay(panels):
                     raise ValueError(key)
                 f.set("ref",key)
         materials.getroot().append(node)
-    manifest = read(WORK/"manifest.json")
+    manifest = read(source/"manifest.json")
     for name,tree in [("materials.xml",materials),("detector.xml",doc)]:
-        tree.write(JOINT/name,encoding="utf-8",xml_declaration=True)
-        manifest["sha256"][str((JOINT/name).relative_to(ROOT))] = scan.sha(JOINT/name)
+        tree.write(target/name,encoding="utf-8",xml_declaration=True)
+        manifest["sha256"][str((target/name).relative_to(ROOT))] = scan.sha(target/name)
     manifest["panel_inputs"] = {n:scan.sha(panels/n) for n in ("detector.xml","materials.xml")}
-    write(JOINT/"manifest.json",manifest)
+    write(target/"manifest.json",manifest)
 
 
 def check(folder,R,dd4hep,detector,g,mm):
