@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "session_id": "SESSION-2026-12-18-tracker-panels",
+  "title": "Implement tracker signal patches and outward service routes through the preserved EM gap",
+  "recorded_at": "2026-12-18T11:55:11Z",
+  "started_at": null,
+  "ended_at": "2026-12-18T12:06:05Z",
+  "status": "closed",
+  "collection": "contemporaneous",
+  "completeness": "partial",
+  "limitations": [
+    "Active coordinator usage excluded until closure. Exact start and execution model unavailable.",
+    "Native geometry only. No shower validation or detector approval."
+  ],
+  "client": {
+    "name": "Codex",
+    "version": null,
+    "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540"
+  },
+  "git": {
+    "start_commit": "fb6f1be60f59cf6ced66a00810ce5448c43adbfc",
+    "branch": "codex/tracker-signal-panels",
+    "initial_changes": [],
+    "result_commits": [
+      "46992ae2eb06ff044744442c7b0d604183cb0af8"
+    ],
+    "changed_files": [
+      "docs/design/inputs/DES-043-signal-panels.md",
+      "docs/layouts/LAYOUT-002-tracker-3t-lar.md",
+      "docs/layouts/README.md",
+      "docs/software-inventory.md",
+      "docs/validation/tracker-panels/README.md",
+      "docs/validation/tracker-panels/layout.png",
+      "docs/validation/tracker-panels/layout.svg",
+      "docs/validation/tracker-panels/material.png",
+      "docs/validation/tracker-panels/material.svg",
+      "docs/validation/tracker-panels/reproduce.md",
+      "docs/validation/tracker-panels/results.json",
+      "interactions/pr-0176.json",
+      "interactions/pr-0176/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a28901-f375-7ac0-a61f-23305329d421.json",
+      "logs/design/SESSION-2026-12-18-tracker-panels.json",
+      "logs/design/SESSION-2026-12-18-tracker-panels.md",
+      "logs/usage/USAGE-2026-12-18-tracker-panels.json",
+      "project/tracking.json",
+      "prototypes/tracker_panels/CMakeLists.txt",
+      "prototypes/tracker_panels/Panels.cpp",
+      "software/inventory.json",
+      "tools/tracker_panels/export.py",
+      "tools/tracker_panels/figures.py",
+      "tools/tracker_panels/inputs.json",
+      "tools/tracker_panels/model.py",
+      "tools/tracker_panels/test_panels.py",
+      "tools/tracker_panels/validate.py"
+    ]
+  },
+  "work": {
+    "milestone": "M1",
+    "components": [
+      "tracker",
+      "ECAL",
+      "common services"
+    ],
+    "related_ids": [
+      "TASK-TRACK-PANELS",
+      "DES-003",
+      "DES-043",
+      "PR176"
+    ]
+  },
+  "narrative": "logs/design/SESSION-2026-12-18-tracker-panels.md",
+  "activities": [
+    {
+      "kind": "skill",
+      "name": "nodd-coordinate / nodd-design-evidence / nodd-review-validation / acts-spack",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired journal, assignments and public discussion snapshot."
+    },
+    {
+      "kind": "tool",
+      "name": "Git, GitHub, Python, collaboration, visible turn recovery, DD4hep, ROOT and figure generation",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired journal, assignments and public discussion snapshot."
+    }
+  ],
+  "usage": [
+    {
+      "client_thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+      "turn_id": "01a28901-f375-7ac0-a61f-23305329d421",
+      "model": null,
+      "source": "Codex closed-turn counters recovered 2026-12-18T12:04:00.926017+00:00 in logs/usage/USAGE-2026-12-18-tracker-panels.json. Verified against app turn and role evidence.",
+      "limitations": [
+        "The usage capture does not establish the execution model."
+      ],
+      "input_tokens": 7306700,
+      "cached_input_tokens": 7244184,
+      "output_tokens": 24282,
+      "reasoning_output_tokens": 2337,
+      "total_tokens": 7330982
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 -B -m unittest discover -s tools/tracker_panels",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Seven checks passed."
+    },
+    {
+      "command": "software/env/run.sh python3 -B tools/tracker_panels/validate.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Single-worker replay after shutdown error. 392 pieces, 1842 checks and 144000 rays, zero overlap findings."
+    },
+    {
+      "command": "python3 -B tools/software_inventory/inventory.py check",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Checked source inventory."
+    },
+    {
+      "command": "python3 -B tools/session_logging/session_log.py import-usage",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Dry run and import of completed specialist turns only."
+    }
+  ]
+}
