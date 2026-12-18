@@ -5,7 +5,7 @@
 Contemporaneous follow-up to [#173](https://github.com/asalzburger/nodd/pull/173).
 Clean start at `2caa6eb2d72006cb8516f3371481ea647458adb5`. DES-046, LAYOUT-002 and ADR-014.
 
-## Selected conversation
+## Direction recorded in the matched app turn
 
 User (verbatim)
 
@@ -47,7 +47,13 @@ update with HTTP 403. The authenticated CLI updated the existing draft
 and refreshed its public snapshot at the review revision. Labels retained
 were enhancement, campaign:calorimeters and scope:baseline-design.
 
-## Token accounting
+## Accounting follow-up after closure
+
+[Recovered coordinator](../usage/USAGE-2026-12-18-hcal-bend-selection-close.json)
+adds 5,644,430 input and 23,265 output tokens. The final total for #173
+is 24,139,406 tokens across five turns. No part is allocated to #174.
+
+## Token accounting at publication
 
 The [previous coordinator](../usage/USAGE-2026-12-18-gradual-hcal-close.json)
 adds 15,627,205 tokens to the comparison journal. Its original two
