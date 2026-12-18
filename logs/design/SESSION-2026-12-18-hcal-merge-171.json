@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "session_id": "SESSION-2026-12-18-hcal-merge-171",
+  "title": "Resolve the HCAL Barrel merge with the combined shower evidence",
+  "recorded_at": "2026-12-18T10:10:28Z",
+  "started_at": null,
+  "ended_at": "2026-12-18T10:11:24Z",
+  "status": "closed",
+  "collection": "contemporaneous",
+  "completeness": "partial",
+  "limitations": [
+    "Live coordinator turn remains uncounted until closure. Exact start and execution model unavailable.",
+    "Merge preparation only. No fresh transport or engineering acceptance."
+  ],
+  "client": {
+    "name": "Codex",
+    "version": null,
+    "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540"
+  },
+  "git": {
+    "start_commit": "2b5f0b1e5f8247778511924d6ba487d93fd1ae9a",
+    "branch": "codex/stepped-hcal",
+    "initial_changes": [],
+    "result_commits": [
+      "a59190e1c9373747273ea62a57b3de7b57b2d623",
+      "ecd5f851dd94f461c2692269ef7be05a51923a79",
+      "a5d5c62f45ed34d77750d3ebd281237f32fcbf06"
+    ],
+    "changed_files": [
+      "docs/software-inventory.md",
+      "docs/validation/combined-showers/README.md",
+      "docs/validation/combined-showers/angular.png",
+      "docs/validation/combined-showers/angular.svg",
+      "docs/validation/combined-showers/bins.json",
+      "docs/validation/combined-showers/ends.png",
+      "docs/validation/combined-showers/ends.svg",
+      "docs/validation/combined-showers/midpoints.json",
+      "docs/validation/combined-showers/mirror.json",
+      "docs/validation/combined-showers/mirror.png",
+      "docs/validation/combined-showers/mirror.svg",
+      "docs/validation/combined-showers/profiles.json",
+      "docs/validation/combined-showers/protocol.md",
+      "docs/validation/combined-showers/reproduce.md",
+      "docs/validation/combined-showers/results.json",
+      "docs/validation/combined-showers/seam.png",
+      "docs/validation/combined-showers/seam.svg",
+      "interactions/pr-0170.json",
+      "interactions/pr-0170/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a284d7-a9e8-7323-9b42-376cb63ac90e.json",
+      "interactions/pr-0170/turns/01a27e72-a1a8-7bd2-aaa0-bb8c97d4236d--01a284e2-d6fb-7133-bc53-6c95dacc57b9.json",
+      "interactions/pr-0170/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a284d7-9e38-7a01-83ba-9955e7f811c2.json",
+      "interactions/pr-0171.json",
+      "logs/design/SESSION-2026-12-17-e600-f1-showers.json",
+      "logs/design/SESSION-2026-12-17-e600-f1-showers.md",
+      "logs/design/SESSION-2026-12-18-hcal-merge-171.json",
+      "logs/design/SESSION-2026-12-18-hcal-merge-171.md",
+      "logs/usage/USAGE-2026-12-17-e600-f1-showers.json",
+      "project/tracking.json",
+      "software/analysis/combined_calo/Audit.cpp",
+      "software/analysis/combined_calo/CMakeLists.txt",
+      "software/analysis/combined_calo/Midpoint.cpp",
+      "software/analysis/combined_calo/centres.py",
+      "software/analysis/combined_calo/figures.py",
+      "software/analysis/combined_calo/midpoints.py",
+      "software/analysis/combined_calo/mirror.py",
+      "software/analysis/combined_calo/readback.py",
+      "software/analysis/combined_calo/reduce.py",
+      "software/analysis/combined_calo/steering.py",
+      "software/analysis/combined_calo/test_readback.py",
+      "software/analysis/combined_calo/test_reduce.py",
+      "software/analysis/combined_calo/transport.py",
+      "software/inventory.json"
+    ]
+  },
+  "work": {
+    "milestone": "M0",
+    "components": [
+      "calorimeters",
+      "PR reconciliation"
+    ],
+    "related_ids": [
+      "PR171",
+      "DES-046",
+      "TASK-HCAL-STEP-B"
+    ]
+  },
+  "narrative": "logs/design/SESSION-2026-12-18-hcal-merge-171.md",
+  "activities": [
+    {
+      "kind": "skill",
+      "name": "nodd-coordinate / nodd-design-evidence",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired narrative and public ledger."
+    },
+    {
+      "kind": "tool",
+      "name": "Git, GitHub, Python, Codex turn accounting",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired narrative and public ledger."
+    }
+  ],
+  "usage": [],
+  "checks": [
+    {
+      "command": "python3 -B tools/software_inventory/inventory.py check",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Merged inventory and generated documentation agree."
+    },
+    {
+      "command": "python3 -B tools/project_records/validate.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Project records valid."
+    },
+    {
+      "command": "python3 -B -m unittest discover in tools/stepped_hcal, tools/combined_calo, tools/hcal_response and software/analysis/combined_calo",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "8 + 6 + 26 + 13 offline checks passed."
+    }
+  ]
+}
