@@ -5,6 +5,9 @@
 - Date: 2026-11-20.
 - [The HCAL Barrel](inputs/DES-046-stepped-barrel.md) has a stepped inner profile in
   a separate E/600 F1 prototype. See the [native comparison](../validation/stepped-hcal/README.md).
+- The user selected the [combined working baseline](../decisions/ADR-013-combined-calorimeter-baseline.md) on 2026-12-18.
+- [Joint HCAL interface](inputs/DES-046-paired-faces.md) extends both opposing faces
+  in an isolated [DD4hep comparison](../validation/hcal-interface/README.md).
 - Follow-up: [axial compaction feasibility screen](inputs/DES-046-axial-compaction-screen.md)
   identifies a shorter candidate around the moved ECAL. It is a proposal only;
   the validated geometry and response results below retain their original bounds.

@@ -1,8 +1,31 @@
-# Detector layouts and selected EM baseline
+# Detector layouts and selected calorimeter baseline
+
+## Combined calorimeter working baseline · 2026-12-18
+
+[ADR-013](../decisions/ADR-013-combined-calorimeter-baseline.md) selects
+the [#171 HCAL Barrel](https://github.com/asalzburger/nodd/pull/171) with
+the [#172 Barrel/Endcap interface](https://github.com/asalzburger/nodd/pull/172)
+on E/600 F1. The six-collection DD4hep compact combines ECAL, HCAL and
+FCAL. The tracker plus ECAL command retains its older 1 m control.
+Engineering sign-off and matched showers on the new faces remain open.
+
+[![Selected HCAL Barrel and Endcap with E/600 F1](../validation/hcal-interface/layout.png)](../validation/hcal-interface/layout.svg)
+
+[Named selection](../../detector/config/combined-calorimeter-baseline.json) ·
+[Geometry inputs and receipts](../validation/hcal-interface/results.json) ·
+[R–Z SVG](../validation/hcal-interface/layout.svg) · [PNG](../validation/hcal-interface/layout.png) ·
+[Validation](../validation/hcal-interface/README.md) · [Reproduce](../validation/hcal-interface/reproduce.md)
 
 The user selected the **restored LAr design as the EM working baseline on
 2026-11-18**. [Selection, dimensions and limits](../design/inputs/ECAL-baseline-selection-2026-11-18.md).
 Si–W remains available as a comparison; engineering sign-off is unchanged. The earlier [2026-11-17 selection](../design/inputs/ECAL-baseline-selection-2026-11-17.md) is retained as historical context; the 2026-11-18 restored-baseline selection supersedes it.
+
+| Option | EM selection | Current integration scope |
+| --- | --- | --- |
+| [LAYOUT-002 — selected baseline](LAYOUT-002-tracker-3t-lar.md) | Restored1.8mmPb/1248period barrel and650mm turbine endcaps | Combined E/600 F1 calorimeters and separate tracker + ECAL compact |
+| [LAYOUT-001 — comparison](LAYOUT-001-tracker-3t-siw.md) | Retained Si–W | Explicit comparison export; historical FCAL context |
+
+## Earlier composite views and controls
 
 The [November20 deep-HCAL proposal](../design/DES-045-hcal-restored-ecal-pion50.md)
 fits60 common-hardware sampling layers around the restored ECAL. Its
@@ -15,12 +38,7 @@ adds narrow physical barrel cassettes and2mmguides within those same envelopes.
 Its [new pion protocol](../validation/hcal50-edge/protocol.md) and validation
 are separate from the retained first study and maintained detector union.
 
-| Option | EM selection | Current integration scope |
-| --- | --- | --- |
-| [LAYOUT-002 — selected baseline](LAYOUT-002-tracker-3t-lar.md) | Restored1.8mmPb/1248period barrel and650mm turbine endcaps | Maintained tracker+ECAL; standalone deep HCAL prototype; conditional solenoid |
-| [LAYOUT-001 — comparison](LAYOUT-001-tracker-3t-siw.md) | Retained Si–W | Explicit comparison export; historical FCAL context |
-
-[![Current tracker, solenoid allocation, merged 400 mm-gap LAr ECAL and DES046 HCAL](figures/LAYOUT-002-DES046-gap400-rz.png)](LAYOUT-002-tracker-3t-lar.md)
+[![November tracker, solenoid allocation, merged 400 mm-gap LAr ECAL and DES046 HCAL](figures/LAYOUT-002-DES046-gap400-rz.png)](LAYOUT-002-tracker-3t-lar.md)
 
 The **20 November composite view** uses the **400 mm (40 cm) warm-envelope gap**
 from merged [PR151](https://github.com/asalzburger/nodd/pull/151), together with
@@ -42,7 +60,7 @@ the validated geometry; a smaller allowance could save1.16 m overall.
 [Annotated SVG](figures/LAYOUT-002-HCAL-compact-services-rz.svg) ·
 [Service-space explanation and recipe](../design/inputs/DES-046-axial-compaction-screen.md#annotated-service-space-view).
 
-[Current composite named inputs](LAYOUT-002-DES046-gap400.json) ·
+[November composite named inputs](LAYOUT-002-DES046-gap400.json) ·
 [SVG](figures/LAYOUT-002-DES046-gap400-rz.svg) · [PDF](figures/LAYOUT-002-DES046-gap400-rz.pdf)
 
 ```sh
@@ -59,7 +77,7 @@ Omit `--capture` to replay the retained named inputs. The earlier 1 m-gap/deep-H
 [drawing](figures/LAYOUT-002-DES046-rz.png) and [inputs](LAYOUT-002-DES046.json)
 are preserved as the superseded drawing selection. PR151 was merged into the
 stacked restored-baseline branch on 18 November; its recipe left the default
-export manifest at 1 m, which caused that initial drawing mismatch. The current
+export manifest at 1 m, which caused that initial drawing mismatch. The November
 view explicitly chooses the merged 400 mm recipe; it does not rewrite the
 export manifest, historical response samples or HCAL placements. The prior selected-ECAL
 view with its older HCAL context remains [preserved](figures/LAYOUT-002-restored-rz.png).
@@ -70,8 +88,8 @@ view with its older HCAL context remains [preserved](figures/LAYOUT-002-restored
 [Restored response controls](../validation/lar-restored/README.md)
 
 The updated endcap/HCAL envelopes invalidate transfer of the older FCAL routing
-checks. FCAL/collar integration is pending and omitted from the current view.
-Current named inputs use the same project palette and retained DES043 tracker
+checks. This November view omits the FCAL and collar.
+The November inputs use the same project palette and retained DES043 tracker
 source hashes. Generate and redraw with:
 
 ```sh
@@ -86,8 +104,7 @@ rsvg-convert docs/layouts/figures/LAYOUT-002-restored-rz.svg \
 
 The [merged reduced-gap study](../validation/lar-gap400/README.md) moves the
 complete endcaps600mm toward the IP with unchanged sampling depth. It retains
-HCAL context and explicitly unconstructed side-egress reservations. The selected
-1m-gap baseline above is preserved. Physical ports/support clearances and the
+HCAL context and explicitly unconstructed side-egress reservations. The tracker plus ECAL export retains the 1 m control. Physical ports/support clearances and the
 prospective forward collar conflict remain open.
 
 [Prototype R–Z](figures/LAYOUT-002-gap400-rz.png) · [SVG](figures/LAYOUT-002-gap400-rz.svg) ·
@@ -140,7 +157,7 @@ The earlier balanced [tracker overlay](tracker-baseline-balanced.json), [FCAL in
 
 [Historical ECAL reviewer overview](review/ecal-layout-review.md) and its frozen source catalogue retain the original PR75 comparison. Current baseline status is maintained at the top of this page.
 
-The two [selectable working baseline packages](../../tools/calorimeter_baselines/README.md) restore the Si–W and LAr ECAL source histories on current main. Their [integration contract](../design/inputs/ECAL-baseline-integration-2026-11-04.md) retains issue114 and the unresolved PR75 review. Common HCAL and FCAL design options remain separate construction/qualification stages.
+The two [selectable working baseline packages](../../tools/calorimeter_baselines/README.md) restore the Si–W and LAr ECAL source histories on current main. Their [integration contract](../design/inputs/ECAL-baseline-integration-2026-11-04.md) retains issue114 and the unresolved PR75 review. The combined calorimeter compact has separate construction and qualification evidence.
 
 Both maintained ECAL exports use reusable solid mothers: Si–W wedges in
 LAYOUT-001 and inclined LAr periods in LAYOUT-002. The

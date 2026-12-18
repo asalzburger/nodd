@@ -1,11 +1,27 @@
-# LAYOUT-002 — Selected restored LAr EM working baseline
+# LAYOUT-002 — Restored LAr and combined calorimeter working baseline
 
-**Human-selected 2026-11-18; engineering and full-detector qualification open.**
+## Combined calorimeter working baseline · 2026-12-18
+
+[ADR-013](../decisions/ADR-013-combined-calorimeter-baseline.md) selects
+the [#171 HCAL Barrel](https://github.com/asalzburger/nodd/pull/171) with
+the [#172 Barrel/Endcap interface](https://github.com/asalzburger/nodd/pull/172)
+on E/600 F1. The six-collection DD4hep compact combines ECAL, HCAL and
+FCAL. The tracker plus ECAL command retains its older 1 m control.
+Engineering sign-off and matched showers on the new faces remain open.
+
+[![Selected HCAL Barrel and Endcap with E/600 F1](../validation/hcal-interface/layout.png)](../validation/hcal-interface/layout.svg)
+
+[Named selection](../../detector/config/combined-calorimeter-baseline.json) ·
+[Geometry inputs and receipts](../validation/hcal-interface/results.json) ·
+[R–Z SVG](../validation/hcal-interface/layout.svg) · [PNG](../validation/hcal-interface/layout.png) ·
+[Validation](../validation/hcal-interface/README.md) · [Reproduce](../validation/hcal-interface/reproduce.md)
+
+### Component selections
+
+The user selected the restored LAr technology on 2026-11-18.
 The [selection record](../design/inputs/ECAL-baseline-selection-2026-11-18.md)
 identifies the restored PR148 model. Its updated barrel fits the retained
 tracker/solenoid reservation and keeps 1.8 mm Pb and ALLEGRO-style inclination.
-
-![Current tracker, solenoid allocation, merged 400 mm-gap LAr ECAL and deep HCAL prototype](figures/LAYOUT-002-DES046-gap400-rz.png)
 
 | Component | Current working selection | Scope |
 | --- | --- | --- |
@@ -13,15 +29,20 @@ tracker/solenoid reservation and keeps 1.8 mm Pb and ALLEGRO-style inclination.
 | LAr barrel | 1248 periods, 50.18°, sampling R1772.8–2350 mm; warm R1700–2641.7 mm, half-length4100 mm | Actual restored geometry and local services |
 | LAr endcaps | 650 mm sampling, three turbine wheels, warm R301–2949 mm, abs(z)=4500–5660 mm | Merged PR151 variant: 400 mm warm barrel/endcap gap; local services retained |
 | Solenoid | Conditional3T, 1640 mm outer assembly reservation +60 mm interface | Envelope context; not built in tracker+ECAL compact |
-| HCAL | DES045/046: 60 layers; barrel apothems3130–5720 mm, half-length6260 mm; endcap abs(z)=6760–9350 mm, apothems300–5710 mm | Separately constructed and validated standalone prototype; not inserted into the maintained tracker+ECAL compact |
-| FCAL/collar | Historical DES039 proposal | Updated routing/clearance validation required; omitted from current view |
+| HCAL Barrel | 20.3 mm central radial clearance, outer 52 layers to 6000 mm | 340 mm outer opening, 600 mm at the service bend |
+| HCAL Endcap | Four periods from 6168 mm, full stack at 6340–8930 mm | Physical layer order 60–63 then 0–59 |
+| FCAL | F1 full collar and core | Shared forward interfaces and seam response remain under review |
 
-[Current composite named input](LAYOUT-002-DES046-gap400.json) · [SVG](figures/LAYOUT-002-DES046-gap400-rz.svg) · [PDF](figures/LAYOUT-002-DES046-gap400-rz.pdf) ·
+## November composite and tracker plus ECAL control
+
+![Earlier tracker, solenoid reservation, 400 mm-gap LAr and standalone HCAL](figures/LAYOUT-002-DES046-gap400-rz.png)
+
+[November composite named input](LAYOUT-002-DES046-gap400.json) · [SVG](figures/LAYOUT-002-DES046-gap400-rz.svg) · [PDF](figures/LAYOUT-002-DES046-gap400-rz.pdf) ·
 [Baseline export and validation recipe](../../tools/calorimeter_baselines/README.md) ·
 [Restored 10k controls/calibration](../validation/lar-restored/README.md) ·
 [Updated native sector comparison](../validation/sector-gap-restored/README.md)
 
-The current drawing explicitly uses the 400 mm-gap recipe merged in
+The November drawing explicitly uses the 400 mm-gap recipe merged in
 [PR151](https://github.com/asalzburger/nodd/pull/151), with both complete endcaps
 translated 600 mm toward the IP. The maintained default export manifest still
 points to the 1 m variant; the two recipes remain distinct. HCAL stays at its
@@ -120,4 +141,4 @@ qualification remain open.
 The separate [conditional gap response study](../validation/lar-gap10k/README.md)
 tests a rigid 400 mm inward endcap translation against the maintained 800 mm
 warm gap with the same 10,000 primaries, material and local readout. This is an
-isolated ECAL sensitivity study. The 2026-11-17 decision selected that 400 mm target at the time; the 2026-11-18 restored selection supersedes it. This historical full-layout drawing retains the source-era 800 mm integration control. The current maintained exporter uses the restored 1000 mm-gap baseline; its separate 400 mm-gap prototype remains opt-in, with external services and forward/collar interfaces unqualified.
+isolated ECAL sensitivity study. The 2026-11-17 decision selected that 400 mm target at the time; the 2026-11-18 restored selection supersedes it. This historical full-layout drawing retains the source-era 800 mm integration control. The tracker plus ECAL export retains its 1000 mm gap. The combined calorimeter baseline above uses 400 mm.

@@ -56,7 +56,7 @@ def identify(g, detector, R, dd4hep, point, systems=SYSTEMS):
     return system, raw, cell
 
 
-def readback(folder, R, dd4hep, detector, g, mm, *, systems=SYSTEMS, forward=None):
+def readback(folder, R, dd4hep, detector, g, mm, *, systems=SYSTEMS, forward=None, extra_points=()):
     probes = []
     for eta in (.3, 1., 1.6, 2.5, 3.4, 4.2):
         for sign in (-1, 1):
@@ -64,6 +64,7 @@ def readback(folder, R, dd4hep, detector, g, mm, *, systems=SYSTEMS, forward=Non
                 probes.extend(points(g, dd4hep, mm, sign*eta, phi))
     cells = json.loads(((forward or folder)/"forward/cells.json").read_text())["cells"]
     probes += [[x*mm for x in row["centre_mm"]] for row in cells[::4000]]
+    probes.extend(extra_points)
     expected = [identify(g, detector, R, dd4hep, p, systems) for p in probes]
     path = str(folder/"probes.root")
     with R.TFile(path, "RECREATE") as output:
@@ -85,6 +86,7 @@ def readback(folder, R, dd4hep, detector, g, mm, *, systems=SYSTEMS, forward=Non
         raise ValueError(counts)
     print(counts, flush=True)
     (folder/"readback.json").write_text(json.dumps(counts, indent=2)+"\n")
+    return rows
 
 
 if __name__ == "__main__":
