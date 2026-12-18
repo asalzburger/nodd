@@ -1,37 +1,152 @@
 {
   "schema_version": 1,
   "session_id": "SESSION-2026-12-18-hcal-bend-selection",
-  "title": "Select the HCAL Barrel profile following both service bends and prepare the full R\u2013Z review",
+  "title": "Select the HCAL Barrel profile following both service bends and prepare the full R–Z review",
   "recorded_at": "2026-12-18T11:11:51Z",
   "started_at": null,
-  "ended_at": null,
-  "status": "open",
+  "ended_at": "2026-12-18T11:19:31Z",
+  "status": "closed",
   "collection": "contemporaneous",
   "completeness": "partial",
   "limitations": [
-    "Actual conversation start time, client identity details and token usage have not been recorded."
+    "Active coordinator usage excluded until closure. Exact start and execution model unavailable.",
+    "No new native simulation, human approval or production acceptance."
   ],
   "client": {
-    "name": "unspecified",
+    "name": "Codex",
     "version": null,
-    "thread_id": null
+    "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540"
   },
   "git": {
     "start_commit": "2caa6eb2d72006cb8516f3371481ea647458adb5",
     "branch": "codex/hcal-gradual",
     "initial_changes": [],
-    "result_commits": [],
-    "changed_files": []
+    "result_commits": [
+      "80b621dc7e47440a0fa28bfcabd76df250e9d27f"
+    ],
+    "changed_files": [
+      "README.md",
+      "detector/config/combined-calorimeter-adr013.json",
+      "detector/config/combined-calorimeter-baseline.json",
+      "docs/decisions/ADR-013-combined-calorimeter-baseline.md",
+      "docs/decisions/ADR-014-hcal-barrel-bends.md",
+      "docs/decisions/README.md",
+      "docs/design/DES-046-hcal-sector-edge-coverage.md",
+      "docs/design/inputs/DES-046-gradual-barrel.md",
+      "docs/layouts/LAYOUT-002-ADR014.json",
+      "docs/layouts/LAYOUT-002-tracker-3t-lar.md",
+      "docs/layouts/README.md",
+      "docs/layouts/figures/LAYOUT-002-ADR014-rz.pdf",
+      "docs/layouts/figures/LAYOUT-002-ADR014-rz.png",
+      "docs/layouts/figures/LAYOUT-002-ADR014-rz.svg",
+      "docs/signoff/DES-046-signoff.md",
+      "docs/software-inventory.md",
+      "docs/validation/hcal-gradual/README.md",
+      "docs/validation/hcal-gradual/reproduce.md",
+      "docs/validation/hcal-interface/README.md",
+      "docs/validation/hcal-interface/reproduce.md",
+      "interactions/pr-0173.json",
+      "interactions/pr-0173/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a288be-1cd8-7eb1-aeb0-fc65d936a4f6.json",
+      "interactions/pr-0173/turns/01a27f3c-2ee5-7f31-908e-8824829a2c6b--01a288de-ff17-7c53-85b4-8483e7fa8cdb.json",
+      "logs/design/SESSION-2026-12-18-gradual-hcal.json",
+      "logs/design/SESSION-2026-12-18-gradual-hcal.md",
+      "logs/design/SESSION-2026-12-18-hcal-bend-selection.json",
+      "logs/design/SESSION-2026-12-18-hcal-bend-selection.md",
+      "logs/usage/USAGE-2026-12-18-gradual-hcal-close.json",
+      "logs/usage/USAGE-2026-12-18-hcal-bend-selection.json",
+      "project/tracking.json",
+      "software/inventory.json",
+      "tools/calorimeter_baselines/README.md",
+      "tools/hcal_gradual/build.py",
+      "tools/hcal_gradual/full_rz.py",
+      "tools/hcal_gradual/keys.py",
+      "tools/hcal_gradual/profile_hcal.py",
+      "tools/hcal_gradual/test_gradual.py",
+      "tools/hcal_interface/test_interface.py"
+    ]
   },
   "work": {
     "milestone": "M0",
-    "components": [],
+    "components": [
+      "HCAL",
+      "ECAL",
+      "FCAL",
+      "detector layouts"
+    ],
     "related_ids": [
+      "TASK-HCAL-GRADUAL",
+      "DES-046",
+      "ADR-014",
       "PR173"
     ]
   },
   "narrative": "logs/design/SESSION-2026-12-18-hcal-bend-selection.md",
-  "activities": [],
-  "usage": [],
-  "checks": []
+  "activities": [
+    {
+      "kind": "skill",
+      "name": "nodd-coordinate / nodd-design-evidence / nodd-review-validation / pdf",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired journal, BEND-REVIEW and public interaction record."
+    },
+    {
+      "kind": "tool",
+      "name": "Git, Python, librsvg, Poppler, collaboration, Codex visible messages, usage recovery and GitHub CLI",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired journal, BEND-REVIEW and public interaction record."
+    }
+  ],
+  "usage": [
+    {
+      "client_thread_id": "01a27f3c-2ee5-7f31-908e-8824829a2c6b",
+      "turn_id": "01a288de-ff17-7c53-85b4-8483e7fa8cdb",
+      "model": null,
+      "source": "Codex closed-turn counters recovered 2026-12-18T11:18:10.124568+00:00 in logs/usage/USAGE-2026-12-18-hcal-bend-selection.json. Verified against app turn and role evidence.",
+      "limitations": [
+        "The usage capture does not establish the execution model."
+      ],
+      "input_tokens": 877892,
+      "cached_input_tokens": 855418,
+      "output_tokens": 1604,
+      "reasoning_output_tokens": 79,
+      "total_tokens": 879496
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 -B tools/hcal_gradual/build.py && python3 -B tools/hcal_gradual/keys.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Default retain export reproduced four hashes and preserved all original addresses and poses."
+    },
+    {
+      "command": "python3 -B tools/hcal_gradual/full_rz.py --capture, rsvg-convert and pdftoppm",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Inspected the signed diagram and enlarged bends in SVG and rendered PDF previews."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/<suite> for hcal_gradual, hcal_interface, stepped_hcal, combined_calo, calorimeter_baselines, hcal_response",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "8 + 8 + 8 + 6 + 8 + 26 tests passed."
+    },
+    {
+      "command": "python3 -B tools/software_inventory/inventory.py check",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Inventory and documentation agree."
+    },
+    {
+      "command": "python3 -B tools/session_logging/session_log.py import-usage with --dry-run, then apply",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Recovered the prior closed comparison coordinator and the separate PubDoc review exactly once."
+    }
+  ]
 }

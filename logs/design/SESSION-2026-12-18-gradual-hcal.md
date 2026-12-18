@@ -45,15 +45,17 @@ adoption. The limiting inner margin is only 0.59 mm above the trial allowance.
 
 [Closed specialist turns](../usage/USAGE-2026-12-18-gradual-hcal.json)
 contribute 1,950,699 input tokens (1,857,342 cached) and 14,311 output
-tokens (6,965 reasoning), totalling 1,965,010. The live coordinator turn
-is excluded. [The previous shared coordination turn](../usage/USAGE-2026-12-18-hcal-baseline-close.json)
+tokens (6,965 reasoning), totalling 1,965,010. At initial publication the coordinator turn was still active.
+The [closed coordinator turn](../usage/USAGE-2026-12-18-gradual-hcal-close.json)
+adds 15,599,708 input and 27,497 output tokens, giving 17,592,215
+across all three turns for this comparison. [The previous shared coordination turn](../usage/USAGE-2026-12-18-hcal-baseline-close.json)
 closed with 10,323,532 input and 20,713 output tokens. Its 10,344,245
 tokens are counted once in the #172 baseline journal and referenced from
 #171. The two approvals are public PR reviews. Neither grants engineering
 approval. Refreshed snapshots, matched visible messages and synchronized
 the three ledgers.
 
-[Draft PR #173](https://github.com/asalzburger/nodd/pull/173) was published from a separate clean worktree with the authenticated CLI and labelled enhancement, campaign:calorimeters and scope:baseline-design. The captured head precedes the journal commit. The active coordinator counter is unavailable until turn closure.
+[Draft PR #173](https://github.com/asalzburger/nodd/pull/173) was published from a separate clean worktree with the authenticated CLI and labelled enhancement, campaign:calorimeters and scope:baseline-design. The captured head precedes the journal commit. The follow-up selection is accounted for separately.
 
 ### GRADE-BENDS assignment
 
