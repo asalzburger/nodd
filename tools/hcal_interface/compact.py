@@ -86,7 +86,7 @@ def area(points):
     return abs(sum(x*v-y*u for (x,y),(u,v) in zip(points,points[1:]+points[:1])))/2
 
 
-def endcaps(det, config, profile):
+def endcaps(det, config, profile, *, layer_ids=None, carrier_offsets=None):
     helper = model.endcap_helpers()
     root = det.find("template[@name='EndcapRoot']")
     counts, inventory = Counter(), []
@@ -94,8 +94,9 @@ def endcaps(det, config, profile):
     for i, (u, a) in enumerate(zip(profile["plates_u_mm"], profile["apothems_mm"], strict=True)):
         c = deepcopy(config)
         c["endcap"]["outer_apothem_mm"] = a
-        layer = 60+i
-        phase = c["endcap"]["phases_deg"][i]
+        layer = 60+i if layer_ids is None else layer_ids[i]
+        offset = 0 if carrier_offsets is None else carrier_offsets[i]
+        phase = c["endcap"]["phases_deg"][i % len(c["endcap"]["phases_deg"])]
         carriers = model.endcap_pattern(c)["carriers"]
         counts[0] += 2*len(carriers)
         inventory.append(dict(layer=layer, front_mm=u, outer_mm=a, phase_deg=phase,
@@ -126,7 +127,7 @@ def endcaps(det, config, profile):
                 x,y = helper.rotate_xy(ca["center_xy_mm"],phase)
                 y *= sign
                 s = helper.sector_of(x,y,16)
-                cid = by_sector[s]
+                cid = offset + by_sector[s]
                 model.encode(14,side,s,layer,cid)
                 ex.place(slab,"EndcapCarrier",[x,y,sign*14.5],helper.frame_for(phase,side),
                          sector=s,carrier=cid)
