@@ -1,20 +1,24 @@
 # Detector layouts and selected calorimeter baseline
 
-## Combined calorimeter working baseline · 2026-12-18
+## Full detector R–Z · 2026-12-18
 
-[ADR-013](../decisions/ADR-013-combined-calorimeter-baseline.md) selects
-the [#171 HCAL Barrel](https://github.com/asalzburger/nodd/pull/171) with
-the [#172 Barrel/Endcap interface](https://github.com/asalzburger/nodd/pull/172)
-on E/600 F1. The six-collection DD4hep compact combines ECAL, HCAL and
-FCAL. The tracker plus ECAL command retains its older 1 m control.
-Engineering sign-off and matched showers on the new faces remain open.
+[ADR-014](../decisions/ADR-014-hcal-barrel-bends.md) selects the HCAL
+Barrel following the inner and outer service bends. The 2200 mm change
+beside the straight cable run preserves existing rows. The paired Endcap,
+E/600 warm gap and service exit, and F1 collar and core are unchanged.
 
-[![Selected HCAL Barrel and Endcap with E/600 F1](../validation/hcal-interface/layout.png)](../validation/hcal-interface/layout.svg)
+[![Signed R–Z with both HCAL Barrel bends](figures/LAYOUT-002-ADR014-rz.png)](figures/LAYOUT-002-ADR014-rz.svg)
 
-[Named selection](../../detector/config/combined-calorimeter-baseline.json) ·
-[Geometry inputs and receipts](../validation/hcal-interface/results.json) ·
-[R–Z SVG](../validation/hcal-interface/layout.svg) · [PNG](../validation/hcal-interface/layout.png) ·
-[Validation](../validation/hcal-interface/README.md) · [Reproduce](../validation/hcal-interface/reproduce.md)
+[SVG](figures/LAYOUT-002-ADR014-rz.svg) · [PNG](figures/LAYOUT-002-ADR014-rz.png) ·
+[PDF](figures/LAYOUT-002-ADR014-rz.pdf) · [Drawing input](LAYOUT-002-ADR014.json) ·
+[Selected compact](../../detector/config/combined-calorimeter-baseline.json) ·
+[Native checks](../validation/hcal-gradual/README.md) · [Reproduce](../validation/hcal-gradual/reproduce.md)
+
+The drawing combines DES043 sensitive bounds, beam pipe and conditional
+3 T solenoid with the six-collection calorimeter prototype. The insets
+show the nominal service route at |z| = 5825 mm for the exit turn.
+The separate tracker plus ECAL export retains its 1 m control. Full
+integration, engineering sign-off and matched showers remain open.
 
 The user selected the **restored LAr design as the EM working baseline on
 2026-11-18**. [Selection, dimensions and limits](../design/inputs/ECAL-baseline-selection-2026-11-18.md).

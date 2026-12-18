@@ -1,17 +1,49 @@
 # Reproduce the HCAL Barrel grades
 
-At `8b217d9b79cbbb8256718abc890a1a1fd3805ac6` the baseline tree
-matches [the selected geometry](../hcal-interface/reproduce.md).
-Start from that recipe through the selected compact and scan. Reuse the
-same DD4hep libraries, F1 forward inputs and baseline files. Use separate
-processes for the DD4hep singleton. The recorded run used DD4hep 1.38,
-ROOT 6.40.04 and the same Python plotting environment as the parent.
-No Geant4 dataset is read.
+Build the [ADR-013 parent](../hcal-interface/reproduce.md) through its
+selected compact and scan. Start from the repository root and retain the
+parent under `build/paired/F1`. The [ADR-014 selector](../../../detector/config/combined-calorimeter-baseline.json)
+defaults to `retain`. The exporter checks the parent hashes, then verifies
+the detector, materials, change ledger and endpoint probes against the
+selected receipts. Use separate processes for the DD4hep singleton.
+The original run used DD4hep 1.38 and ROOT 6.40.04.
 
 ```sh
 set -e
 python3 -B tools/hcal_gradual/build.py
 python3 -B tools/hcal_gradual/keys.py
+for stage in inspect scan overlaps nearby
+do
+  software/env/run.sh python3 -B tools/hcal_gradual/check.py retain "$stage"
+done
+```
+
+## Full R–Z view
+
+The named input uses the DES043 sensitive bounds, beam pipe, conditional
+solenoid and restored LAr sampling from the earlier composite. The combined
+receipts provide E/600 and F1, the paired Endcap and the 71 selected
+Barrel layers. The sector model supplies the nominal barrel service path.
+The line through the ECAL is a routing envelope. It does not model
+connectors, every service or the physical occupancy of an azimuthal sector.
+The tracker and magnet are context outside the six-collection compact.
+
+```sh
+python3 -B tools/hcal_gradual/full_rz.py --capture
+# Omit --capture to replay only the named input. Use librsvg for PNG and PDF.
+fig=docs/layouts/figures/LAYOUT-002-ADR014-rz
+rsvg-convert -w 2750 "$fig.svg" -o "$fig.png"
+rsvg-convert -f pdf "$fig.svg" -o "$fig.pdf"
+```
+
+## Optional historical comparison
+
+Reproduce both cases only for the comparative plots and receipts.
+
+```sh
+set -e
+python3 -B tools/hcal_gradual/build.py --both
+python3 -B tools/hcal_gradual/keys.py --both
 for case in retain gradual
 do
   for stage in inspect scan overlaps nearby

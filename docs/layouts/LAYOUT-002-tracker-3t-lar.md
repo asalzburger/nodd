@@ -1,20 +1,24 @@
 # LAYOUT-002 — Restored LAr and combined calorimeter working baseline
 
-## Combined calorimeter working baseline · 2026-12-18
+## Full detector R–Z · 2026-12-18
 
-[ADR-013](../decisions/ADR-013-combined-calorimeter-baseline.md) selects
-the [#171 HCAL Barrel](https://github.com/asalzburger/nodd/pull/171) with
-the [#172 Barrel/Endcap interface](https://github.com/asalzburger/nodd/pull/172)
-on E/600 F1. The six-collection DD4hep compact combines ECAL, HCAL and
-FCAL. The tracker plus ECAL command retains its older 1 m control.
-Engineering sign-off and matched showers on the new faces remain open.
+[ADR-014](../decisions/ADR-014-hcal-barrel-bends.md) selects the HCAL
+Barrel following the inner and outer service bends. The 2200 mm change
+beside the straight cable run preserves existing rows. The paired Endcap,
+E/600 warm gap and service exit, and F1 collar and core are unchanged.
 
-[![Selected HCAL Barrel and Endcap with E/600 F1](../validation/hcal-interface/layout.png)](../validation/hcal-interface/layout.svg)
+[![Signed R–Z with both HCAL Barrel bends](figures/LAYOUT-002-ADR014-rz.png)](figures/LAYOUT-002-ADR014-rz.svg)
 
-[Named selection](../../detector/config/combined-calorimeter-baseline.json) ·
-[Geometry inputs and receipts](../validation/hcal-interface/results.json) ·
-[R–Z SVG](../validation/hcal-interface/layout.svg) · [PNG](../validation/hcal-interface/layout.png) ·
-[Validation](../validation/hcal-interface/README.md) · [Reproduce](../validation/hcal-interface/reproduce.md)
+[SVG](figures/LAYOUT-002-ADR014-rz.svg) · [PNG](figures/LAYOUT-002-ADR014-rz.png) ·
+[PDF](figures/LAYOUT-002-ADR014-rz.pdf) · [Drawing input](LAYOUT-002-ADR014.json) ·
+[Selected compact](../../detector/config/combined-calorimeter-baseline.json) ·
+[Native checks](../validation/hcal-gradual/README.md) · [Reproduce](../validation/hcal-gradual/reproduce.md)
+
+The drawing combines DES043 sensitive bounds, beam pipe and conditional
+3 T solenoid with the six-collection calorimeter prototype. The insets
+show the nominal service route at |z| = 5825 mm for the exit turn.
+The separate tracker plus ECAL export retains its 1 m control. Full
+integration, engineering sign-off and matched showers remain open.
 
 ### Component selections
 
@@ -29,7 +33,7 @@ tracker/solenoid reservation and keeps 1.8 mm Pb and ALLEGRO-style inclination.
 | LAr barrel | 1248 periods, 50.18°, sampling R1772.8–2350 mm; warm R1700–2641.7 mm, half-length4100 mm | Actual restored geometry and local services |
 | LAr endcaps | 650 mm sampling, three turbine wheels, warm R301–2949 mm, abs(z)=4500–5660 mm | Merged PR151 variant: 400 mm warm barrel/endcap gap; local services retained |
 | Solenoid | Conditional3T, 1640 mm outer assembly reservation +60 mm interface | Envelope context; not built in tracker+ECAL compact |
-| HCAL Barrel | 20.3 mm central radial clearance, outer 52 layers to 6000 mm | 340 mm outer opening, 600 mm at the service bend |
+| HCAL Barrel | 20.3 mm central radial clearance, outer 52 layers to 6000 mm | 3140–3540 mm and 5740–6000 mm around the bends, 340 mm outer opening |
 | HCAL Endcap | Four periods from 6168 mm, full stack at 6340–8930 mm | Physical layer order 60–63 then 0–59 |
 | FCAL | F1 full collar and core | Shared forward interfaces and seam response remain under review |
 

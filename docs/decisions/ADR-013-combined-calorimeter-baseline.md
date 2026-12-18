@@ -5,7 +5,9 @@
 - Human owner and formal technical review: pending
 - Prepared with Codex in [#172](https://github.com/asalzburger/nodd/pull/172)
 - Parent: [ADR-012](ADR-012-e600-f1-calorimeters.md). Retain E/600 and F1. Replace its HCAL profile for new combined studies.
-- [Machine-readable selection](../../detector/config/combined-calorimeter-baseline.json) · [Reproduce](../validation/hcal-interface/reproduce.md)
+- [Machine-readable selection](../../detector/config/combined-calorimeter-adr013.json) · [Reproduce](../validation/hcal-interface/reproduce.md)
+
+> Historical control. [ADR-014](ADR-014-hcal-barrel-bends.md) replaces the Barrel lengths for new studies.
 
 ## Decision
 

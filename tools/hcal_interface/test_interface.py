@@ -15,8 +15,8 @@ CASES = [REPORT["selected"], REPORT["tight"]]
 
 
 class Interface(unittest.TestCase):
-    def test_working_baseline(self):
-        selection = json.loads((ROOT/"detector/config/combined-calorimeter-baseline.json").read_text())
+    def test_adr013_control(self):
+        selection = json.loads((ROOT/"detector/config/combined-calorimeter-adr013.json").read_text())
         self.assertEqual((selection["configuration"], selection["forward"], selection["case"]),
                          ("E/600", "F1", "selected"))
         self.assertEqual(selection["arguments"], [])

@@ -1,4 +1,5 @@
 """Sector-face half-lengths and analytic bounds, in mm."""
+import argparse
 import json
 import math
 from pathlib import Path
@@ -16,6 +17,16 @@ SPLICE = 2947-330*153.75/400
 
 def read(path):
     return json.loads(path.read_text())
+
+
+SELECTION = read(ROOT/"detector/config/combined-calorimeter-baseline.json")
+
+
+def selected_cases(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--both", action="store_true", help="also reproduce the rejected comparison")
+    args = parser.parse_args(argv)
+    return CASES if args.both else (SELECTION["case"],)
 
 
 def bound(r):

@@ -1,12 +1,12 @@
 # HCAL Barrel and Endcap around the E/600 service turn
 
-**[Selected combined calorimeter working baseline](../../decisions/ADR-013-combined-calorimeter-baseline.md) · DD4hep PROTOTYPE · 18 December 2026**
+**[ADR-013 parent geometry](../../decisions/ADR-013-combined-calorimeter-baseline.md) · DD4hep PROTOTYPE · 18 December 2026**
 
 [Design choices](../../design/inputs/DES-046-paired-faces.md) ·
 [Reproduction](reproduce.md) · [Native evidence](results.json) ·
 [Parent geometry](../stepped-hcal/README.md)
 
-**The working baseline extends 52 barrel layers and adds four endcap periods.**
+**[ADR-014](../../decisions/ADR-014-hcal-barrel-bends.md) now refines both Barrel bends. The parent extends 52 barrel layers and adds four endcap periods.**
 The outer opening shrinks from 600 to **340 mm**. At small radius the
 endcap starts **172 mm earlier**. This pair preserves the 20.3 mm central
 ECAL–HCAL clearance, E/600 ECAL, F1 forward systems and 30 mm of turn

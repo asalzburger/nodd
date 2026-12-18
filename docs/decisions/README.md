@@ -33,4 +33,5 @@ Preserve historical decisions and evidence. A replacement ADR must link the prio
 | [ADR-010](ADR-010-common-forward-calorimeter.md) | Common forward calorimeter | DRAFT | TBD |
 | [ADR-011](ADR-011-prototype-ecal-forward-aperture.md) | Restored ECAL aperture/carriers (historical branch alias ADR008) | DRAFT | TBD |
 | [ADR-012](ADR-012-e600-f1-calorimeters.md) | E/600 with F1 for the combined calorimeter prototype | DRAFT / PROTOTYPE | TBD |
-| [ADR-013](ADR-013-combined-calorimeter-baseline.md) | Combined calorimeter working baseline with the stepped HCAL Barrel and Endcap | DRAFT / PROTOTYPE | TBD |
+| [ADR-013](ADR-013-combined-calorimeter-baseline.md) | Parent HCAL Barrel and Endcap interface, refined by ADR-014 | DRAFT / PROTOTYPE | TBD |
+| [ADR-014](ADR-014-hcal-barrel-bends.md) | Working baseline with local HCAL Barrel steps at both cable bends | DRAFT / PROTOTYPE | TBD |

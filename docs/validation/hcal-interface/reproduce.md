@@ -1,6 +1,6 @@
 # Reproduce the shared HCAL interface study
 
-The [combined baseline record](../../../detector/config/combined-calorimeter-baseline.json)
+The [ADR-013 parent record](../../../detector/config/combined-calorimeter-adr013.json)
 selects the default export. Verify the detector, materials and source
 hashes against this record. Use `--tight` only for the comparison.
 

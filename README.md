@@ -53,17 +53,18 @@ including the HCAL update and permission to use lighter shades for substructure.
 
 [ECAL reviewer overview](docs/layouts/review/ecal-layout-review.md) retains the historical comparison and bounded transition review; current candidate pages carry later tracker and FCAL changes.
 
-**[Combined calorimeter working baseline](docs/decisions/ADR-013-combined-calorimeter-baseline.md)**
-selected on 2026-12-18. LAYOUT-002 combines restored LAr ECAL at a 400 mm
-warm gap, the stepped HCAL Barrel and Endcap, and the F1 collar and core.
-The central ECAL–HCAL clearance is 20.3 mm. The HCAL opening narrows from
-600 mm around the service turn to 340 mm at large radius.
+**[Combined calorimeter working baseline](docs/decisions/ADR-014-hcal-barrel-bends.md)**
+selected on 2026-12-18. LAYOUT-002 combines restored LAr ECAL at a
+400 mm warm gap, the HCAL Barrel following both cable bends, the stepped
+HCAL Endcap and F1 collar and core. The central ECAL–HCAL clearance is
+20.3 mm. The outer HCAL opening is 340 mm. The drawing includes DES043
+tracker bounds and the conditional 3 T solenoid for context.
 
-[![Combined calorimeter baseline and service opening](docs/validation/hcal-interface/layout.png)](docs/validation/hcal-interface/layout.svg)
+[![Detector R–Z with inner and outer bends](docs/layouts/figures/LAYOUT-002-ADR014-rz.png)](docs/layouts/figures/LAYOUT-002-ADR014-rz.svg)
 
 **[Open the layout main page](docs/layouts/README.md)** ·
-[Reproduce the baseline](docs/validation/hcal-interface/reproduce.md) ·
-[Material maps](docs/validation/hcal-interface/paths.svg)
+[Reproduce the baseline](docs/validation/hcal-gradual/reproduce.md) ·
+[Material and active path comparison](docs/validation/hcal-gradual/paths.svg)
 
 The [tracker plus ECAL export](tools/calorimeter_baselines/README.md)
 retains its restored LAr configuration and Si–W comparison. Full-detector

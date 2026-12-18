@@ -4,7 +4,7 @@ import math
 import sys
 import xml.etree.ElementTree as ET
 
-from profile_hcal import ROOT, CASES, WORK, BASE, read
+from profile_hcal import ROOT, WORK, BASE, read, selected_cases
 sys.path.insert(0, str(ROOT/"tools/hcal_response"))
 from model import sha
 
@@ -40,9 +40,9 @@ def inventory(doc, system):
     return poses,units
 
 
-def audit():
+def audit(cases):
     old = ET.parse(BASE/"detector.xml")
-    for case in CASES:
+    for case in cases:
         folder = WORK/case/"F1"
         new = ET.parse(folder/"detector.xml")
         changes = read(folder/"changes.json")
@@ -70,4 +70,4 @@ def audit():
 
 
 if __name__=="__main__":
-    audit()
+    audit(selected_cases())

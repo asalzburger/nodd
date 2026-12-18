@@ -7,7 +7,7 @@ straight service run between the bends still needs a **2200 mm change
 of half-length** at apothem 3130. Removing that change entirely by
 shortening the first long layers costs substantial active sampling.
 
-**DRAFT / isolated DD4hep comparison · 2026-12-18** ·
+**DRAFT / DD4hep working prototype · 2026-12-18** ·
 [Design choices](../../design/inputs/DES-046-gradual-barrel.md) ·
 [Layer table and native receipts](results.json) · [Reproduce](reproduce.md)
 
@@ -17,10 +17,11 @@ shortening the first long layers costs substantial active sampling.
 
 ## Two ways to lengthen the layers
 
-**NODD DESIGN CHOICE.** Prefer the top panels for further design.
-The bottom panel tests the cost of spreading the entire transition
-over consecutive layers. Both leave the selected [ADR-013](../../decisions/ADR-013-combined-calorimeter-baseline.md)
-geometry available as the default. Both keep the 20.3 mm central
+**NODD DESIGN CHOICE.** [ADR-014](../../decisions/ADR-014-hcal-barrel-bends.md)
+selects the top panels for the [full detector layout](../../layouts/LAYOUT-002-tracker-3t-lar.md).
+The lower panel records the rejected fully gradual comparison. Both use
+[ADR-013](../../decisions/ADR-013-combined-calorimeter-baseline.md) as a
+control. Both keep the 20.3 mm central
 ECAL–HCAL clearance, F1 collar, two endcaps and outer envelope fixed.
 
 All dimensions are mm. Read the following lists from low to high
@@ -93,7 +94,7 @@ connections between layers, headers, flanges, tolerances and
 at 1.26. Keeping existing rows avoids losses on the sampled regular
 grid. The added absorber around 0.96 has little corresponding active
 gain. Recheck sampling weights, leakage and shower response before
-adopting a grade. The [earlier shower pilot](../combined-showers/README.md)
+physics qualification. The [earlier shower pilot](../combined-showers/README.md)
 used different geometry.
 
 **Navigation limitation.** The ECAL is unchanged. Its integrated sampling

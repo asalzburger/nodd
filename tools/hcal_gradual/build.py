@@ -1,4 +1,4 @@
-"""Isolated DD4hep barrel variants using the existing radial-band builder."""
+"""Selected DD4hep Barrel and optional comparison using the existing radial-band builder."""
 from collections import Counter
 import copy
 import itertools
@@ -8,7 +8,7 @@ import shutil
 import sys
 import xml.etree.ElementTree as ET
 
-from profile_hcal import BASE, CASES, ROOT, WORK, profile, read
+from profile_hcal import BASE, ROOT, SELECTION, WORK, profile, read, selected_cases
 
 sys.path.insert(0,str(ROOT/"tools/hcal_response"))
 import export as ex
@@ -118,7 +118,7 @@ def barrel(det, system, lengths):
 
 
 def build(case):
-    baseline = read(ROOT/"detector/config/combined-calorimeter-baseline.json")
+    baseline = read(ROOT/"detector/config/combined-calorimeter-adr013.json")
     manifest = read(BASE/"manifest.json")
     for name,digest in baseline["sha256"].items():
         if model.sha(BASE/name)!=digest:
@@ -138,11 +138,15 @@ def build(case):
     (out/"points.json").write_text(json.dumps(points))
     for name in ("detector.xml","materials.xml","changes.json","points.json"):
         manifest["sha256"][str((out/name).relative_to(ROOT))] = model.sha(out/name)
+    if case == SELECTION["case"]:
+        for name, digest in SELECTION["sha256"].items():
+            if model.sha(out/name) != digest:
+                raise ValueError(f"Selected compact mismatch in {name}")
     manifest["interfaces"]["gradual_half_lengths_mm"] = profile(case)
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     print(case,len(points),[(r["channels"],r["delta_kg"]) for r in report.values()])
 
 
 if __name__=="__main__":
-    for case in CASES:
+    for case in selected_cases():
         build(case)

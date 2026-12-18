@@ -1,10 +1,13 @@
 # HCAL Barrel lengths along the service bends
 
-**DRAFT / isolated PROTOTYPE · 2026-12-18**
+**DRAFT / working PROTOTYPE · 2026-12-18**
 
 The user asked to lengthen successive radial layers gradually around both
 bends. Preserve [ADR-013](../../decisions/ADR-013-combined-calorimeter-baseline.md)
-as the working baseline and control. Human technical review is open.
+as the comparison control. On 2026-12-18 the user selected the first
+profile, following only the inner and outer bends, as the new working
+baseline in [ADR-014](../../decisions/ADR-014-hcal-barrel-bends.md).
+The fully gradual case is rejected. Human technical review is open.
 
 **FACT about the model.** At `8b217d9b79cbbb8256718abc890a1a1fd3805ac6`
 the [service paths](../../../tools/hcal_response/sector_model.py) have

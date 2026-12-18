@@ -9,6 +9,40 @@ DATA = read(OUT/"results.json")
 
 
 class Grade(unittest.TestCase):
+    def test_working_selection(self):
+        from profile_hcal import SELECTION, WORK, selected_cases
+
+        self.assertEqual(selected_cases([]), ("retain",))
+        self.assertEqual(selected_cases(["--both"]), CASES)
+        self.assertEqual((SELECTION["configuration"], SELECTION["forward"]), ("E/600", "F1"))
+        self.assertEqual(SELECTION["arguments"], [])
+        self.assertEqual(SELECTION["exporter"], "tools/hcal_gradual/build.py")
+        self.assertEqual(ROOT/SELECTION["output"], WORK/"retain/F1")
+        self.assertEqual(ROOT/SELECTION["evidence"], OUT/"results.json")
+        self.assertTrue((ROOT/SELECTION["decision"]).is_file())
+        self.assertEqual(SELECTION["sha256"]["detector.xml"], DATA["retain"]["keys"]["sha256"])
+        parent = read(ROOT/SELECTION["parent"])
+        self.assertEqual(parent["sha256"]["materials.xml"], SELECTION["sha256"]["materials.xml"])
+        self.assertEqual(parent["case"], "selected")
+
+    def test_signed_layout(self):
+        from full_rz import INPUT, SVG, capture, render
+
+        d = read(INPUT)
+        self.assertEqual(d, capture())
+        self.assertEqual(sum(g["count"] for g in d["tracker"]), 46682)
+        self.assertEqual([h for r,h in d["barrel_r_h_mm"]], profile("retain")[16]+profile("retain")[13])
+        self.assertEqual(d["plates_u_r_mm"], [[6168,3010],[6211,3050],[6254,3100],[6297,3180]])
+        self.assertEqual(d["route_mm"][-1], [6225,5950])
+        self.assertEqual(SVG.read_text(), render(d))
+        doc = ET.parse(SVG)
+        self.assertIsNone(doc.find(".//{*}image"))
+        self.assertEqual(len(doc.findall(".//{*}clipPath")), 3)
+        self.assertEqual(len(doc.findall(".//{*}g[@clip-path='url(#overview)']/{*}polyline")), 6)
+        for extension, signature in ((".png", b"\x89PNG"), (".pdf", b"%PDF")):
+            self.assertTrue(SVG.with_suffix(extension).read_bytes().startswith(signature))
+
+
     def test_limits(self):
         self.assertEqual(len(SHORT),11)
         self.assertEqual(len(LONG),60)
