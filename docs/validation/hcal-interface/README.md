@@ -17,6 +17,8 @@ position range after the access allowance. It adds **271.67 t** and
 
 [Layout SVG](layout.svg) · [PNG](layout.png)
 
+[Follow-up comparison of gradual HCAL Barrel lengths](../hcal-gradual/README.md)
+
 ## How the faces fit
 
 **FACT about this implementation.** Write u = |z|. All dimensions

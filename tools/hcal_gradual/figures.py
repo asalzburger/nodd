@@ -85,7 +85,7 @@ def drawing():
             label(ax,5890,3510,"6000","white",weight="bold")
             label(ax,6405,3340,"HCAL\nEndcap","white",rotation=90,weight="bold")
             label(ax,5510,2870,"ECAL endcap",weight="bold")
-            label(ax,6000,3190,"400 mm\nbend",TEAL,weight="bold")
+            label(ax,5990,3198,"400 mm\nbend",TEAL,weight="bold",fontsize=9,bbox=dict(fc="white",ec="none",pad=.5))
             ax.set_xticks([5400,5600,5740,6000,6168,6340])
     ax=fig.add_axes([.072,.108,.875,.315])
     view(ax,"gradual",(2780,6610,2480,3510))
