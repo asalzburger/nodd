@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "session_id": "SESSION-2026-12-18-hcal-barrel-exit",
+  "title": "HCAL Barrel naming and diagonal exit screen",
+  "recorded_at": "2026-12-18T08:45:32Z",
+  "started_at": null,
+  "ended_at": "2026-12-18T08:50:32Z",
+  "status": "closed",
+  "collection": "contemporaneous",
+  "completeness": "partial",
+  "limitations": [
+    "Active coordinator turn is excluded. Actual start time and model unavailable.",
+    "Analytic service study, no new native geometry or shower qualification."
+  ],
+  "client": {
+    "name": "Codex",
+    "version": null,
+    "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540"
+  },
+  "git": {
+    "start_commit": "b67e671f43955a8def534eb5c2ce3599046a655c",
+    "branch": "codex/stepped-hcal",
+    "initial_changes": [],
+    "result_commits": [
+      "f223e5cd3375fc01ee57f9124cfa806dbc2ac451"
+    ],
+    "changed_files": [
+      "docs/design/DES-046-hcal-sector-edge-coverage.md",
+      "docs/design/inputs/DES-046-stepped-barrel.md",
+      "docs/software-inventory.md",
+      "docs/validation/combined-calo/README.md",
+      "docs/validation/stepped-hcal/README.md",
+      "docs/validation/stepped-hcal/exit.json",
+      "docs/validation/stepped-hcal/exit.md",
+      "docs/validation/stepped-hcal/exit.png",
+      "docs/validation/stepped-hcal/exit.svg",
+      "docs/validation/stepped-hcal/layout.png",
+      "docs/validation/stepped-hcal/layout.svg",
+      "docs/validation/stepped-hcal/paths.png",
+      "docs/validation/stepped-hcal/paths.svg",
+      "docs/validation/stepped-hcal/reproduce.md",
+      "interactions/pr-0171.json",
+      "interactions/pr-0171/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a28828-830d-70c3-8ac1-0f1c96513403.json",
+      "interactions/pr-0171/turns/01a27e72-91be-75c3-aa70-1a8005f862c5--01a28854-d47b-74f0-9710-b003f247d4b9.json",
+      "logs/design/SESSION-2026-12-18-hcal-barrel-exit.json",
+      "logs/design/SESSION-2026-12-18-hcal-barrel-exit.md",
+      "logs/design/SESSION-2026-12-18-stepped-hcal.json",
+      "logs/usage/USAGE-2026-12-18-hcal-barrel-exit.json",
+      "project/tracking.json",
+      "reference/manifest.yaml",
+      "software/inventory.json",
+      "tools/stepped_hcal/exit_screen.py",
+      "tools/stepped_hcal/figures.py",
+      "tools/stepped_hcal/results.py",
+      "tools/stepped_hcal/test_step.py"
+    ]
+  },
+  "work": {
+    "milestone": "M1",
+    "components": [
+      "ECAL",
+      "HCAL"
+    ],
+    "related_ids": [
+      "PR171",
+      "TASK-HCAL-STEP-B",
+      "DES-046",
+      "DES-032"
+    ]
+  },
+  "narrative": "logs/design/SESSION-2026-12-18-hcal-barrel-exit.md",
+  "activities": [
+    {
+      "kind": "skill",
+      "name": "nodd-coordinate / nodd-design-evidence / nodd-review-validation / pdf",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "See the paired journal."
+    },
+    {
+      "kind": "tool",
+      "name": "Web, command execution, image inspection, collaboration, Codex desktop, Git and gh",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "See the paired journal."
+    }
+  ],
+  "usage": [
+    {
+      "client_thread_id": "01a27e72-91be-75c3-aa70-1a8005f862c5",
+      "turn_id": "01a28854-d47b-74f0-9710-b003f247d4b9",
+      "model": null,
+      "source": "Codex closed-turn counters recovered 2026-12-18T08:49:02.254181+00:00 in logs/usage/USAGE-2026-12-18-hcal-barrel-exit.json. Matched to visible turn ID.",
+      "limitations": [
+        "The counter does not establish the execution model."
+      ],
+      "input_tokens": 1095329,
+      "cached_input_tokens": 1045054,
+      "output_tokens": 4777,
+      "reasoning_output_tokens": 2431,
+      "total_tokens": 1100106
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 -B tools/stepped_hcal/exit_screen.py",
+      "result": "Recorded 45 and 53 degree limits and three row options.",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/stepped_hcal/figures.py",
+      "result": "Rendered three SVG and PNG pairs. Original material receipt unchanged.",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/stepped_hcal",
+      "result": "8 passed.",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/combined_calo",
+      "result": "6 passed.",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -B tools/software_inventory/inventory.py check",
+      "result": "Software inventory valid.",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  ]
+}
