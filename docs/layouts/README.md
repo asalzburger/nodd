@@ -1,5 +1,15 @@
 # Detector layouts and selected calorimeter baseline
 
+## HCAL Barrel entry proposal · 2026-12-18
+
+[Move the ECAL service bend to 3660 mm](../validation/hcal-entry/README.md)
+and extend the inner HCAL Barrel by 560 mm per end. The proposal uses
+the compact Endcap and the passive tracker routes. ADR-014 remains selected.
+
+[Signed R–Z](../validation/hcal-entry/layout.svg) ·
+[Entry detail](../validation/hcal-entry/entry.svg) ·
+[Depth changes](../validation/hcal-entry/paths.svg)
+
 ## Full detector R–Z · 2026-12-18
 
 [ADR-014](../decisions/ADR-014-hcal-barrel-bends.md) selects the HCAL

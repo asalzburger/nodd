@@ -49,9 +49,12 @@ def barrel(det, system, lengths):
                 old += [-5720,5720]
             limit = (h-220-abs(phase))//260
             rows = [y for y in old if abs(y)<=260*limit]
-            for y in (-260*limit,260*limit):
-                if y not in rows:
-                    rows.append(y)
+            # Append complete pairs from the centre out. The first extra
+            # pair keeps its original indices when more pairs are added.
+            for j in range(1,limit+1):
+                for y in (-260*j,260*j):
+                    if y not in rows:
+                        rows.append(y)
             if set(rows)!=set(range(-limit*260,limit*260+1,260)):
                 raise ValueError("Non-contiguous rows")
             q["rows_mm"] = rows

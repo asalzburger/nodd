@@ -46,7 +46,7 @@ std::vector<double> ray(TGeoManager* g,double mm,TGeoMaterial* steel,
 """
 
 
-def paths(folder,R,dd4hep,detector,g,mm):
+def paths(folder,R,dd4hep,detector,g,mm,*,out=WORK.parent):
     if not R.gInterpreter.Declare(TRACE):
         raise RuntimeError("Trace compilation")
     steel = g.GetMaterial("Steel235")
@@ -66,8 +66,8 @@ def paths(folder,R,dd4hep,detector,g,mm):
             controls.append(dict(side=side,r_mm=r,steel_mm=row[0],lambda_steel=row[0]/length))
     print(controls,flush=True)
     name = "parent" if folder==BASE else "compact"
-    write(WORK.parent/(name+"-normal.json"),dict(lambda_mm=length,controls=controls))
-    with (WORK.parent/(name+".dat")).open("w") as f:
+    write(out/(name+"-normal.json"),dict(lambda_mm=length,controls=controls))
+    with (out/(name+".dat")).open("w") as f:
         for side in (-1,1):
             for eta in scan.GRID:
                 for phi in scan.PHI+scan.SPECIAL:
