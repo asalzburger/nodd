@@ -1,16 +1,74 @@
 # LAYOUT-002 — Restored LAr and combined calorimeter working baseline
 
-## HCAL Barrel entry proposal · 2026-12-18
+## Tracker and calorimeter prototype · 2026-12-18
 
-[Move the ECAL service bend to 3660 mm](../validation/hcal-entry/README.md)
-and extend the inner HCAL Barrel by 560 mm per end. The proposal uses
-the compact Endcap and the passive tracker routes. ADR-014 remains selected.
+The 400 mm warm ECAL opening carries tracker signals at |z| = 4300 mm.
+The ECAL Barrel route bends at 3660 mm and reaches R3039.5 at 4398.54 mm.
+The two routes share the exit in projection and use different azimuths.
+The outer HCAL opening is 316 mm. The central radial clearance stays 20.3 mm.
 
-[Signed R–Z](../validation/hcal-entry/layout.svg) ·
-[Entry detail](../validation/hcal-entry/entry.svg) ·
-[Depth changes](../validation/hcal-entry/paths.svg)
+[![Signed R–Z and enlargements of the two HCAL Barrel bends](figures/LAYOUT-002-prototype-rz.png)](figures/LAYOUT-002-prototype-rz.svg)
 
-## Full detector R–Z · 2026-12-18
+[R–Z SVG](figures/LAYOUT-002-prototype-rz.svg) · [PNG](figures/LAYOUT-002-prototype-rz.png) ·
+[PDF](figures/LAYOUT-002-prototype-rz.pdf) · [Drawing inputs](LAYOUT-002-prototype.json)
+
+[![Tracker patch panels and the separate service lanes on the axial run](figures/LAYOUT-002-prototype-xy.png)](figures/LAYOUT-002-prototype-xy.svg)
+
+[End views SVG](figures/LAYOUT-002-prototype-xy.svg) · [PNG](figures/LAYOUT-002-prototype-xy.png) ·
+[PDF](figures/LAYOUT-002-prototype-xy.pdf) · [Bend detail](../validation/hcal-entry/entry.svg) ·
+[Measured depth changes](../validation/hcal-entry/paths.svg)
+
+### What the drawings combine
+
+| Merged study | Contribution at each end |
+| --- | --- |
+| [#176](https://github.com/asalzburger/nodd/pull/176) · [Tracker signals](../validation/tracker-panels/README.md) | 14 panels at R850 and abs(z) = 3650 mm. Slots 0 and 8 remain available to ECAL utilities. |
+| [#177](https://github.com/asalzburger/nodd/pull/177) · [Compact Endcap](../validation/compact-hcal/README.md) | 12 stepped periods followed by 46 full periods. The rear moves inward by 626 mm. F1 coolant lines reach R5950. |
+| [#178](https://github.com/asalzburger/nodd/pull/178) · [Later entry](../validation/hcal-entry/README.md) | 11 short HCAL Barrel layers gain 560 mm each. The step to the longer layers is 1640 mm. |
+
+The end views use global azimuth on both sides. The panel faces and
+jacket sections use independent scales. In R–Z the teal band shows the
+100 mm ECAL jacket with 20 mm clearance on each side. The violet tracker
+line and blue F1 lines mark centrelines. The service curves include
+proposed connections inside the vessels. The ECAL cold connections
+still need engineering work.
+
+### Before joint Geant4 campaigns
+
+The [native receipt](../validation/hcal-entry/results.json) covers six
+calorimeter systems, including the two readout systems labelled HCAL
+Barrel here. A separate overlap check adds 392 passive tracker pieces
+and 1512 external ECAL jacket volumes filled with Air. Both checks found
+zero overlaps or extrusions at 0.001 mm. Those jacket volumes reserve
+space only. The [DES043 tracker](../validation/DES-043/integration/README.md)
+supplies the sensitive bounds shown here. The active tracker and
+conditional 3 T solenoid are absent from the overlap fixture.
+
+Before transport, assemble and check the intended sensitive systems in
+one world, verify readouts and decide how to model service material.
+The pixel trunk and neck reach 103% and 140% of capacity. The
+[wet launch](../validation/hcal-entry/ports.md) conflicts with boards
+and nitrogen connections. Record any exclusions alongside the campaign
+geometry. The straight-ray results alone cannot establish shower response.
+
+### Reproduce the views
+
+From the repository root, use standard Python and librsvg. The
+[generator](../../tools/hcal_entry/prototype.py) reads the committed
+receipts and service models. Use `--check` to verify the manifest and
+both SVGs without writing files.
+
+```sh
+python3 -B tools/hcal_entry/prototype.py
+for view in rz xy; do
+  f=docs/layouts/figures/LAYOUT-002-prototype-$view
+  rsvg-convert -w 2750 "$f.svg" -o "$f.png"
+  rsvg-convert -f pdf "$f.svg" -o "$f.pdf"
+done
+python3 -B tools/hcal_entry/prototype.py --check
+```
+
+## Selected control · ADR-014
 
 [ADR-014](../decisions/ADR-014-hcal-barrel-bends.md) selects the HCAL
 Barrel following the inner and outer service bends. The 2200 mm change
@@ -34,21 +92,21 @@ integration, engineering sign-off and matched showers remain open.
 explains the services omitted from this view, possible cable routes and
 the limits of stepped faces. These trials leave ADR-014 unchanged.
 
-### Component selections
+## Components in the merged prototype
 
 The user selected the restored LAr technology on 2026-11-18.
 The [selection record](../design/inputs/ECAL-baseline-selection-2026-11-18.md)
 identifies the restored PR148 model. Its updated barrel fits the retained
 tracker/solenoid reservation and keeps 1.8 mm Pb and ALLEGRO-style inclination.
 
-| Component | Current working selection | Scope |
+| Component | Prototype dimensions and inputs | Scope |
 | --- | --- | --- |
 | Tracker | Maintained DES043, 46,682 sensitive planes | Included in maintained tracker+ECAL export. [Passive signal panels and routes](../validation/tracker-panels/README.md) are a separate prototype through the same 400 mm opening. |
 | LAr barrel | 1248 periods, 50.18°, sampling R1772.8–2350 mm; warm R1700–2641.7 mm, half-length4100 mm | Actual restored geometry and local services |
 | LAr endcaps | 650 mm sampling, three turbine wheels, warm R301–2949 mm, abs(z)=4500–5660 mm | Merged PR151 variant: 400 mm warm barrel/endcap gap; local services retained |
 | Solenoid | Conditional3T, 1640 mm outer assembly reservation +60 mm interface | Envelope context; not built in tracker+ECAL compact |
-| HCAL Barrel | 20.3 mm central radial clearance, outer 52 layers to 6000 mm | 3140–3540 mm and 5740–6000 mm around the bends, 340 mm outer opening |
-| HCAL Endcap | Four periods from 6168 mm, full stack at 6340–8930 mm | Physical layer order 60–63 then 0–59 |
+| HCAL Barrel | 20.3 mm central radial clearance, 71 layers | Half-lengths of 3700–4100 and 5740–6000 mm around the bends, 316 mm outer opening |
+| HCAL Endcap | Twelve periods from 5800 mm, full stack at 6316–8304 mm | 140 mm from the ECAL rear to the first inner period |
 | FCAL | F1 full collar and core | Shared forward interfaces and seam response remain under review |
 
 ## November composite and tracker plus ECAL control

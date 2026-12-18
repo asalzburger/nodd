@@ -116,3 +116,7 @@ The paired JSON lists scientific commits and changed files. The PR evidence snap
 ## Closed counters for PRs 164–167 · 17 December 2026
 
 The [reconciliation](../usage/USAGE-2026-12-17-pr164-167-completion.json) supersedes earlier missing-counter statements. Verified 2 additional completed turn(s) for this session. The canonical session now contains **24,494,162 tokens**. Cached and reasoning subsets are already included.
+
+## Usage reconciliation on 2026-12-18
+
+The question about next steps led to the service-sector study. Added 1,289,579 observed tokens once to this journal. See the [prototype audit](../usage/USAGE-2026-12-18-joint-prototype-views.md) for scope and counters.

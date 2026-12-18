@@ -11,6 +11,9 @@ and the [compact HCAL Endcap](../compact-hcal/README.md) stay fixed.
 The prototype is opt-in. [ADR-014](../../decisions/ADR-014-hcal-barrel-bends.md)
 remains the selected configuration.
 
+The composite adds the tracker panel end view to this study. See the
+[merged tracker and calorimeter views](../../layouts/LAYOUT-002-tracker-3t-lar.md).
+
 [![Signed R–Z section of the two extended HCAL Barrel ends](layout.png)](layout.svg)
 
 [Full R–Z SVG](layout.svg) · [PNG](layout.png)

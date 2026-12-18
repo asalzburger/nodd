@@ -12,6 +12,9 @@ is **0.742 X₀** on the positive end. The inherited pixel trunk and neck
 still fail their capacity screen. Keep the maintained tracker and
 [ADR-014](../../decisions/ADR-014-hcal-barrel-bends.md) unchanged.
 
+This view predates the compact HCAL Endcap and later ECAL bend. See the
+[merged tracker and calorimeter views](../../layouts/LAYOUT-002-tracker-3t-lar.md).
+
 [![Signed R–Z layout, upstream connections and end view of the fourteen panels](layout.png)](layout.svg)
 
 [Layout SVG](layout.svg) · [PNG](layout.png)
