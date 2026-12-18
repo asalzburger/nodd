@@ -2,6 +2,8 @@
 
 **DRAFT / PROTOTYPE · 18 December 2026** · [Selected layout](README.md) · [SVG](exit.svg) · [PNG](exit.png) · [Numbers](exit.json)
 
+[Follow-up DD4hep study of both faces](../hcal-interface/README.md)
+
 **Keep the radial exit and test a shorter opening beyond the bend.**
 The ECAL service turn needs room at the inner edge. Farther out, a straight
 radial run needs less axial space. A single additional row at each end

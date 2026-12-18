@@ -1,5 +1,9 @@
 # Selected LAr EM baseline and Si–W comparison
 
+For the [combined ECAL, HCAL and FCAL working baseline](../../docs/decisions/ADR-014-hcal-barrel-bends.md),
+use the [six-collection export](../../docs/validation/hcal-gradual/reproduce.md).
+The commands below reproduce the separate tracker plus ECAL configuration.
+
 The [2026-11-18 human selection](../../docs/design/inputs/ECAL-baseline-selection-2026-11-18.md) makes restored LAr the EM working baseline while retaining the maintained DES043 tracker. The default and explicit LAYOUT-002 commands select the same restored variant; LAYOUT-001 remains a comparison:
 
 ```sh

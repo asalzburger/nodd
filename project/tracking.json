@@ -5389,6 +5389,126 @@
       "blocker": null,
       "disposition": "Prototype B screened at 20.3 mm nominal gap. Engineering approval and physics validation open.",
       "subsystem": "calorimetry and forward interfaces"
+    },
+    {
+      "id": "TASK-HCAL-PAIRED-FACES",
+      "title": "Calorimeter: Optimise both HCAL faces around the E/600 service bend",
+      "scope": "Jointly fit the HCAL Barrel and Endcap to the E/600 F1 service turn and compare two native layouts with #171.",
+      "stage": "B",
+      "milestones": [
+        "M1"
+      ],
+      "workstream": "WS-CALO",
+      "role": "Calorimeter technician",
+      "owner": null,
+      "state": "completed",
+      "dependencies": [
+        "TASK-HCAL-STEP-B"
+      ],
+      "deliverables": [
+        "docs/validation/hcal-interface/README.md",
+        "docs/validation/hcal-interface/layout.png",
+        "docs/validation/hcal-interface/layout.svg",
+        "docs/validation/hcal-interface/paths.png",
+        "docs/validation/hcal-interface/paths.svg",
+        "docs/validation/hcal-interface/reproduce.md",
+        "docs/validation/hcal-interface/results.json",
+        "docs/design/inputs/DES-046-paired-faces.md",
+        "docs/decisions/ADR-013-combined-calorimeter-baseline.md",
+        "detector/config/combined-calorimeter-baseline.json",
+        "docs/layouts/LAYOUT-002-tracker-3t-lar.md"
+      ],
+      "evidence": [
+        "tools/hcal_interface/addresses.py",
+        "tools/hcal_interface/compact.py",
+        "tools/hcal_interface/compare.py",
+        "tools/hcal_interface/faces.py",
+        "tools/hcal_interface/figures.py",
+        "tools/hcal_interface/run.py",
+        "tools/hcal_interface/test_interface.py",
+        "tools/hcal_interface/verify.py",
+        "prototypes/hcal_response/HCAL.cpp",
+        "tools/hcal_response/export.py",
+        "tools/combined_calo/scan.py",
+        "tools/combined_calo/readback.py",
+        "logs/design/SESSION-2026-12-18-hcal-paired-faces.md",
+        "https://github.com/asalzburger/nodd/pull/172",
+        "logs/design/SESSION-2026-12-18-hcal-baseline-172.md"
+      ],
+      "documents": [
+        "DES-032",
+        "DES-033",
+        "DES-038",
+        "DES-039",
+        "DES-046"
+      ],
+      "updated": "2026-12-18",
+      "next_action": "Check the two-plane manifold, support loads and seam navigation. Update layer traversal and run matched showers against #171.",
+      "blocker": null,
+      "disposition": "User-selected combined calorimeter working baseline, 2026-12-18. E/600 F1 with the 20.3 mm central clearance and 340 mm outer opening. Technical sign-off and matched six-collection showers remain open.",
+      "subsystem": "calorimetry and forward interfaces"
+    },
+    {
+      "id": "TASK-HCAL-GRADUAL",
+      "title": "Calorimeter: Select both HCAL Barrel bends and update the full detector R\u2013Z view",
+      "scope": "Select the HCAL Barrel profile following the inner and outer service bends for E/600 F1 and update the full R\u2013Z view.",
+      "stage": "B",
+      "milestones": [
+        "M1"
+      ],
+      "workstream": "WS-CALO",
+      "role": "Calorimeter technician",
+      "owner": null,
+      "state": "completed",
+      "dependencies": [
+        "TASK-HCAL-PAIRED-FACES"
+      ],
+      "deliverables": [
+        "docs/validation/hcal-gradual/README.md",
+        "docs/validation/hcal-gradual/layout.png",
+        "docs/validation/hcal-gradual/layout.svg",
+        "docs/validation/hcal-gradual/paths.png",
+        "docs/validation/hcal-gradual/paths.svg",
+        "docs/validation/hcal-gradual/reproduce.md",
+        "docs/validation/hcal-gradual/results.json",
+        "docs/design/inputs/DES-046-gradual-barrel.md",
+        "docs/decisions/ADR-014-hcal-barrel-bends.md",
+        "detector/config/combined-calorimeter-baseline.json",
+        "docs/layouts/LAYOUT-002-ADR014.json",
+        "docs/layouts/figures/LAYOUT-002-ADR014-rz.png",
+        "docs/layouts/figures/LAYOUT-002-ADR014-rz.svg",
+        "docs/layouts/figures/LAYOUT-002-ADR014-rz.pdf",
+        "docs/signoff/DES-046-signoff.md"
+      ],
+      "evidence": [
+        "tools/hcal_gradual/build.py",
+        "tools/hcal_gradual/check.py",
+        "tools/hcal_gradual/compare.py",
+        "tools/hcal_gradual/figures.py",
+        "tools/hcal_gradual/keys.py",
+        "tools/hcal_gradual/profile_hcal.py",
+        "tools/hcal_gradual/test_gradual.py",
+        "prototypes/hcal_response/HCAL.cpp",
+        "tools/hcal_response/export.py",
+        "tools/combined_calo/scan.py",
+        "tools/combined_calo/readback.py",
+        "logs/design/SESSION-2026-12-18-gradual-hcal.md",
+        "https://github.com/asalzburger/nodd/pull/173",
+        "tools/hcal_gradual/full_rz.py",
+        "logs/design/SESSION-2026-12-18-hcal-bend-selection.md"
+      ],
+      "documents": [
+        "DES-032",
+        "DES-033",
+        "DES-038",
+        "DES-039",
+        "DES-046"
+      ],
+      "updated": "2026-12-18",
+      "next_action": "Obtain human review at the recorded revision. Qualify loading and routing, resolve seam navigation and run matched showers.",
+      "blocker": null,
+      "disposition": "ADR-014 makes the local bend profile the default working prototype. Retain ADR-013 as the parent and the fully gradual profile only as a rejected comparison. Sign-off pending.",
+      "subsystem": "calorimetry and forward interfaces"
     }
   ],
   "documents": [
@@ -7740,11 +7860,11 @@
       "number": 171,
       "title": "Calorimeter: HCAL Barrel with a 20.3 mm central ECAL clearance",
       "url": "https://github.com/asalzburger/nodd/pull/171",
-      "state": "open",
-      "head_revision": "2b5f0b1e5f8247778511924d6ba487d93fd1ae9a",
-      "merge_commit": null,
-      "merged_at": null,
-      "collected_at": "2026-12-18T10:10:26Z",
+      "state": "merged",
+      "head_revision": "fb4ee225f40ecbcfef76b4af2fe5fe1c24d935ee",
+      "merge_commit": "4d294582ab1ce5b2bfa0cbe93523a825a985a2a7",
+      "merged_at": "2026-12-18T10:39:35Z",
+      "collected_at": "2026-12-18T10:49:57Z",
       "task": "TASK-HCAL-STEP-B",
       "documents": [
         "DES-032",
@@ -7755,6 +7875,48 @@
       "category": "project",
       "scope": "Screen the selected HCAL Barrel profile in E/600 F1 and compare local service exits with the CMS inclination.",
       "id": "PR-171"
+    },
+    {
+      "number": 172,
+      "title": "Calorimeter: Optimise both HCAL faces around the E/600 service bend",
+      "url": "https://github.com/asalzburger/nodd/pull/172",
+      "state": "merged",
+      "head_revision": "9c8d3973203a9c4756175ab5c9f39cd7fd1e933e",
+      "merge_commit": "be1176082ea53eeb32df9446379dae0546902f8f",
+      "merged_at": "2026-12-18T10:40:06Z",
+      "collected_at": "2026-12-18T10:49:57Z",
+      "task": "TASK-HCAL-PAIRED-FACES",
+      "documents": [
+        "DES-032",
+        "DES-033",
+        "DES-038",
+        "DES-039",
+        "DES-046"
+      ],
+      "category": "project",
+      "scope": "Jointly fit the HCAL Barrel and Endcap to the E/600 F1 service turn and compare two native layouts with #171.",
+      "id": "PR-172"
+    },
+    {
+      "number": 173,
+      "title": "Calorimeter: Select both HCAL Barrel bends and update the full detector R\u2013Z view",
+      "url": "https://github.com/asalzburger/nodd/pull/173",
+      "state": "open",
+      "head_revision": "80b621dc7e47440a0fa28bfcabd76df250e9d27f",
+      "merge_commit": null,
+      "merged_at": null,
+      "collected_at": "2026-12-18T11:19:03Z",
+      "task": "TASK-HCAL-GRADUAL",
+      "documents": [
+        "DES-032",
+        "DES-033",
+        "DES-038",
+        "DES-039",
+        "DES-046"
+      ],
+      "category": "project",
+      "scope": "Select the HCAL Barrel profile following the inner and outer service bends for E/600 F1 and update the full R\u2013Z view.",
+      "id": "PR-173"
     }
   ]
 }

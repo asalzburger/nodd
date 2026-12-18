@@ -53,16 +53,22 @@ including the HCAL update and permission to use lighter shades for substructure.
 
 [ECAL reviewer overview](docs/layouts/review/ecal-layout-review.md) retains the historical comparison and bounded transition review; current candidate pages carry later tracker and FCAL changes.
 
-The [restored LAr design is the human-selected EM working baseline](docs/design/inputs/ECAL-baseline-selection-2026-11-18.md): 1.8 mm Pb, 1248 inclined barrel periods and 650 mm endcap sampling. Si–W remains a comparison option. The historical DES039 FCAL/collar proposal requires renewed interface validation for the updated endcap/HCAL bounds.
+**[Combined calorimeter working baseline](docs/decisions/ADR-014-hcal-barrel-bends.md)**
+selected on 2026-12-18. LAYOUT-002 combines restored LAr ECAL at a
+400 mm warm gap, the HCAL Barrel following both cable bends, the stepped
+HCAL Endcap and F1 collar and core. The central ECAL–HCAL clearance is
+20.3 mm. The outer HCAL opening is 340 mm. The drawing includes DES043
+tracker bounds and the conditional 3 T solenoid for context.
 
-**[Open the layout main page](docs/layouts/README.md)** for the selected LAr baseline and the Si–W comparison,
-its R–Z view and concise links to component decisions and pull requests.
+[![Detector R–Z with inner and outer bends](docs/layouts/figures/LAYOUT-002-ADR014-rz.png)](docs/layouts/figures/LAYOUT-002-ADR014-rz.svg)
 
-[![Current tracker, conditional solenoid, merged 400 mm-gap LAr ECAL and DES046 deep HCAL prototype](docs/layouts/figures/LAYOUT-002-DES046-gap400-rz.png)](docs/layouts/LAYOUT-002-tracker-3t-lar.md)
+**[Open the layout main page](docs/layouts/README.md)** ·
+[Reproduce the baseline](docs/validation/hcal-gradual/reproduce.md) ·
+[Material and active path comparison](docs/validation/hcal-gradual/paths.svg)
 
-The selected candidate combines the maintained tracker with proposed solenoid
-and ECAL components. Open prototypes and remaining systems are identified on the
-main page; the combined layout has no engineering sign-off.
+The [tracker plus ECAL export](tools/calorimeter_baselines/README.md)
+retains its restored LAr configuration and Si–W comparison. Full-detector
+integration and engineering sign-off remain open.
 
 The [DES043 short-strip working baseline](docs/design/DES-043-short-strip-service-redesign.md)
 extends active endcap coverage through 703 mm (704.9 mm finite corner), narrows the shared service tray and

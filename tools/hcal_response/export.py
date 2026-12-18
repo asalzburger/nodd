@@ -76,10 +76,15 @@ def carrier(root,name,unit,uid=0):
 
 
 def barrel(root,r,unit):
-    c=r['config'];b=c['barrel'];n=c['sectors'];t=math.tan(math.pi/n);depth=r['depth']['total_mm'];a=b['front_apothem_mm'];zmid=a+depth/2
     carrier(root,'BarrelCarrier',r['units']['0'])
     for uid,u in sorted(r['units'].items(),key=lambda kv:int(kv[0])):
         if uid!='0':carrier(root,f'BarrelEdgeU{uid}',u,int(uid))
+    barrel_band(root,r)
+
+
+def barrel_band(root,r):
+    """Build one radial band, referencing previously defined carrier templates."""
+    c=r['config'];b=c['barrel'];n=c['sectors'];t=math.tan(math.pi/n);depth=r['depth']['total_mm'];a=b['front_apothem_mm'];zmid=a+depth/2
     sector=template(root,'BarrelSector');trapezoid(sector,a,b['outer_apothem_mm'],b['half_z_mm'],depth,t,b['sector_half_seam_mm'])
     usable=b['half_z_mm']-b['end_flange_mm'];inset=b['sector_half_seam_mm']+b['edge_rail_mm']
     # Volumes must be defined before their parent to keep native graph construction deterministic.
@@ -107,8 +112,9 @@ def barrel(root,r,unit):
                 section=vertices[i:i+4];vals=[(-float(v.get('x')[:-3]),float(v.get('y')[:-3])) for v in section]
                 for v,(x,y) in zip(section,reversed(vals)):dim(v,x=x,y=y)
         place(sector,name,[0,0,a+sampling/2-zmid])
-    cover=template(root,'BarrelRearCover','Aluminium');trapezoid(cover,back,b['outer_apothem_mm'],usable,c['back_cover_mm'],t,b['sector_half_seam_mm'])
-    place(sector,'BarrelRearCover',[0,0,back+c['back_cover_mm']/2-zmid])
+    if c['back_cover_mm']:
+        cover=template(root,'BarrelRearCover','Aluminium');trapezoid(cover,back,b['outer_apothem_mm'],usable,c['back_cover_mm'],t,b['sector_half_seam_mm'])
+        place(sector,'BarrelRearCover',[0,0,back+c['back_cover_mm']/2-zmid])
     flange=template(root,'BarrelFlange','Aluminium');trapezoid(flange,a,b['outer_apothem_mm'],b['end_flange_mm']/2,depth,t,b['sector_half_seam_mm'])
     for sign in (-1,1):place(sector,'BarrelFlange',[0,sign*(b['half_z_mm']-b['end_flange_mm']/2),0])
     full=template(root,'BarrelRoot');ring(full,a,b['outer_apothem_mm'],2*b['half_z_mm'])
