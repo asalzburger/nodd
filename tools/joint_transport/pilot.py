@@ -79,7 +79,7 @@ def monitor(command, folder, env, reserve):
     return dict(exit_code=child.returncode, seconds=time.monotonic()-start, minimum_free=minimum)
 
 
-def launch(case, label, events, workers, data, reserve):
+def launch(case, label, events, workers, data, reserve, regional=True):
     space(WORK, reserve)
     directory, files, libs = inputs(case)
     verified = WORK/"checks"/case
@@ -95,6 +95,9 @@ def launch(case, label, events, workers, data, reserve):
     if not 1 <= workers <= events <= len(inputs_rows) or not label.isidentifier():
         raise ValueError("Invalid label or counts")
     env = os.environ.copy()
+    env.pop("JOINT_REGION",None)
+    if regional:
+        env["JOINT_REGION"] = "1"
     if data is None:
         rows = subprocess.check_output(["geant4-config","--datasets"],text=True).splitlines()
         data = Path(rows[0].split(maxsplit=2)[2]).parent
@@ -120,7 +123,7 @@ def launch(case, label, events, workers, data, reserve):
            "--part.userParticleHandler", "", "--outputConfig.forceEDM4HEP",
            "--outputFile", str(folder/"events.root")]
     sources = [HERE/n for n in ("pilot.py","steering.py","Audit.cpp","geometry.py","native.py")]
-    record = dict(serial_prefix=prefix, case=case, events=events, workers=workers, seed=SEED, cut_mm=.7,
+    record = dict(carrier_region=regional, serial_prefix=prefix, case=case, events=events, workers=workers, seed=SEED, cut_mm=.7,
                   physics="FTFP_BERT", datasets=datasets, compact=files, reserve=reserve,
                   geant4=subprocess.check_output(["geant4-config","--version"],text=True).strip(),
                   sha256={p.name:sha(p) for p in [*libs,*sources,ddsim,folder/"primaries.json",
@@ -145,7 +148,8 @@ if __name__=="__main__":
     parser.add_argument("--workers",type=int,default=4)
     parser.add_argument("--data",type=Path)
     parser.add_argument("--reserve-gib",type=int,default=20)
+    parser.add_argument("--single-region",action="store_true")
     args = parser.parse_args()
     if args.reserve_gib<1:
         parser.error("Set a positive free space reserve")
-    launch(args.case,args.label,args.events,args.workers,args.data,args.reserve_gib*GIB)
+    launch(args.case,args.label,args.events,args.workers,args.data,args.reserve_gib*GIB,not args.single_region)

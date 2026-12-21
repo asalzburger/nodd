@@ -8,6 +8,9 @@
 #include <DDG4/Geant4RunAction.h>
 #include <DDG4/Geant4SteppingAction.h>
 #include <G4Event.hh>
+#include <G4Region.hh>
+#include <G4ProductionCuts.hh>
+#include <G4VPhysicalVolume.hh>
 #include <G4Field.hh>
 #include <G4FieldManager.hh>
 #include <G4TransportationManager.hh>
@@ -68,8 +71,35 @@ void initializeJointMaps() {
   require(counts.size()==systems.size(), "Unexpected sensitive systems");
   for (const auto& spec : systems)
     require(counts.at(spec.at("id").get<int>())==spec.at("count").get<size_t>(), "Incomplete "+spec.at("name").get<std::string>());
+  // The world has over 100 million physical nodes. Scanning each repeated
+  // carrier subtree once per tracker material dominates production cut setup.
+  // Retain the identical world cut object and all placements, but let Geant4
+  // traverse each carrier template as a separate root in one shared region.
+  size_t roots = 0;
+  if (std::getenv("JOINT_REGION")) {
+    auto* world = mapping.data().world();
+    auto* parent = world->GetLogicalVolume()->GetRegion();
+    require(parent && parent->GetProductionCuts(), "Missing world cuts");
+    auto* group = new G4Region("JointHCALCarriers");
+    group->SetProductionCuts(parent->GetProductionCuts());
+    for (auto* lv : *G4LogicalVolumeStore::GetInstance()) {
+      if (lv->GetName().find("HCAL")!=0) continue;
+      for (size_t j=0; j<lv->GetNoDaughters(); ++j) {
+        auto* child = lv->GetDaughter(j)->GetLogicalVolume();
+        if (child->GetName().find("CompoundTiles")==std::string::npos) continue;
+        require(lv->GetRegion()==parent,"Carrier already in another region");
+        lv->SetRegion(group);
+        group->AddRootLogicalVolume(lv);
+        ++roots;
+        break;
+      }
+    }
+    require(roots>0, "No HCAL carrier templates");
+    group->UsedInMassGeometry();
+    group->SetWorld(world);
+  }
   std::ofstream out(path("maps.json"));
-  out << json{{"placements",placed.size()}, {"counts",counts}} << '\n';
+  out << json{{"carrier_roots",roots}, {"placements",placed.size()}, {"counts",counts}} << '\n';
   out.close();
   require(bool(out), "Failed map audit");
 }
