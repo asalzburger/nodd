@@ -1,9 +1,7 @@
 """Reduce checked EDM4hep events. Raw events and hit streams stay in build/."""
 from collections import Counter
-from pathlib import Path
 import json
 import math
-import sys
 
 from native import WORK, ROOT, inputs, systems, sha
 from pilot import POINTS, SEED, primaries, write
@@ -74,16 +72,23 @@ def main():
     for case in "ABC":
         folder = WORK/"runs/joint"/case
         cases[case], events[case] = summarize(case,folder)
-        if cases[case]["run"]["events"]!=128:
+        if (cases[case]["run"]["events"]!=128 or cases[case]["run"]["workers"]!=4
+                or cases[case]["maps"]["carrier_roots"]!=124):
             raise ValueError("Wrong sample size")
     controls = {}
-    for label,case in (("control","A"),("replay","C")):
+    for label,case in (("control","A"),("replay","C"),("serial","C")):
         c, rows = summarize(case,WORK/"runs"/label/case)
         n = len(rows)
         if n!={"A":128,"C":16}[case]:
             raise ValueError("Wrong control size")
         c["matched_saved_fingerprints"] = sum(x["sha256"]==y["sha256"]
             for x,y in zip(rows,events[case][:n],strict=True))
+        if c["matched_saved_fingerprints"]!=n:
+            raise ValueError(f"Non-reproducible saved hit data in {label}")
+        if c["run"]["workers"] != (4 if case=="A" else 1):
+            raise ValueError("Wrong control worker count")
+        if bool(c["maps"].get("carrier_roots",0)) != (label=="replay"):
+            raise ValueError("Wrong control region assignment")
         controls[label] = c
     write(OUT/"results.json",dict(status="DRAFT / PROTOTYPE", systems=systems("C"), points=POINTS, cases=cases,
                                   controls=controls))

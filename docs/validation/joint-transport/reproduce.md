@@ -67,10 +67,21 @@ run_joint_case() {
   df -h .
 }
 run_joint_case A control --single-region
+run_joint_case C serial --events 16 --workers 1 --single-region
 run_joint_case C replay --events 16 --workers 1
 for case_id in A B C; do run_joint_case "$case_id" joint; done
 python3 -B "$src/results.py"
 ```
+
+The first commissioning C prefix (`serial`) was run before the region
+option at `ff48bc280624eeb73b321cfe605d4e1c98f885a9`. Its receipt predates
+the revision field. The launcher, steering, observer, geometry and native
+script hashes match that commit. The equivalent command above keeps
+the single region using the current launcher. The two A runs and C
+regional prefix used `8362b0a89c08227cc969b585a6837917a8c44217`. The
+production scripts are unchanged between that revision and the main B
+and C samples. The single-region C control has substantially longer
+startup. Both prefixes remain separate from the main statistics.
 
 ## Offline checks and replay
 

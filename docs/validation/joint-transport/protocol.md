@@ -43,7 +43,7 @@ inputs allow replay. Material changes can change subsequent shower histories.
 Match the [previous pilot](../combined-showers/protocol.md) at zero field,
 FTFP_BERT, 0.7 mm range cut and a 5 mm maximum charged step in sensitive
 calorimeter volumes. Preserve native tracker limits. Four workers run each
-main sample. A single worker repeats C's first 16 events. The calorimeter
+main sample. One worker repeats C's first 16 events with and without the extra region. The calorimeter
 control repeats A with one production region. The joint launcher groups
 the repeated HCAL carrier templates into one extra [Geant4 region](https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/Detector/Geometry/geomLogical.html)
 that reuses the world production-cuts object. This reduces repeated traversal
