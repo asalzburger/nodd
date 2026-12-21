@@ -141,7 +141,7 @@ def read(folder):
         if i not in audits or i in rows or header.getRunNumber()!=0:
             raise ValueError("Invalid event identity")
         rows[i], hits = event(frame,refs[i],audits[i]["hits"],mapping,domains)
-        if i in (0,1,2,3,9,11,49,50,57,58,73,75,89,91):
+        if i in (0,1,2,3,8,9,10,11,49,50,57,58,73,75,89,91):
             displays[i] = hits
     if set(rows)!=set(audits):
         raise ValueError("Incomplete EDM4hep event set")

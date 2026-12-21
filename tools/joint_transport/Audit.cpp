@@ -8,6 +8,11 @@
 #include <DDG4/Geant4RunAction.h>
 #include <DDG4/Geant4SteppingAction.h>
 #include <G4Event.hh>
+#include <G4Field.hh>
+#include <G4FieldManager.hh>
+#include <G4TransportationManager.hh>
+#include <G4DynamicParticle.hh>
+#include <cmath>
 #include <G4HCofThisEvent.hh>
 #include <G4LogicalVolumeStore.hh>
 #include <G4ParticleTable.hh>
@@ -43,9 +48,9 @@ void initializeJointMaps() {
   std::ifstream in(path("systems.json"));
   json systems;
   in >> systems;
-  for (const auto& s : systems) {
-    detectors.emplace(s.at("name").get<std::string>(), s.at("id").get<int>());
-    collections.emplace(s.at("readout").get<std::string>(), s.at("id").get<int>());
+  for (const auto& spec : systems) {
+    detectors.emplace(spec.at("name").get<std::string>(), spec.at("id").get<int>());
+    collections.emplace(spec.at("readout").get<std::string>(), spec.at("id").get<int>());
   }
   require(detectors.size()==systems.size() && collections.size()==systems.size(), "Duplicate system");
   const auto& mapping = dd4hep::sim::Geant4Mapping::instance();
@@ -61,8 +66,8 @@ void initializeJointMaps() {
     ++counts[id & 31];
   }
   require(counts.size()==systems.size(), "Unexpected sensitive systems");
-  for (const auto& s : systems)
-    require(counts.at(s.at("id").get<int>())==s.at("count").get<size_t>(), "Incomplete "+s.at("name").get<std::string>());
+  for (const auto& spec : systems)
+    require(counts.at(spec.at("id").get<int>())==spec.at("count").get<size_t>(), "Incomplete "+spec.at("name").get<std::string>());
   std::ofstream out(path("maps.json"));
   out << json{{"placements",placed.size()}, {"counts",counts}} << '\n';
   out.close();
@@ -77,15 +82,32 @@ public:
     static std::mutex lock;
     std::lock_guard<std::mutex> guard(lock);
     std::set<std::string> seen;
+    auto* electron = G4ParticleTable::GetParticleTable()->FindParticle("e-");
+    G4Track test(new G4DynamicParticle(electron,G4ThreeVector(1.,0.,0.),CLHEP::GeV),
+                 0.,G4ThreeVector());
+    std::set<G4FieldManager*> fields;
+    fields.insert(G4TransportationManager::GetTransportationManager()->GetFieldManager());
     for (auto* v : *G4LogicalVolumeStore::GetInstance()) {
+      if (v->GetFieldManager()) fields.insert(v->GetFieldManager());
       auto* sd = v->GetSensitiveDetector();
       if (!sd) continue;
       const std::string name = sd->GetName();
       seen.insert(name);
       require(detectors.count(name), "Unexpected detector "+name);
       // Keep the earlier calorimeter cap. Leave native tracker limits intact.
-      if (detectors.at(name)>=10 && !v->GetUserLimits())
-        v->SetUserLimits(new G4UserLimits(5*CLHEP::mm));
+      if (detectors.at(name)>=10) {
+        if (!v->GetUserLimits()) v->SetUserLimits(new G4UserLimits(5*CLHEP::mm));
+        const auto current = v->GetUserLimits()->GetMaxAllowedStep(test);
+        require(current>0. && current<=5*CLHEP::mm, "Unexpected native step limit");
+      }
+    }
+    for (auto* manager : fields) {
+      if (!manager || !manager->GetDetectorField()) continue;
+      for (double x : {0.,850.,3000.}) for (double z : {-6000.,-3650.,0.,3650.,6000.}) {
+        double pos[4] = {x*CLHEP::mm,0.,z*CLHEP::mm,0.}, field[24] = {};
+        manager->GetDetectorField()->GetFieldValue(pos,field);
+        for (int k=0;k<3;++k) require(field[k]==0., "Unexpected magnetic field");
+      }
     }
     require(seen.size()==detectors.size(), "Missing sensitive detector");
     for (const char* name : {"e-","mu-","pi-"}) {

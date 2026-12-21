@@ -7,8 +7,7 @@ import sys
 from geometry import ROOT, BUILD, CALO, OUTPUT, sha, checked_sources
 
 WORK = BUILD/"joint"
-sys.path.insert(0, str(ROOT/"tools/combined_calo"))
-from overlaps import check
+
 
 CALORIMETERS = {
     10: ("LArBarrel", "LArBarrelHits", 27456),
@@ -57,6 +56,8 @@ def inputs(case):
 
 
 def verify(case):
+    sys.path.insert(0, str(ROOT/"tools/combined_calo"))
+    from overlaps import check
     import ROOT as R
     import dd4hep
     directory, files, libs = inputs(case)

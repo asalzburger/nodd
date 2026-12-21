@@ -125,6 +125,7 @@ def launch(case, label, events, workers, data, reserve):
                   geant4=subprocess.check_output(["geant4-config","--version"],text=True).strip(),
                   sha256={p.name:sha(p) for p in [*libs,*sources,ddsim,folder/"primaries.json",
                                                    folder/"particles.HEPEvt",folder/"systems.json"]})
+    record["revision"] = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     write(folder/"started.json",record)
     record.update(monitor(cmd, folder, env, reserve))
     for p in [folder/"events.root",folder/"maps.json",*folder.glob("events-*.jsonl")]:
