@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "session_id": "SESSION-2026-12-18-joint-prototype-views",
+  "title": "Reconcile tracker and calorimeter tokens and refresh the prototype views",
+  "recorded_at": "2026-12-18T13:08:12Z",
+  "started_at": null,
+  "ended_at": "2026-12-18T13:17:15Z",
+  "status": "closed",
+  "collection": "contemporaneous",
+  "completeness": "partial",
+  "limitations": [
+    "Active coordinator usage excluded until closure. Exact start and execution model unavailable.",
+    "Composite drawings only. Native checks inherited from #178."
+  ],
+  "client": {
+    "name": "Codex",
+    "version": null,
+    "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540"
+  },
+  "git": {
+    "start_commit": "a5244df885ce59811be33c832567c2b0a3d69f49",
+    "branch": "codex/tracker-calo-prototype-views",
+    "initial_changes": [],
+    "result_commits": [
+      "20a4e73fc6ed8e584872e13482f6ed81c126aee0",
+      "77225432446624d3e0a21f21096967dc231f6dc9"
+    ],
+    "changed_files": [
+      "README.md",
+      "docs/README.md",
+      "docs/layouts/LAYOUT-002-prototype.json",
+      "docs/layouts/LAYOUT-002-tracker-3t-lar.md",
+      "docs/layouts/README.md",
+      "docs/layouts/figures/LAYOUT-002-prototype-rz.pdf",
+      "docs/layouts/figures/LAYOUT-002-prototype-rz.png",
+      "docs/layouts/figures/LAYOUT-002-prototype-rz.svg",
+      "docs/layouts/figures/LAYOUT-002-prototype-xy.pdf",
+      "docs/layouts/figures/LAYOUT-002-prototype-xy.png",
+      "docs/layouts/figures/LAYOUT-002-prototype-xy.svg",
+      "docs/software-inventory.md",
+      "docs/validation/compact-hcal/README.md",
+      "docs/validation/hcal-entry/README.md",
+      "docs/validation/tracker-panels/README.md",
+      "interactions/pr-0164.json",
+      "interactions/pr-0164/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a261c2-8cd9-7dd2-a0b0-edb146545914.json",
+      "interactions/pr-0166.json",
+      "interactions/pr-0166/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a283ef-3682-7b52-9d08-7aa5bca8f6bb.json",
+      "interactions/pr-0178.json",
+      "interactions/pr-0178/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a28928-c004-7291-a0b1-2b254128df61.json",
+      "interactions/pr-0179.json",
+      "logs/design/SESSION-2026-12-16-ecal-reduced-gap-plan.json",
+      "logs/design/SESSION-2026-12-16-ecal-reduced-gap-plan.md",
+      "logs/design/SESSION-2026-12-17-connected-service-sector.json",
+      "logs/design/SESSION-2026-12-17-connected-service-sector.md",
+      "logs/design/SESSION-2026-12-18-hcal-entry.json",
+      "logs/design/SESSION-2026-12-18-hcal-entry.md",
+      "logs/design/SESSION-2026-12-18-joint-prototype-views.json",
+      "logs/design/SESSION-2026-12-18-joint-prototype-views.md",
+      "logs/usage/USAGE-2026-12-18-joint-prototype-views.json",
+      "logs/usage/USAGE-2026-12-18-joint-prototype-views.md",
+      "project/tracking.json",
+      "software/inventory.json",
+      "tools/hcal_entry/prototype.py",
+      "tools/hcal_entry/test_prototype.py",
+      "tools/hcal_gradual/full_rz.py",
+      "tools/hcal_response/README.md"
+    ]
+  },
+  "work": {
+    "milestone": "M1",
+    "components": [
+      "tracker",
+      "ECAL",
+      "HCAL",
+      "FCAL",
+      "common services"
+    ],
+    "related_ids": [
+      "TASK-JOINT-PROTOTYPE-VIEWS",
+      "DES-032",
+      "DES-033",
+      "DES-043",
+      "DES-046",
+      "PR179"
+    ]
+  },
+  "narrative": "logs/design/SESSION-2026-12-18-joint-prototype-views.md",
+  "activities": [
+    {
+      "kind": "skill",
+      "name": "nodd-coordinate / nodd-design-evidence / nodd-review-validation / acts-spack / cloud-environment-runtime / pdf",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired journal and public discussion snapshot."
+    },
+    {
+      "kind": "tool",
+      "name": "Git, GitHub, Python, visible turn recovery, Node.js, librsvg and Poppler",
+      "version": null,
+      "calls": null,
+      "failures": null,
+      "duration_seconds": null,
+      "evidence": "Paired journal and public discussion snapshot."
+    }
+  ],
+  "usage": [],
+  "checks": [
+    {
+      "command": "python3 -B tools/hcal_entry/prototype.py --check",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Both SVGs and the drawing manifest matched. Both PDF pages rendered and inspected."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/<suite>",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "135 tests passed across hcal_entry, hcal_gradual, compact_hcal, tracker_panels, session_logging, interactions, software_inventory and token_usage."
+    },
+    {
+      "command": "node tools/token_usage/test_app.js && node tools/token_usage/test_interactions.js",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Dashboard chart and interaction tests passed."
+    },
+    {
+      "command": "python3 -B tools/software_inventory/inventory.py check",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Checked source inventory."
+    },
+    {
+      "command": "python3 -B tools/session_logging/session_log.py import-usage",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Dry run and import of three completed turns. All 61 other records matched."
+    }
+  ]
+}

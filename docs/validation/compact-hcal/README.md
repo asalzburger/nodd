@@ -13,6 +13,9 @@ Use the **staggered steel cuts** for shower comparison. The compact stack
 with the old cuts loses too much steel on repeated joints. Neither option
 changes the [ADR-014 selection](../../decisions/ADR-014-hcal-barrel-bends.md).
 
+This view predates the 3660 mm ECAL bend. See the
+[merged tracker and calorimeter views](../../layouts/LAYOUT-002-tracker-3t-lar.md).
+
 [![Signed detector section and details of the service turn and F1 takeoffs](layout.png)](layout.svg)
 
 [Layout SVG](layout.svg) · [PNG](layout.png)

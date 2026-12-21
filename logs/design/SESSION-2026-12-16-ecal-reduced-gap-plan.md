@@ -250,3 +250,7 @@ narrative. Preserved the failed validation and reran record/interaction checks.
 ## Closed counters for PRs 164–167 · 17 December 2026
 
 The [reconciliation](../usage/USAGE-2026-12-17-pr164-167-completion.json) supersedes earlier missing-counter statements. Verified 5 additional completed turn(s) for this session. The canonical session now contains **11,042,089 tokens**. Cached and reasoning subsets are already included.
+
+## Usage reconciliation on 2026-12-18
+
+The opening question about the 1000 and 400 mm options preceded the plan. Added 327,442 observed tokens once to this journal. See the [prototype audit](../usage/USAGE-2026-12-18-joint-prototype-views.md) for scope and counters.
