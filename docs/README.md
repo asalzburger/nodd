@@ -15,6 +15,7 @@ The documents below establish proposals and recording formats. Their presence do
 
 ## Index
 
+- [Joint 50 GeV shower response at service routes and calorimeter seams](validation/joint-showers/README.md)
 - [Joint material budget, service concentrations and sensitive crossings](validation/joint-material/README.md)
 - [Joint tracker and calorimeter Geant4 pilot, event displays and storage use](validation/joint-transport/README.md)
 - [Tracker and calorimeter prototype, end views and selected control](layouts/LAYOUT-002-tracker-3t-lar.md)

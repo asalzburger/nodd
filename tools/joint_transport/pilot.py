@@ -85,19 +85,20 @@ def check_winding(log):
         raise ValueError("ROOT reported invalid Arb8 winding, inspect transport.log")
 
 
-def launch(case, label, events, workers, data, reserve, regional=True):
+def launch(case, label, events, workers, data, reserve, regional=True, *,
+           sample=None, seed=SEED, steering=HERE/"steering.py", extra_libs=(), extra_sources=()):
     space(WORK, reserve)
     directory, files, libs = inputs(case)
     verified = WORK/"checks"/case
     # A short serial commissioning prefix can run alongside the long overlap
     # scans. Never accept the main sample without a matching native receipt.
-    prefix = workers==1 and events<=16
+    prefix = sample is None and workers==1 and events<=16
     check = None if prefix else json.loads((verified/"verified.json").read_text())
     if not prefix and (check != dict(case=case, compact=files, systems=systems(case),
                       libraries={p.name:sha(p) for p in libs})
             or json.loads((verified/"overlaps.json").read_text())["findings"]):
         raise ValueError("Native validation is stale or failed")
-    inputs_rows = primaries()
+    inputs_rows = primaries() if sample is None else sample
     if not 1 <= workers <= events <= len(inputs_rows) or not label.isidentifier():
         raise ValueError("Invalid label or counts")
     env = os.environ.copy()
@@ -117,19 +118,21 @@ def launch(case, label, events, workers, data, reserve, regional=True):
             values = [r["px"],r["py"],r["pz"],MASS[r["pdg"]]]
             print("1\n1", r["pdg"], "0 0", *(format(x,".17g") for x in values), file=f)
     libs.append(WORK/"plugin"/("libnODDJointAudit"+libs[0].suffix))
+    libs.extend(extra_libs)
     env.update(JOINT_AUDIT=str(folder), JOINT_LIBS=os.pathsep.join(map(str,libs)))
     for key in ("DD4HEP_LIBRARY_PATH","DYLD_LIBRARY_PATH","LD_LIBRARY_PATH"):
         env[key] = os.pathsep.join([*(str(p.parent) for p in libs), env.get(key,"")])
     ddsim = Path(shutil.which("ddsim"))
     cmd = [sys.executable, "-u", str(ddsim), "--compactFile", str(directory/"detector.xml"),
-           "--steeringFile", str(HERE/"steering.py"), "--runType", "batch",
+           "--steeringFile", str(steering), "--runType", "batch",
            "--inputFiles", str(folder/"particles.HEPEvt"), "--numberOfEvents", str(events),
-           "--numberOfThreads", str(workers), "--random.seed", str(SEED), "--random.enableEventSeed",
+           "--numberOfThreads", str(workers), "--random.seed", str(seed), "--random.enableEventSeed",
            "--physics.list", "FTFP_BERT", "--physics.rangecut", "0.7",
            "--part.userParticleHandler", "", "--outputConfig.forceEDM4HEP",
            "--outputFile", str(folder/"events.root")]
     sources = [HERE/n for n in ("pilot.py","steering.py","Audit.cpp","geometry.py","native.py")]
-    record = dict(carrier_region=regional, serial_prefix=prefix, case=case, events=events, workers=workers, seed=SEED, cut_mm=.7,
+    sources.extend(extra_sources)
+    record = dict(carrier_region=regional, serial_prefix=prefix, case=case, events=events, workers=workers, seed=seed, cut_mm=.7,
                   physics="FTFP_BERT", datasets=datasets, compact=files, reserve=reserve,
                   geant4=subprocess.check_output(["geant4-config","--version"],text=True).strip(),
                   sha256={p.name:sha(p) for p in [*libs,*sources,ddsim,folder/"primaries.json",
