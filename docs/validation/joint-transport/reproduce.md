@@ -1,5 +1,9 @@
 # Reproduce the joint tracker and calorimeter pilot
 
+The corrected A samples and C controls used
+`3553d412ba6c3afaa33fc1c2f5aeaca6752ba042`. The B and C main runs
+used `5eb5900f8a1f76ca7be88168138899d3439e9ef2` after the #179 merge. The launcher, detector inputs, binaries and steering
+remain unchanged across the bookkeeping merge.
 Use the nODD checkout with the [#178 build](../hcal-entry/reproduce.md),
 including its upstream calorimeter libraries, F1 cell inventory and the
 [#176 panel fixture](../tracker-panels/reproduce.md). From the repository
@@ -28,6 +32,7 @@ src=tools/joint_transport
 work=build/joint
 envrun=software/env/run.sh
 df -h .
+mkdir -p "$work/winding"
 "$envrun" spack env status
 "$envrun" spack find --format '{name}@{version} /{hash:7}' dd4hep geant4
 "$envrun" geant4-config --check-datasets
@@ -39,10 +44,14 @@ df -h .
   Components_nODDShortStripEndcap Components_nODDLongStrip
 python3 -B tools/tracker_dd4hep/export.py --output "$work/tracker"
 python3 -B "$src/geometry.py"
+"$envrun" cmake -S prototypes/hcal_response -B "$work/hcal" -G Ninja -DCMAKE_BUILD_TYPE=Release
+"$envrun" cmake --build "$work/hcal" --parallel 2
 "$envrun" cmake -S "$src" -B "$work/plugin" -G Ninja -DCMAKE_BUILD_TYPE=Release
 "$envrun" cmake --build "$work/plugin" --parallel 2
 for case_id in A B C; do
-  "$envrun" python3 -u -B "$src/native.py" "$case_id" --force
+  log="$work/winding/native-$case_id.log"
+  "$envrun" python3 -u -B "$src/native.py" "$case_id" --force > "$log" 2>&1
+  if grep -q 'TGeoArb8::ComputeTwist' "$log"; then exit 1; fi
   df -h .
 done
 ```
@@ -73,15 +82,36 @@ for case_id in A B C; do run_joint_case "$case_id" joint; done
 python3 -B "$src/results.py"
 ```
 
-The first commissioning C prefix (`serial`) was run before the region
-option at `ff48bc280624eeb73b321cfe605d4e1c98f885a9`. Its receipt predates
-the revision field. The launcher, steering, observer, geometry and native
-script hashes match that commit. The equivalent command above keeps
-the single region using the current launcher. The two A runs and C
-regional prefix used `8362b0a89c08227cc969b585a6837917a8c44217`. The
-production scripts are unchanged between that revision and the main B
-and C samples. The single-region C control has substantially longer
-startup. Both prefixes remain separate from the main statistics.
+Each case uses the HCAL library built from this checkout in
+`build/joint/hcal`. Earlier builds under `build/e600/hc` may still pass
+the compact hash checks while using the previous vertex order. The
+launcher and reducer now fail if ROOT reports a winding correction.
+
+## Reproduce the comparison with the original pilot
+
+This extra comparison needs both sets of raw events. For a new run,
+first follow the recipe at `241e33b9b9665725f120269b1d50f7a51fd523dd`
+with its original HCAL library. Preserve the original library and move
+the completed `build/joint/checks` and `build/joint/runs` directories to
+`build/joint/winding/before/checks` and `build/joint/winding/before/runs`
+before starting the corrected runs above. The original `serial` control
+predated the extra region option. Recreate it with `--single-region`.
+Do not use a fresh build of the corrected code as the original library.
+
+The two snapshots below load the same A compact in separate processes.
+The first intentionally reproduces the original 153 errors. Supply the
+matching shared library suffix on the host. The comparison checks the
+library and event-file hashes against each run's own records. It
+compares event fingerprints across builds, independent of ROOT file
+metadata and worker scheduling.
+
+```sh
+w="$work/winding"
+old="$PWD/build/e600/hc/libnODDHCALResponsePrototype.dylib"
+"$envrun" python3 -B "$src/winding.py" before --old-library "$old" > "$w/before.log" 2>&1
+"$envrun" python3 -B "$src/winding.py" after > "$w/after.log" 2>&1
+python3 -B "$src/winding.py" compare
+```
 
 ## Offline checks and replay
 
@@ -94,6 +124,9 @@ storage use and thread assignment. Compare the event-level fingerprints
 inside a production, including the matched replay controls.
 
 ```sh
+mkdir -p build
+c++ -std=c++20 -Wall -Wextra -Werror prototypes/hcal_response/test_arb8.cpp -o build/test_arb8
+build/test_arb8
 python3 -B -m unittest discover -s tools/joint_transport
 python3 -B tools/joint_transport/figures.py
 for name in events coverage; do

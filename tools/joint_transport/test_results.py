@@ -57,6 +57,22 @@ class ReportTest(unittest.TestCase):
             self.assertGreater(s["samples"], 1)
             self.assertGreater(s["root_bytes"], 0)
 
+    def test_hcal_winding(self):
+        audit = figures.read(figures.OUT/"winding.json")
+        self.assertEqual(audit["by_system"], {"13":97, "16":56})
+        self.assertEqual(audit["matched_solids"], 153)
+        self.assertEqual(audit["before"]["reorderings"], 153)
+        self.assertEqual(audit["after"]["reorderings"], 0)
+        self.assertEqual(audit["native_diagnostics"], dict.fromkeys("ABC",0))
+        groups = {"joint/"+k:v for k,v in self.data["cases"].items()}
+        groups.update({k+"/"+v["run"]["case"]:v for k,v in self.data["controls"].items()})
+        self.assertEqual(set(audit["runs"]), set(groups))
+        for k,sample in groups.items():
+            self.assertEqual(audit["runs"][k]["matched"], sample["run"]["events"])
+            self.assertEqual(sample["messages"]["TGeoArb8::ComputeTwist"], 0)
+            self.assertEqual(sample["messages"]["reordered_vertices"], 0)
+            self.assertIn(audit["after"]["library_sha256"], sample["run"]["sha256"].values())
+
     def test_displays(self):
         reference = primaries()
         for view, idx in zip(self.panels, VIEWS, strict=True):

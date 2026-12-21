@@ -57,10 +57,9 @@ the service material penalty on this fixed grid.
 - ROOT screened 10,818, 36,331 and 36,332
   distinct mothers for A, B and C respectively. It reported no overlaps
   or extrusions at 0.001 mm. All local transforms passed the rigid-frame checks.
-- Each of the six transport logs contains 153 ROOT `TGeoArb8::ComputeTwist`
-  errors. ROOT automatically reorders the vertices. These also occur in A
-  without a tracker. The underlying winding still needs correction. The
-  logs contain no Geant4 exception or navigator diagnostic.
+- ROOT emitted no `TGeoArb8::ComputeTwist` messages during the three
+  native screens or six corrected transport runs. No Geant4 exception
+  or navigator diagnostic appeared.
 - All six runs passed native and persisted hit checks. The largest absolute
   hit or collection energy difference was 9.34e-08 GeV. All were within
   the [mixed tolerance](protocol.md). The largest difference between positive
@@ -71,18 +70,43 @@ the service material penalty on this fixed grid.
   The fingerprints cover sorted system IDs, cell IDs, energies and positions.
   These 160 control events are excluded from the main sample.
 
+## HCAL Barrel vertex order
+
+The [previous pilot](https://github.com/asalzburger/nodd/blob/241e33b9b9665725f120269b1d50f7a51fd523dd/docs/validation/joint-transport/results.json)
+reported 153 automatic ROOT corrections per load. All came from two
+HCAL Barrel systems. The common trapezoid exporter writes corresponding
+counterclockwise XY loops at the two local z planes. The
+[HCAL adapter](../../../prototypes/hcal_response/Arb8.h) now checks both
+faces and passes corners 0, 3, 2, 1 on each to DD4hep when reversal is
+needed. This preserves the four connecting edges. Clockwise input passes
+unchanged. Opposite winding and non-convex or degenerate faces fail.
+
+| Native templates in the same XML | Compared | Identical |
+| --- | ---: | ---: |
+| HCAL Barrel system 13 | 97 | 97 |
+| HCAL Barrel system 16 | 56 | 56 |
+
+The [before and after check](winding.json) loads each library in a
+separate process. The ordered coordinates of all eight vertices, half-length,
+material name and volume agree exactly with the earlier ROOT-corrected
+solids. The three compact pairs and overlap reports are unchanged.
+All 384 main events and 160 controls have identical saved-hit fingerprints
+across the change. The [launcher](../../../tools/joint_transport/pilot.py)
+and reducer reject future reordering diagnostics even if DDSim exits
+successfully.
+
 ## Wall time on this node
 
 | Case | Approximate seconds to the first event | DDSim wall time (s) |
 | --- | ---: | ---: |
-| A | 69.8 | 89.0 |
-| B | 592.8 | 615.8 |
-| C | 595.6 | 618.1 |
+| A | 69.9 | 88.9 |
+| B | 588.3 | 610.7 |
+| C | 595.2 | 618.2 |
 
 The first-event estimate uses the creation times of the storage log and
 the first worker stream, opened at the beginning of an event. File creation
 times may be unavailable on another filesystem. The wall time includes
-initialization, processing and shutdown. A sample of C during initialization
+initialization, processing and shutdown. A sample during the original C initialization
 showed Geant4 building its production-cut tables before the map hook ran.
 The one-worker region control therefore cannot predict four-worker startup.
 These timings describe this machine and load. Avoid extrapolating total
@@ -90,16 +114,17 @@ wall time per event to a larger campaign.
 
 ## Storage observed on this node
 
-The filesystem started with about 189 GiB free. A separate 30-second
-monitor saw a low of **170.5 GiB** during the campaign. System swap
-grew during the two concurrent native screens. Other processes also
-share this volume. The local campaign directory held **2.41 GiB**
-after readback, including generated geometry, logs, commissioning attempts
-and temporary analysis output. Free space at that point was 179.3 GiB.
+The initial pilot started at about 189 GiB free and reached a sampled
+low of 170.5 GiB during concurrent geometry checks. The corrected
+rerun started at 179.3 GiB, reached **167.5 GiB** on the 30-second monitor
+and finished at 178.1 GiB. The joint directory held **3.17 GiB** after
+readback, including both sets of raw events, generated geometry,
+commissioning files, logs and temporary analysis output. This volume
+also serves other processes and system swap.
 
-The three main ROOT files totalled 499.0 MiB, or 711.1 MiB with
+The corrected main ROOT files totalled 499.0 MiB, or 711.1 MiB with
 the three controls. The launcher sampled free space every five seconds
-during transport, with a minimum of 178.0 GiB across the six runs.
+during transport, with a minimum of 176.4 GiB across the six reruns.
 The 20 GiB stop threshold never triggered. Run B and C sequentially to
 limit memory pressure. The [receipts](results.json) give per-run byte
 counts and minima. Raw events and logs stay local.

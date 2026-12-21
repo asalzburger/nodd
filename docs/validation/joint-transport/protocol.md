@@ -55,6 +55,11 @@ production-cut table before this hook. Geometry and cuts are identical. Check so
 - Check each world's distinct ROOT mothers and rigid transforms at
   0.001 mm overlap tolerance, seed 43. A short commissioning prefix may run
   while screening. Require a matching successful screen for main samples.
+- Require clockwise HCAL Barrel faces at the DD4hep solid constructor.
+  Apply the same corner order to the two planes. Reject a ROOT
+  `TGeoArb8::ComputeTwist` diagnostic, including on a successful exit.
+  Compare the [native templates and saved events](winding.json)
+  with the earlier automatic correction using unchanged XML.
 - Require unique placement addresses, sensitive DD4hep contexts and
   Geant4 map counts by system. The tracker uses five low system bits,
   the calorimeters eight. Test field samples and charged step limiters.
