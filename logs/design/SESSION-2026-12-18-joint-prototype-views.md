@@ -63,4 +63,10 @@ coordinator turn remains active. The repository summary covers 742 turns,
 
 Review the drawings and accounts. Prepare the combined sensitive world,
 readouts and service material treatment before joint Geant4 campaigns.
-Recover this turn after closure.
+
+## Follow-up accounting on 2026-12-21
+
+The [closed coordinator turn](../usage/USAGE-2026-12-21-prototype-closeout.json)
+adds 9,221,702 input and 23,045 output tokens, or 9,244,747 in total.
+The original 64-turn reconciliation remains unchanged. This journal
+owns the additional turn once.

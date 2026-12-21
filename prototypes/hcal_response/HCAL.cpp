@@ -1,4 +1,5 @@
 // DES045 isolated physical HCAL, reused real carriers/layers/sectors.
+#include "Arb8.h"
 #include <DD4hep/DetFactoryHelper.h>
 #include <DD4hep/detail/SegmentationsInterna.h>
 #include <DDSegmentation/Segmentation.h>
@@ -94,7 +95,7 @@ Solid primitive(Handle_t h) {
   if(kind=="arb8") {
     std::vector<double> xy;
     for(xml::Collection_t v(h,"vertex");v;++v){xy.push_back(val(v,"x"));xy.push_back(val(v,"y"));}
-    if(xy.size()!=16)throw std::runtime_error("HCAL arb8 requires eight vertices");
+    nodd::hcal::clockwiseArb8(xy);
     return EightPointSolid(val(h,"half_z"),xy.data());
   }
   if(kind=="xtru") {

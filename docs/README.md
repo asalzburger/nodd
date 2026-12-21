@@ -15,6 +15,7 @@ The documents below establish proposals and recording formats. Their presence do
 
 ## Index
 
+- [Joint tracker and calorimeter Geant4 pilot, event displays and storage use](validation/joint-transport/README.md)
 - [Tracker and calorimeter prototype, end views and selected control](layouts/LAYOUT-002-tracker-3t-lar.md)
 
 - [DES-035: HCAL hadron-collider technology, realism gaps and staged prototype plan](design/DES-035-hcal-realism-and-prototype-plan.md)
