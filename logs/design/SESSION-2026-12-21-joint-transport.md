@@ -90,7 +90,7 @@ contribute 10,599,753 input and 16,654 output tokens. The [recovery
 inventory](../usage/USAGE-2026-12-21-joint-transport.json) includes only
 these 10,616,407 tokens. Used explicit thread IDs, verified the parent
 links, and dry-ran then imported with `session_log.py import-usage`.
-The active implementation turn has no final counter. #179 remains a
+The implementation turn was still active at the first collection. #179 remains a
 separate account. At collection on this branch there were 743 disjoint
 turns, 4,288,817,440 observed tokens and 111 journals without usage.
 
@@ -121,3 +121,11 @@ Use .agents/skills/nodd-coordinate and nodd-review-validation. No nested delegat
   new checks distinguish hit types, preserve repeated tracker cells and
   include the signed F1 seam. These are separate technical contributions,
   with no claim of native profile loading or approval.
+
+## Follow-up accounting on 2026-12-21
+
+The [closed implementation turn](../usage/USAGE-2026-12-21-joint-implementation.json)
+adds 37,952,410 input and 65,814 output tokens. The five completed
+turns now total 48,552,163 input and 82,468 output tokens, or 48,634,631
+combined. The HCAL winding follow-up has a separate journal. None of its
+live counters enter this record.
