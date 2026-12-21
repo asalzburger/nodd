@@ -1,0 +1,631 @@
+{
+  "schema_version": 1,
+  "curated": {
+    "journal_links": [
+      "SESSION-2026-12-21-joint-showers"
+    ],
+    "agents": [
+      {
+        "id": "assigned:SHOWER-PHYS",
+        "name": "/root/shower_phys",
+        "role": "PhysVal",
+        "thread_id": "01a2991a-db53-7c61-8105-4236f929ff8e",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md",
+        "limitation": "Explicit assignment. Native profile loading and execution model unverified."
+      },
+      {
+        "id": "assigned:SHOWER-IF",
+        "name": "/root/shower_if",
+        "role": "SysArch",
+        "thread_id": "01a2991a-e7e2-7bc0-a64a-6faa7b3d10de",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md",
+        "limitation": "Explicit assignment. Native profile loading and execution model unverified."
+      },
+      {
+        "id": "assigned:SHOWER-EXEC",
+        "name": "/root/shower_exec",
+        "role": "SoftEng",
+        "thread_id": "01a2991a-f6b3-7651-bb93-b362f21a1996",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md",
+        "limitation": "Explicit assignment. Native profile loading and execution model unverified."
+      }
+    ],
+    "tools": [],
+    "events": []
+  },
+  "github": {
+    "captured_at": "2026-12-21T15:44:34.967288Z",
+    "pull_request": {
+      "number": 182,
+      "url": "https://github.com/asalzburger/nodd/pull/182",
+      "title": "Global: Measure 50 GeV showers at tracker services and calorimeter seams",
+      "head": "codex/joint-shower-seams",
+      "head_sha": "547f5067d30d64592999a9c1e86a4bfe4e858ed2",
+      "state": "open",
+      "body": "## Joint 50 GeV Geant4 showers\n\n**DRAFT / PROTOTYPE** · TASK-JOINT-SHOWERS · stacked on #181 · related to #174 and the #180 transport controls. Uses DES-032, DES-033, DES-043, DES-045 and DES-046 as modelled. No geometry or approval change.\n\n[Report and figures](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/README.md) · [Protocol](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/protocol.md) · [Reproduction](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/reproduce.md) · [Run receipts](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/results.json)\n\n## What the scan found\n\n- At the F1 split (|η| = 4.0, local φ = 90°), the integrated detector lost **46.51 ± 1.05 GeV** on average in the photon sample as non-neutrino kinetic energy leaving the world. 61/64 events exceeded 25 GeV. The mean was below 0.01 GeV on both flanks. The effect is already present with calorimeters alone.\n- The added tracker signal fixture reduces active LAr deposits more along the bundle than the utility route. The paired difference between routes is **−357.8 ± 53.7 MeV** for electrons and **−260.0 ± 49.8 MeV** for photons.\n- The F1 collar split at |η| = 3.4 transfers substantial deposits into HCAL. At the HCAL Barrel seam, 1/64 negative pions exceeded 25 GeV of world escape in the integrated detector. The sample cannot resolve a rare-loss rate.\n\nErrors are one statistical standard error. Each point combines 32 events per sign. These fixed angles give no angular width, acceptance weighting or calibrated response.\n\n## Checks\n\n- 10,944 production primaries across three worlds, with matched event seeds. All 114 serial controls replayed exactly on the checked observables. No monitored transport errors or step-to-hit flags. 9,405,787 production hits read back.\n- Minimum sampled free space was 173.4 GiB with a 20 GiB reserve. Raw data stay local.\n- 31 offline tests passed across showers, transport and material. Project, software inventory, session, interaction and token checks passed locally.\n\n## Figures\n\n| Comparison | Vector | Raster |\n| --- | --- | --- |\n| F1 escape | [SVG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/forward.svg) | [PNG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/forward.png) |\n| Tracker services | [SVG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/services.svg) | [PNG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/services.png) |\n| F1 collar | [SVG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/collar.svg) | [PNG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/collar.png) |\n| HCAL Barrel | [SVG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/barrel.svg) | [PNG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/barrel.png) |\n\n## Review and accounting\n\nPlease review the proposed finer F1 scan and feasibility of staggering or overlapping the split before changing the geometry.\n\nAn independent PhysVal check reproduced all reported means, errors and counts from the archived aggregates at `5246baf9f3ec5dbec973997cc6bcbffa3239cce3`. It did not repeat transport.\n\n[Session record](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/logs/design/SESSION-2026-12-21-joint-showers.md) · #182 records 8,956,687 tokens across four closed specialist turns (8,947,327 input, 9,360 output). The active coordinator turn is excluded. This also restores 8,280,183 tokens to #181 from its closed resumption. Project total observed is 4,413,721,264 tokens across 757 distinct turns. 111 sessions still lack counters.\n",
+      "actor": "asalzburger",
+      "created_at": "2026-12-21T15:02:27Z"
+    },
+    "comments": [],
+    "issues": []
+  },
+  "derived": {
+    "parties": [
+      {
+        "id": "agent:SESSION-2026-12-21-joint-showers",
+        "name": "Codex",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:SHOWER-EXEC",
+        "name": "/root/shower_exec",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:SHOWER-IF",
+        "name": "/root/shower_if",
+        "kind": "agent"
+      },
+      {
+        "id": "assigned:SHOWER-PHYS",
+        "name": "/root/shower_phys",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "Codex parent thread 01a261c2-8913-7eb2-b327-6a09859b4540",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a2991a-db53-7c61-8105-4236f929ff8e",
+        "name": "Codex thread 01a2991a-db53-7c61-8105-4236f929ff8e",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a2991a-e7e2-7bc0-a64a-6faa7b3d10de",
+        "name": "Codex thread 01a2991a-e7e2-7bc0-a64a-6faa7b3d10de",
+        "kind": "agent"
+      },
+      {
+        "id": "codex-thread:01a2991a-f6b3-7651-bb93-b362f21a1996",
+        "name": "Codex thread 01a2991a-f6b3-7651-bb93-b362f21a1996",
+        "kind": "agent"
+      },
+      {
+        "id": "github:asalzburger",
+        "name": "asalzburger",
+        "kind": "account"
+      },
+      {
+        "id": "unknown:project-user",
+        "name": "Project user (name unrecorded)",
+        "kind": "human"
+      }
+    ],
+    "journals": [
+      {
+        "session_id": "SESSION-2026-12-21-joint-showers",
+        "record": "logs/design/SESSION-2026-12-21-joint-showers.json",
+        "attribution": [
+          "curated_session_link",
+          "recorded_branch",
+          "explicit_PR_reference"
+        ],
+        "snapshot": null,
+        "snapshot_sha256": null,
+        "record_sha256": "f6ced127183431c8d5bb81d65fb1026fbadf5f9716daec5a99466d4aa6c26839",
+        "narrative_sha256": "a345ddb162326326367a93125fa54df953868b16736f322bda9b7e63de01fa35"
+      }
+    ],
+    "token_accounts": [
+      {
+        "id": "SESSION-2026-12-21-joint-showers",
+        "record": "logs/design/SESSION-2026-12-21-joint-showers.json",
+        "scope": "canonical_session; shared PR references are not allocations",
+        "status": "observed",
+        "usage_sha256": "2fdec2f1e236f398575878c1b5b94807dfab1a86ee0da03f8e66e127bb236d65",
+        "turns": [
+          {
+            "client_thread_id": "01a2991a-db53-7c61-8105-4236f929ff8e",
+            "turn_id": "01a2991a-dbb1-7df3-94e4-efb936f7093d",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a2991a-e7e2-7bc0-a64a-6faa7b3d10de",
+            "turn_id": "01a2991a-e839-7ce1-975e-b5308c914de3",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a2991a-f6b3-7651-bb93-b362f21a1996",
+            "turn_id": "01a2991a-f70a-7773-9c64-3524e2a9a212",
+            "model": null
+          },
+          {
+            "client_thread_id": "01a2991a-db53-7c61-8105-4236f929ff8e",
+            "turn_id": "01a29945-4ae3-7982-83a2-5ef0fad18fd1",
+            "model": null
+          }
+        ]
+      }
+    ],
+    "visible_sources": [
+      {
+        "path": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a2991a-dbb1-7df3-94e4-efb936f7093d.json",
+        "sha256": "4c26f6b630d82bdeee821cf80d94ccc7bd8489dbdd8b57155be6c2d343bbde60"
+      },
+      {
+        "path": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a29945-4ae3-7982-83a2-5ef0fad18fd1.json",
+        "sha256": "f93ee551cc5cc69078ca1e6e676335eeeeaad82eeba0531fedb3b7849894abe2"
+      },
+      {
+        "path": "interactions/pr-0182/turns/01a2991a-e7e2-7bc0-a64a-6faa7b3d10de--01a2991a-e839-7ce1-975e-b5308c914de3.json",
+        "sha256": "d3e79269ce8dfa7522e8b2168b2d37c8cded64779fbef40c6dbd14a1f0941f14"
+      },
+      {
+        "path": "interactions/pr-0182/turns/01a2991a-f6b3-7651-bb93-b362f21a1996--01a2991a-f70a-7773-9c64-3524e2a9a212.json",
+        "sha256": "634e8f88e5113a25566f6495821943e6aa340ef355fe410204cc91646ebe9f73"
+      }
+    ],
+    "agents": [
+      {
+        "id": "agent:SESSION-2026-12-21-joint-showers",
+        "name": "Codex",
+        "role": "session_agent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.json",
+        "limitation": "Usage may include children; model/role is not assigned to every response."
+      },
+      {
+        "id": "agent:SESSION-2026-12-21-joint-showers:SysArch:b3aee8b9",
+        "name": "SysArch",
+        "role": "reported_specialist_assignment",
+        "thread_id": null,
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md#specialist-assignments",
+        "limitation": "Role contract is recorded; native profile loading and process identity are not inferred."
+      },
+      {
+        "id": "agent:SESSION-2026-12-21-joint-showers:SoftEng:b3aee8b9",
+        "name": "SoftEng",
+        "role": "reported_specialist_assignment",
+        "thread_id": null,
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md#specialist-assignments",
+        "limitation": "Role contract is recorded; native profile loading and process identity are not inferred."
+      },
+      {
+        "id": "agent:SESSION-2026-12-21-joint-showers:PhysVal:b3aee8b9",
+        "name": "PhysVal",
+        "role": "reported_specialist_assignment",
+        "thread_id": null,
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md#specialist-assignments",
+        "limitation": "Role contract is recorded; native profile loading and process identity are not inferred."
+      },
+      {
+        "id": "assigned:SHOWER-PHYS",
+        "name": "/root/shower_phys",
+        "role": "PhysVal",
+        "thread_id": "01a2991a-db53-7c61-8105-4236f929ff8e",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md",
+        "limitation": "Explicit assignment. Native profile loading and execution model unverified."
+      },
+      {
+        "id": "assigned:SHOWER-IF",
+        "name": "/root/shower_if",
+        "role": "SysArch",
+        "thread_id": "01a2991a-e7e2-7bc0-a64a-6faa7b3d10de",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md",
+        "limitation": "Explicit assignment. Native profile loading and execution model unverified."
+      },
+      {
+        "id": "assigned:SHOWER-EXEC",
+        "name": "/root/shower_exec",
+        "role": "SoftEng",
+        "thread_id": "01a2991a-f6b3-7651-bb93-b362f21a1996",
+        "models": [],
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md",
+        "limitation": "Explicit assignment. Native profile loading and execution model unverified."
+      },
+      {
+        "id": "codex-thread:01a2991a-db53-7c61-8105-4236f929ff8e",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a2991a-db53-7c61-8105-4236f929ff8e",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a2991a-dbb1-7df3-94e4-efb936f7093d.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-child:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "/root",
+        "role": "subagent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a2991a-dbb1-7df3-94e4-efb936f7093d.json",
+        "limitation": "Parent thread 01a2991a-db53-7c61-8105-4236f929ff8e; activity interacted. Agent path is not proof of native role-profile loading."
+      },
+      {
+        "id": "codex-child:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "/root",
+        "role": "subagent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a2991a-dbb1-7df3-94e4-efb936f7093d.json",
+        "limitation": "Parent thread 01a2991a-db53-7c61-8105-4236f929ff8e; activity interacted. Agent path is not proof of native role-profile loading."
+      },
+      {
+        "id": "codex-thread:01a2991a-db53-7c61-8105-4236f929ff8e",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a2991a-db53-7c61-8105-4236f929ff8e",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a29945-4ae3-7982-83a2-5ef0fad18fd1.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-thread:01a2991a-e7e2-7bc0-a64a-6faa7b3d10de",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a2991a-e7e2-7bc0-a64a-6faa7b3d10de",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-e7e2-7bc0-a64a-6faa7b3d10de--01a2991a-e839-7ce1-975e-b5308c914de3.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-child:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "/root",
+        "role": "subagent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-e7e2-7bc0-a64a-6faa7b3d10de--01a2991a-e839-7ce1-975e-b5308c914de3.json",
+        "limitation": "Parent thread 01a2991a-e7e2-7bc0-a64a-6faa7b3d10de; activity interacted. Agent path is not proof of native role-profile loading."
+      },
+      {
+        "id": "codex-child:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "/root",
+        "role": "subagent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-e7e2-7bc0-a64a-6faa7b3d10de--01a2991a-e839-7ce1-975e-b5308c914de3.json",
+        "limitation": "Parent thread 01a2991a-e7e2-7bc0-a64a-6faa7b3d10de; activity interacted. Agent path is not proof of native role-profile loading."
+      },
+      {
+        "id": "codex-thread:01a2991a-f6b3-7651-bb93-b362f21a1996",
+        "name": "Codex",
+        "role": "recorded_thread",
+        "thread_id": "01a2991a-f6b3-7651-bb93-b362f21a1996",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-f6b3-7651-bb93-b362f21a1996--01a2991a-f70a-7773-9c64-3524e2a9a212.json",
+        "limitation": "Execution model is retained only when reported by the canonical account."
+      },
+      {
+        "id": "codex-child:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "/root",
+        "role": "subagent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-f6b3-7651-bb93-b362f21a1996--01a2991a-f70a-7773-9c64-3524e2a9a212.json",
+        "limitation": "Parent thread 01a2991a-f6b3-7651-bb93-b362f21a1996; activity interacted. Agent path is not proof of native role-profile loading."
+      },
+      {
+        "id": "codex-child:01a261c2-8913-7eb2-b327-6a09859b4540",
+        "name": "/root",
+        "role": "subagent",
+        "thread_id": "01a261c2-8913-7eb2-b327-6a09859b4540",
+        "models": [],
+        "source": "interactions/pr-0182/turns/01a2991a-f6b3-7651-bb93-b362f21a1996--01a2991a-f70a-7773-9c64-3524e2a9a212.json",
+        "limitation": "Parent thread 01a2991a-f6b3-7651-bb93-b362f21a1996; activity interacted. Agent path is not proof of native role-profile loading."
+      }
+    ],
+    "tools": {
+      "native_codex": [
+        {
+          "name": "commandExecution",
+          "category": "native_codex",
+          "version": null,
+          "calls": 8,
+          "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a2991a-dbb1-7df3-94e4-efb936f7093d.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-21-joint-showers",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        },
+        {
+          "name": "subAgentActivity",
+          "category": "native_codex",
+          "version": null,
+          "calls": 2,
+          "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a2991a-dbb1-7df3-94e4-efb936f7093d.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-21-joint-showers",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        },
+        {
+          "name": "commandExecution",
+          "category": "native_codex",
+          "version": null,
+          "calls": 6,
+          "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a29945-4ae3-7982-83a2-5ef0fad18fd1.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-21-joint-showers",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        },
+        {
+          "name": "commandExecution",
+          "category": "native_codex",
+          "version": null,
+          "calls": 9,
+          "source": "interactions/pr-0182/turns/01a2991a-e7e2-7bc0-a64a-6faa7b3d10de--01a2991a-e839-7ce1-975e-b5308c914de3.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-21-joint-showers",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        },
+        {
+          "name": "subAgentActivity",
+          "category": "native_codex",
+          "version": null,
+          "calls": 2,
+          "source": "interactions/pr-0182/turns/01a2991a-e7e2-7bc0-a64a-6faa7b3d10de--01a2991a-e839-7ce1-975e-b5308c914de3.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-21-joint-showers",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        },
+        {
+          "name": "commandExecution",
+          "category": "native_codex",
+          "version": null,
+          "calls": 9,
+          "source": "interactions/pr-0182/turns/01a2991a-f6b3-7651-bb93-b362f21a1996--01a2991a-f70a-7773-9c64-3524e2a9a212.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-21-joint-showers",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        },
+        {
+          "name": "subAgentActivity",
+          "category": "native_codex",
+          "version": null,
+          "calls": 2,
+          "source": "interactions/pr-0182/turns/01a2991a-f6b3-7651-bb93-b362f21a1996--01a2991a-f70a-7773-9c64-3524e2a9a212.json",
+          "evidence": "Exposed operation metadata for exact recorded turn; 0 failures reported.",
+          "token_account": "SESSION-2026-12-21-joint-showers",
+          "provenance": "Codex-exposed operation or integration API. Executed software is classified separately."
+        }
+      ],
+      "codex_installed": [],
+      "instructed_software": [],
+      "unresolved": []
+    },
+    "events": [
+      {
+        "id": "github:https://github.com/asalzburger/nodd/pull/182",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "github:asalzburger",
+        "recipients": [],
+        "text": "## Joint 50 GeV Geant4 showers\n\n**DRAFT / PROTOTYPE** · TASK-JOINT-SHOWERS · stacked on #181 · related to #174 and the #180 transport controls. Uses DES-032, DES-033, DES-043, DES-045 and DES-046 as modelled. No geometry or approval change.\n\n[Report and figures](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/README.md) · [Protocol](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/protocol.md) · [Reproduction](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/reproduce.md) · [Run receipts](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/results.json)\n\n## What the scan found\n\n- At the F1 split (|η| = 4.0, local φ = 90°), the integrated detector lost **46.51 ± 1.05 GeV** on average in the photon sample as non-neutrino kinetic energy leaving the world. 61/64 events exceeded 25 GeV. The mean was below 0.01 GeV on both flanks. The effect is already present with calorimeters alone.\n- The added tracker signal fixture reduces active LAr deposits more along the bundle than the utility route. The paired difference between routes is **−357.8 ± 53.7 MeV** for electrons and **−260.0 ± 49.8 MeV** for photons.\n- The F1 collar split at |η| = 3.4 transfers substantial deposits into HCAL. At the HCAL Barrel seam, 1/64 negative pions exceeded 25 GeV of world escape in the integrated detector. The sample cannot resolve a rare-loss rate.\n\nErrors are one statistical standard error. Each point combines 32 events per sign. These fixed angles give no angular width, acceptance weighting or calibrated response.\n\n## Checks\n\n- 10,944 production primaries across three worlds, with matched event seeds. All 114 serial controls replayed exactly on the checked observables. No monitored transport errors or step-to-hit flags. 9,405,787 production hits read back.\n- Minimum sampled free space was 173.4 GiB with a 20 GiB reserve. Raw data stay local.\n- 31 offline tests passed across showers, transport and material. Project, software inventory, session, interaction and token checks passed locally.\n\n## Figures\n\n| Comparison | Vector | Raster |\n| --- | --- | --- |\n| F1 escape | [SVG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/forward.svg) | [PNG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/forward.png) |\n| Tracker services | [SVG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/services.svg) | [PNG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/services.png) |\n| F1 collar | [SVG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/collar.svg) | [PNG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/collar.png) |\n| HCAL Barrel | [SVG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/barrel.svg) | [PNG](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/docs/validation/joint-showers/barrel.png) |\n\n## Review and accounting\n\nPlease review the proposed finer F1 scan and feasibility of staggering or overlapping the split before changing the geometry.\n\nAn independent PhysVal check reproduced all reported means, errors and counts from the archived aggregates at `5246baf9f3ec5dbec973997cc6bcbffa3239cce3`. It did not repeat transport.\n\n[Session record](https://github.com/asalzburger/nodd/blob/codex/joint-shower-seams/logs/design/SESSION-2026-12-21-joint-showers.md) · #182 records 8,956,687 tokens across four closed specialist turns (8,947,327 input, 9,360 output). The active coordinator turn is excluded. This also restores 8,280,183 tokens to #181 from its closed resumption. Project total observed is 4,413,721,264 tokens across 757 distinct turns. 111 sessions still lack counters.\n",
+        "source": "https://github.com/asalzburger/nodd/pull/182",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [],
+        "timestamp": "2026-12-21T15:02:27Z",
+        "remote_input": null
+      },
+      {
+        "id": "journal:SESSION-2026-12-21-joint-showers:78662db13b076fa6",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "unknown:project-user",
+        "recipients": [
+          "agent:SESSION-2026-12-21-joint-showers"
+        ],
+        "text": "Stage B, M1, TASK-JOINT-SHOWERS, [draft PR #182](https://github.com/asalzburger/nodd/pull/182).\nStart at `69b3ef7a316e1329b5a9a4d03f57bbc781dc889c`. The working tree was clean.\nThe assistant proposed matched 50 GeV electron, photon and pion showers\nat the service concentrations and calorimeter seams. The user replied\n“Alright, go on with it.” The study uses π⁻ as in the commissioning pilot.\nThe [protocol](../../docs/validation/joint-showers/protocol.md) defines\nthe 19 directions, both signs, fresh seed and 32 repetitions before\nproduction. This sample supports comparisons of means. Rare pion losses\nand a calibrated resolution measurement require more statistics.",
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md#scope-and-selected-conversation",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "curated_excerpt; retain original qualifiers and speaker labels"
+      },
+      {
+        "id": "journal:SESSION-2026-12-21-joint-showers:2c05e49a7b9e2032",
+        "type": "prompt",
+        "direction": "action",
+        "actor": "agent:SESSION-2026-12-21-joint-showers",
+        "recipients": [],
+        "text": "Explicit read-only assignments at 69b3ef7a316e1329b5a9a4d03f57bbc781dc889c. No owned files. Report citations, checks and limitations to the coordinator, then stop.\n\nThe pinned inputs were docs/validation/joint-material/README.md, docs/validation/joint-material/protocol.md, docs/validation/joint-transport/protocol.md, tools/joint_transport/Audit.cpp, tools/joint_transport/pilot.py, tools/joint_transport/steering.py, tools/joint_material/Scan.cpp\n\n- SHOWER-PHYS (PhysVal) Assess design and statistics for a 50 GeV e-, photon and pi- matched comparison of the utility slot, bundle, HCAL and F1 seams on both ends. Specify defensible energy, leakage and uncertainty measures, minimum controls and limitations.\n- SHOWER-IF (SysArch) Check the proposed material-study seam and panel pointings and role boundaries, including which nearby off-seam rays to use on both ends. Explain risks for attributing changes.\n- SHOWER-EXEC (SoftEng) Review the Geant4 transport options to maximize reliability for a compact shower study with per-event energy accounting. Inspect existing JointAudit geometry mapping, DDG4 action hooks, event seeding, worker cost and spillover pitfalls. No execution.",
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md#specialist-assignments",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [
+          "SysArch",
+          "SoftEng",
+          "PhysVal"
+        ],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "curated_excerpt; retain original qualifiers and speaker labels"
+      },
+      {
+        "id": "journal:SESSION-2026-12-21-joint-showers:outcome",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "agent:SESSION-2026-12-21-joint-showers",
+        "recipients": [],
+        "text": "Measure 50 GeV showers across signal routes and calorimeter seams — see the canonical narrative for outcomes and checks.",
+        "source": "logs/design/SESSION-2026-12-21-joint-showers.md",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "reference_summary"
+      },
+      {
+        "id": "codex-message:msg_0890a79a47257344016b293e2e89c887d28affa1fc4c6a1ca3",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a2991a-db53-7c61-8105-4236f929ff8e",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "I’ll use the nODD review and validation skill to check the matched shower design against the prior material scan and pilot evidence.",
+        "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a2991a-dbb1-7df3-94e4-efb936f7093d.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0890a79a47257344016b293e5de24487d2ab4daa70ecd2c9c9",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a2991a-db53-7c61-8105-4236f929ff8e",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "**SHOWER-PHYS** reviewed `69b3ef7a316e1329b5a9a4d03f57bbc781dc889c`. All seven assigned sources matched their SHA-256 records and working copies. No files changed or native runs launched.\n\n- Match A/B/C by primary and event seed. Compare C−B at each pointing, then subtract the utility effect from the bundle effect. Keep both ends explicit. Use mirrored local φ for claims about F1 end asymmetry.\n- Report raw active deposits by technology, including zeros. Score world-boundary kinetic energy before filtering zero-deposit steps. Record neutrinos separately. Missing visible energy alone cannot establish leakage.\n- Aim for 32 or more independent showers per species, sign, direction and case for exploratory means. Report per-sign standard errors and paired differences, plus zero counts with binomial intervals. Use larger samples for pion tails.\n- Preserve the pilot’s 50 GeV total energy, zero field, FTFP_BERT, 0.7 mm cut and 5 mm sensitive calorimeter step cap. Check native-to-saved closure and investigate any step-to-hit residual above 10⁻⁸ GeV.\n\nThe [earlier shower protocol](https://github.com/asalzburger/nodd/blob/69b3ef7a316e1329b5a9a4d03f57bbc781dc889c/docs/validation/combined-showers/protocol.md#observables) and [material findings](https://github.com/asalzburger/nodd/blob/69b3ef7a316e1329b5a9a4d03f57bbc781dc889c/docs/validation/joint-material/README.md) support this exploratory scope. Calibration and acceptance remain open.",
+        "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a2991a-dbb1-7df3-94e4-efb936f7093d.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0890a79a47257344016b29490c703887d2a91d2b28347df0b1",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a2991a-db53-7c61-8105-4236f929ff8e",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "I’ll use the nODD validation skill to independently recompute the reported shower comparisons from the archived aggregates and check the uncertainty estimates.",
+        "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a29945-4ae3-7982-83a2-5ef0fad18fd1.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0890a79a47257344016b294937d13887d2b035cb33c30325af",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a2991a-db53-7c61-8105-4236f929ff8e",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "**SHOWER-CHECK passed** at `5246baf9f3ec5dbec973997cc6bcbffa3239cce3`. All nine assigned files matched their pinned hashes. No material discrepancies found.\n\n- Independently verified all published table means, errors and counts in `docs/validation/joint-showers/README.md` lines 33–127. All 4,104 paired means and 486 angular contrasts agreed within aggregate rounding. Maximum standard-error discrepancy was 8.8 × 10⁻¹⁰ GeV.\n- The η = 4 photon seam gave 46.51 ± 1.05 GeV escaping, with 31/32 and 30/32 above 25 GeV by end. Both flank means were below 0.000004 GeV.\n- Bundle-minus-utility changes in active LAr were −357.8 ± 53.7 MeV for electrons and −260.0 ± 49.8 MeV for photons. The pion Barrel escape contrast of 0.41 ± 0.46 GeV remains inconclusive.\n\nThe aggregate records support these pointwise findings. Event-level pairing, raw hit closure and transport were not independently rerun. The split width, rare tails and calibrated response remain unmeasured. No files changed or sign-off granted.",
+        "source": "interactions/pr-0182/turns/01a2991a-db53-7c61-8105-4236f929ff8e--01a29945-4ae3-7982-83a2-5ef0fad18fd1.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0890a79a47257344016b293e31bc2087d29182867921521fe4",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a2991a-e7e2-7bc0-a64a-6faa7b3d10de",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "I’ll use the nODD review-validation skill to check the proposed shower directions against the recorded geometry, including both ends and nearby controls.",
+        "source": "interactions/pr-0182/turns/01a2991a-e7e2-7bc0-a64a-6faa7b3d10de--01a2991a-e839-7ce1-975e-b5308c914de3.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0890a79a47257344016b293e66a34887d2b08f04df77fe1362",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a2991a-e7e2-7bc0-a64a-6faa7b3d10de",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "**SHOWER-IF** reviewed `69b3ef7a316e1329b5a9a4d03f57bbc781dc889c` read-only. The proposed rays are suitable with these controls.\n\n- **Tracker services** — At |η| 2.245, use global φ 346.25° and 8.86° on both ends. Compare C−B separately at each pointing. The utility path adds 0.021 X₀ and B already differs between these angles, particularly at −z. Add the panel centre at |η| 2.163683, φ 31.359686°.\n- **HCAL** — At |η| 0.94, compare 11.25° against 11.00° and 11.50°. Geantino depth recovers from 0.00583 to 19.19–19.27 λᵢ. Report systems 13 and 16 together as HCAL Barrel.\n- **F1** — At |η| 3.4, use 90° and 89.70°/90.30° (0.113 versus 28.714 X₀). Retain a bulk control at 10°. The nearest flanks are only 1.4 mm from the seam at the collar and may still share shower losses. Include |η| 4 and 5 for the aligned forward seams. At 5 the primary misses the collar’s sampling matrix but can still encounter passive material.\n- **End comparison** — Rx(π) on the negative F1 assembly reverses local φ. Use 360°−φ on −z for a matched local comparison and retain fixed-global comparisons separately. Decode system 15 bit 10 for core (0) versus collar (1).\n\nChecked pinned source and protocols with `git show` and parsed archived target arrays. Evidence includes [material targets](https://github.com/asalzburger/nodd/blob/69b3ef7a316e1329b5a9a4d03f57bbc781dc889c/docs/validation/joint-material/targets.json), [F1 identifiers and transforms](https://github.com/asalzburger/nodd/blob/69b3ef7a316e1329b5a9a4d03f57bbc781dc889c/docs/validation/combined-calo/forward.md#L9-L25) and [earlier mirrored controls](https://github.com/asalzburger/nodd/blob/69b3ef7a316e1329b5a9a4d03f57bbc781dc889c/docs/validation/combined-showers/README.md#L66-L91). No files changed, transport executed or sign-off granted.",
+        "source": "interactions/pr-0182/turns/01a2991a-e7e2-7bc0-a64a-6faa7b3d10de--01a2991a-e839-7ce1-975e-b5308c914de3.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0890a79a47257344016b293e359ddc87d28786bbeba2772819",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a2991a-f6b3-7651-bb93-b362f21a1996",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "I’ll use the repository’s review and validation skill to check the shower transport, event seeding and energy accounting against the pinned sources.",
+        "source": "interactions/pr-0182/turns/01a2991a-f6b3-7651-bb93-b362f21a1996--01a2991a-f70a-7773-9c64-3524e2a9a212.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      },
+      {
+        "id": "codex-message:msg_0890a79a47257344016b293e6382f087d291e22d0e9754d9c8",
+        "type": "response",
+        "direction": "reaction",
+        "actor": "codex-thread:01a2991a-f6b3-7651-bb93-b362f21a1996",
+        "recipients": [
+          "codex-thread:01a261c2-8913-7eb2-b327-6a09859b4540"
+        ],
+        "text": "SHOWER-EXEC completed read-only at `69b3ef7a316e1329b5a9a4d03f57bbc781dc889c`. I inspected the seven pinned inputs and prior shower controls using `git show`. No files changed or simulations run.\n\n- Use one long, event-seeded run per geometry. Run B and C sequentially. The pilot spent roughly 590 seconds on startup alone in each tracker world.\n- Record all-material deposits and escaping kinetic energy independently of positive sensitive steps. Retain empty events and separate ECAL, HCAL, FCAL core and collar signals. The FCAL component bit is `(cell >> 10) & 1`, with 0 for core and 1 for collar.\n- Verify a serial replay prefix and preserve matched event IDs. The existing pilot reader caps runs at 128 and checks the old primary list, so extended runs need the new manifest.\n- Escaping kinetic energy plus deposited energy cannot establish incident-energy closure for hadronic showers.\n\nKey sources include `tools/joint_transport/Audit.cpp:49–105,154–205`, `tools/joint_transport/readback.py:116–149`, `software/analysis/combined_calo/Audit.cpp:209–249`, `software/analysis/combined_calo/readback.py:18,90`, `tools/combined_calo/forward.py:125`, and `docs/validation/joint-transport/README.md:98–130`.",
+        "source": "interactions/pr-0182/turns/01a2991a-f6b3-7651-bb93-b362f21a1996--01a2991a-f70a-7773-9c64-3524e2a9a212.json",
+        "in_reply_to": null,
+        "model": null,
+        "agent_roles": [],
+        "token_accounts": [
+          "SESSION-2026-12-21-joint-showers"
+        ],
+        "content_kind": "visible_message; conservative redactions recorded in source"
+      }
+    ],
+    "coverage": {
+      "github_captured_at": "2026-12-21T15:44:34.967288Z",
+      "prompts": "Available account-matched user-visible messages, public Codex inputs and curated journal excerpts. Historical full input coverage is unknown.",
+      "recovered_visible_turns": 4,
+      "unrecovered_account_turns": [],
+      "responses": "Public responses and recorded outcomes; no private model state or hidden reasoning.",
+      "token_accounting": "References only. Never sum accounts across PRs or assign a shared turn by text length.",
+      "unknowns": "Unrecorded names, models, tools, subagent identities and response links remain unknown; empty lists are not zero activity.",
+      "remote": "Snapshot, not live synchronization; deleted/edited history and emoji reactions are not recovered.",
+      "branch_only": "Pinned branch journal snapshots are references, not imported counters. Unretained or other-device inputs remain unknown."
+    }
+  }
+}

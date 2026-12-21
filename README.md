@@ -82,6 +82,8 @@ checks tracker and calorimeter hit readback in one DD4hep world. It
 includes event displays, readout coverage and measured storage use.
 The [material campaign](docs/validation/joint-material/README.md) maps the
 added tracker and signal material, calorimeter depth and narrow seams.
+The [50 GeV shower comparison](docs/validation/joint-showers/README.md)
+measures deposits and world escape along those routes and seams.
 
 ## Current pixel baseline
 

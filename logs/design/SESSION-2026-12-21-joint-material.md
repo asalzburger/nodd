@@ -85,3 +85,12 @@ across 752 observed turns. Of 363 sessions, 111 have no recorded counters.
 Review thin seam directions and the modelled panel material in matched
 shower tests. Neither a transport run nor merging the PR constitutes
 design approval.
+
+## Closed resumption turn
+
+The [PR #182 follow-up](https://github.com/asalzburger/nodd/pull/182)
+matched the completed resumption to its exact thread, turn and visible
+messages. After a dry run, the [receipt](../usage/USAGE-2026-12-21-material-resumption.json)
+added 8,265,119 input and 15,064 output tokens to this journal. These
+8,280,183 tokens are separate from the earlier shared parent. No current
+shower production estimate is included.
