@@ -137,3 +137,7 @@ turn until it closes. Execution model and complete client history unknown.
   "completion": "Report exact input revision, actual checks, key numerical conclusions and limitations to coordinator. No design sign-off."
 }
 ```
+
+## Usage reconciliation on 2026-12-18
+
+The implementation turn that was still open at publication has now closed. Added 15,280,529 observed tokens once to this journal. See the [prototype audit](../usage/USAGE-2026-12-18-joint-prototype-views.md) for scope and counters.
