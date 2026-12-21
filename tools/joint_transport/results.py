@@ -23,6 +23,9 @@ def summarize(case, folder):
     maps = load(folder/"maps.json")
     checks = {d["id"]:d["count"] for d in systems(case)}
     if (overlaps["findings"] or verified["compact"]!=compact or run["compact"]!=compact
+            or verified["case"]!=case or verified["systems"]!=systems(case)
+            or any(run["sha256"].get(k)!=v for k,v in verified["libraries"].items())
+            or run["physics"]!="FTFP_BERT" or run["cut_mm"]!=.7
             or run["case"]!=case or run["exit_code"] or run["seed"]!=SEED
             or dict(maps["counts"])!=checks or maps["placements"]!=sum(checks.values())):
         raise ValueError("Inconsistent compact, maps or overlap receipt")
@@ -31,7 +34,7 @@ def summarize(case, folder):
         raise ValueError("Incomplete readback")
     if load(folder/"primaries.json")!=primaries()[:len(rows)]:
         raise ValueError("Unmatched primary list")
-    for name in ("events.root","primaries.json","maps.json","systems.json"):
+    for name in ("events.root","primaries.json","particles.HEPEvt","maps.json","systems.json"):
         if sha(folder/name)!=run["sha256"][name]:
             raise ValueError(name)
     collections = load(folder/"summary.json")
@@ -48,8 +51,19 @@ def summarize(case, folder):
     if min(s["free"] for s in storage)!=run["minimum_free"] or run["minimum_free"]<run["reserve"]:
         raise ValueError("Storage record mismatch")
     log = (folder/"transport.log").read_text(errors="replace")
-    messages = {k:log.count(k) for k in ("FATAL", "ERROR", "G4Exception", "GeomNav", "TGeoArb8::ComputeTwist")}
+    messages = {k:log.count(k) for k in ("FATAL", "ERROR", "Error in <", "G4Exception",
+                                          "GeomNav", "TGeoArb8::ComputeTwist")}
+    messages["reordered_vertices"] = log.count("Vertices must be defined clockwise in XY planes. Re-ordering")
+    # Optional timing diagnostic on filesystems with file creation times.
+    # The observer opens its per-thread stream at the start of the first event.
+    first_event_s = None
+    clock = (folder/"storage.jsonl").stat()
+    if hasattr(clock, "st_birthtime"):
+        elapsed = min(p.stat().st_birthtime for p in folder.glob("events-*.jsonl")) - clock.st_birthtime
+        if 0 <= elapsed <= run["seconds"]:
+            first_event_s = round(elapsed, 1)
     return dict(run=run, maps=maps, overlaps=overlaps, messages=messages,
+                first_event_s=first_event_s,
                 hits=sum(v["hits"] for v in collections.values()), collections=collections,
                 events_with_hits_by_point=coverage, output_bytes=storage[-1]["output_bytes"],
                 root_bytes=(folder/"events.root").stat().st_size, samples=len(storage)), rows

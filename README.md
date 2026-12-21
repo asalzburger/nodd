@@ -74,6 +74,10 @@ The [DES043 short-strip working baseline](docs/design/DES-043-short-strip-servic
 extends active endcap coverage through 703 mm (704.9 mm finite corner), narrows the shared service tray and
 quantifies conditional cable/material savings. The redesigned modules, cooling and shared services are integrated in the maintained DD4hep working prototype, with [full native and ACTS checks](docs/validation/DES-043/integration/README.md). ASIC/cable and thermal/hydraulic qualification remain open.
 
+The [joint Geant4 pilot](docs/validation/joint-transport/README.md)
+checks tracker and calorimeter hit readback in one DD4hep world. It
+includes event displays, readout coverage and measured storage use.
+
 ## Current pixel baseline
 
 The standard combined build uses the expert-selected

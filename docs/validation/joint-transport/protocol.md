@@ -46,9 +46,11 @@ calorimeter volumes. Preserve native tracker limits. Four workers run each
 main sample. One worker repeats C's first 16 events with and without the extra region. The calorimeter
 control repeats A with one production region. The joint launcher groups
 the repeated HCAL carrier templates into one extra [Geant4 region](https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/Detector/Geometry/geomLogical.html)
-that reuses the world production-cuts object. This reduces repeated traversal
-of the carrier contents for unrelated materials. Geometry and cuts are
-identical. Check sorted saved-hit fingerprints across the replay controls.
+that reuses the world production-cuts object. See SRC-GEANT4-DOCS in
+the [source manifest](../../../reference/manifest.yaml). After assignment,
+the region limits repeated traversal of the carrier contents for
+unrelated materials. Four-worker initialization can build the first
+production-cut table before this hook. Geometry and cuts are identical. Check sorted saved-hit fingerprints across the replay controls.
 
 - Check each world's distinct ROOT mothers and rigid transforms at
   0.001 mm overlap tolerance, seed 43. A short commissioning prefix may run

@@ -86,7 +86,10 @@ startup. Both prefixes remain separate from the main statistics.
 ## Offline checks and replay
 
 The reduced figures need only the committed layout inputs and receipts,
-Python and librsvg. A rerun can change elapsed times, file checksums,
+Python and librsvg. The optional `first_event_s` diagnostic uses the file creation times of
+`storage.jsonl` and the earliest observer stream in the original run
+directory. It may be absent on other filesystems or misleading on copies.
+A rerun can change elapsed times, file checksums,
 storage use and thread assignment. Compare the event-level fingerprints
 inside a production, including the matched replay controls.
 

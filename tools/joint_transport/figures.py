@@ -44,7 +44,7 @@ class Figure:
 
 def events(data):
     f = Figure("Through the tracker and calorimeters",
-               "Four 50 GeV primaries from the interaction point   ·   Configuration C   ·   Positive z projection   ·   Zero field",1510)
+               "Four 50 GeV primaries from the interaction point   ·   Configuration C   ·   Positive z projection   ·   Zero field",1540)
     for x,colour,name in zip((62,285,569,854,1088,1320),COLOURS,LABELS,strict=True):
         f.box(x,136,25,17,colour)
         f.text(x+37,152,name,21,700)
@@ -58,7 +58,7 @@ def events(data):
         primary = panel["primary"]
         species = {11:"Electron",13:"Muon",22:"Photon",-211:"Pion  π⁻"}[primary["pdg"]]
         x = 100+870*(j%2)
-        y = 755+625*(j//2)
+        y = 755+655*(j//2)
         scale = .088
         f.text(x,y-555,f'{species}    /    event {primary["event"]}',26,700)
         f.text(x+748,y-555,f'η = {primary["eta"]:.3f}    φ = {primary["phi_deg"]:g}°',21,400,"end",MUTED)
@@ -90,8 +90,8 @@ def events(data):
             f.items.append(f'<circle cx="{x+z*scale:.2f}" cy="{y-r*scale:.2f}" r="{size:.2f}" '
                            f'fill="{COLOURS[GROUP[sid]]}" stroke="{INK}" stroke-width=".65" fill-opacity=".87"/>')
         f.text(x+730,y-494,f'{panel["hits"]:,} saved hits   ·   {panel["outside"]:,} outside view',19,700,"end")
-    f.text(60,1460,"Markers show positive-z hit positions in 10 × 10 mm bins. Size grows logarithmically with deposited energy in each system.",21,700)
-    f.text(60,1491,"Shading shows tracker bounds and calorimeter envelopes. Services and pipe are present in transport. Deposits are uncalibrated.",20,400,"start",MUTED)
+    f.text(60,1490,"Markers show positive-z hit positions in 10 × 10 mm bins. Size grows logarithmically with deposited energy in each system.",21,700)
+    f.text(60,1521,"Shading shows tracker bounds and calorimeter envelopes. Services and pipe are present in transport. Deposits are uncalibrated.",20,400,"start",MUTED)
     return f.save("events")
 
 
@@ -103,7 +103,7 @@ def coverage(data):
     f.text(62,190,"Readout",21,700)
     for j,(name,eta,phi) in enumerate(data["points"]):
         x = 321+89*j
-        f.text(x,160,f"{eta:g}" if eta<2 or eta>2.2 else "2.164",18,700,"middle")
+        f.text(x,160,f"{eta:.3f}".rstrip("0").rstrip("."),18,700,"middle")
         f.text(x,192,f"{phi:.2f}".rstrip("0").rstrip(".")+"°",16,400,"middle",MUTED)
     f.text(253,160,"|η|",19,700,"end")
     f.text(253,192,"φ",19,700,"end")
@@ -116,7 +116,7 @@ def coverage(data):
             x = 321+89*j
             f.box(x-42,y,84,50,"#f2f5f8")
             if n:
-                f.box(x-42,y,84,50,c,n/10)
+                f.box(x-42,y,84,50,c,n/8 if GROUP[sid]==0 else n/10)
             f.text(x,y+33,n,22,700,"middle","white" if GROUP[sid]==0 and n>=6 else INK)
     f.text(62,1024,"B and E indicate Barrel and Endcap. HCAL Barrel systems 13 and 16 use the same technology. The two pixel ends are separate.",21,700)
     f.text(62,1065,"Positive entries may include secondaries. Empty collections are retained. These fixed directions do not measure efficiency.",21,400,"start",MUTED)
