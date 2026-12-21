@@ -79,6 +79,12 @@ def monitor(command, folder, env, reserve):
     return dict(exit_code=child.returncode, seconds=time.monotonic()-start, minimum_free=minimum)
 
 
+def check_winding(log):
+    # ROOT can repair a malformed input yet still return exit code zero.
+    if "TGeoArb8::ComputeTwist" in log or "Vertices must be defined clockwise" in log:
+        raise ValueError("ROOT reported invalid Arb8 winding, inspect transport.log")
+
+
 def launch(case, label, events, workers, data, reserve, regional=True):
     space(WORK, reserve)
     directory, files, libs = inputs(case)
@@ -137,6 +143,7 @@ def launch(case, label, events, workers, data, reserve, regional=True):
     write(folder/"run.json",record)
     if record["exit_code"]:
         raise SystemExit("DDSim failed, inspect "+str(folder/"transport.log"))
+    check_winding((folder/"transport.log").read_text(errors="replace"))
     print(label, case, events, record["seconds"], record["minimum_free"]/GIB, "GiB free minimum")
 
 

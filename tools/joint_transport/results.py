@@ -4,7 +4,7 @@ import json
 import math
 
 from native import WORK, ROOT, inputs, systems, sha
-from pilot import POINTS, SEED, primaries, write
+from pilot import POINTS, SEED, check_winding, primaries, write
 
 OUT = ROOT/"docs/validation/joint-transport"
 VIEWS = (0, 9, 58, 75)
@@ -51,6 +51,7 @@ def summarize(case, folder):
     if min(s["free"] for s in storage)!=run["minimum_free"] or run["minimum_free"]<run["reserve"]:
         raise ValueError("Storage record mismatch")
     log = (folder/"transport.log").read_text(errors="replace")
+    check_winding(log)
     messages = {k:log.count(k) for k in ("FATAL", "ERROR", "Error in <", "G4Exception",
                                           "GeomNav", "TGeoArb8::ComputeTwist")}
     messages["reordered_vertices"] = log.count("Vertices must be defined clockwise in XY planes. Re-ordering")

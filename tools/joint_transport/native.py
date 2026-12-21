@@ -45,7 +45,7 @@ def inputs(case):
         if (manifest["case"]!=case or manifest["sha256"]!=files or manifest["inputs"]!=sources):
             raise ValueError("Stale joint compact")
     names = ["e600/ec/libnODDLArBarrelPrototype", "e600/ec/libnODDLArEndcapPrototype",
-             "e600/hc/libnODDHCALResponsePrototype", "combined/fc/libnODDCombinedForward"]
+             "joint/hcal/libnODDHCALResponsePrototype", "combined/fc/libnODDCombinedForward"]
     if case!="A":
         names.extend("joint/native/detector/libnODD"+n for n in
                      ("PixelBarrel","BeamPipe","ShortStripBarrel","ShortStripEndcap","LongStrip"))

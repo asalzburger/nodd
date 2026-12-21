@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from native import systems
-from pilot import GIB, MASS, monitor, primaries, space
+from pilot import GIB, MASS, check_winding, monitor, primaries, space
 from readback import channel, compare
 
 
@@ -56,6 +56,13 @@ class PilotTest(unittest.TestCase):
         for changed in ([],[(22,1.)],[(123,1.1)],[(123,float("nan"))]):
             with self.assertRaises(ValueError):
                 compare(hits[:1],changed,1)
+
+    def test_root_reordering_fails_even_when_transport_succeeds(self):
+        check_winding("Converted subdetector:HCALBarrel")
+        for diagnostic in ("Error in <TGeoArb8::ComputeTwist>",
+                           "Vertices must be defined clockwise in XY planes. Re-ordering..."):
+            with self.assertRaisesRegex(ValueError, "Arb8 winding"):
+                check_winding(diagnostic)
 
     def test_reserve(self):
         with tempfile.TemporaryDirectory() as name:
