@@ -80,3 +80,16 @@ The separate storage monitor recorded 179.3 GiB at startup, 167.5 GiB
 at its lowest sample and 178.1 GiB after readback. The minimum during
 the six DDSim runs was 176.4 GiB. Raw samples and logs remain local.
 The user subsequently requested the material campaign, tracked separately.
+
+## Accounting after the reboot checkpoint
+
+On resumption the client exposed the completed parent turn through
+12:12 UTC. The [receipt](../usage/USAGE-2026-12-21-winding-material-checkpoint.json)
+covers 274 requests with 40,997,793 input and 85,713 output tokens,
+41,083,506 total. The correction, conflict resolution, earlier accounting
+and [material work through the pause](SESSION-2026-12-21-joint-material.md) shared this
+turn. The winding session is the single owner. Both PR interaction
+records reference it. Its full duration extends beyond the winding
+work itself. Do not sum PR references or add cache and reasoning subsets.
+The separate specialist turns and the active resumption are excluded.
+The import used session_log.py import-usage after an exact-ID dry run.

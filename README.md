@@ -80,6 +80,8 @@ quantifies conditional cable/material savings. The redesigned modules, cooling a
 The [joint Geant4 pilot](docs/validation/joint-transport/README.md)
 checks tracker and calorimeter hit readback in one DD4hep world. It
 includes event displays, readout coverage and measured storage use.
+The [material campaign](docs/validation/joint-material/README.md) maps the
+added tracker and signal material, calorimeter depth and narrow seams.
 
 ## Current pixel baseline
 

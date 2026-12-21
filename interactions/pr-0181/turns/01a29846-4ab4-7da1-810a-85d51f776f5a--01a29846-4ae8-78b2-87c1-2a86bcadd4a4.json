@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "thread_id": "01a29846-4ab4-7da1-810a-85d51f776f5a",
+  "turn_id": "01a29846-4ae8-78b2-87c1-2a86bcadd4a4",
+  "status": "completed",
+  "started_at": 1797851073,
+  "completed_at": 1797851124,
+  "token_accounts": [
+    "SESSION-2026-12-21-joint-material"
+  ],
+  "source": "Codex app read_thread, verified parent assignment and closed turn",
+  "messages": [
+    {
+      "id": "msg_0b3aaf050a524774016b2907c3f0fc87d2aaad8fee7aa1ec8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "text": "I’ll read the PhysVal assignment and review skills, then check the existing evidence without editing files or running a simulation.",
+      "redacted": "no"
+    },
+    {
+      "id": "msg_0b3aaf050a524774016b2907d95e4c87d288c80d3d67f54760",
+      "role": "assistant",
+      "phase": "commentary",
+      "text": "The smoke test records only positive energy deposits, so its hit output can’t measure geantino paths. I’m checking the geometry and service references to define the material sums and comparison checks.",
+      "redacted": "no"
+    },
+    {
+      "id": "msg_0b3aaf050a524774016b2907e6bfc887d2a86a96d202bf6b23",
+      "role": "assistant",
+      "phase": "final_answer",
+      "text": "**MAT-PHYS** reviewed `3553d412ba6c3afaa33fc1c2f5aeaca6752ba042` read-only. All seven assigned `git show REV:path | shasum -a 256` results matched the dispatch. `git status --short`, `git rev-parse HEAD` and scoped `git diff --name-only REV` showed only `docs/validation/joint-transport/protocol.md` dirty among the seven inputs. I excluded that diff. No files changed, no native tests or transport run, no sign-off.\n\n- **Blocker for material measurement.** `tools/joint_transport/Audit.cpp:154–162`, `steering.py:21–28` and `pilot.py:18–42,100–118` implement a positive-deposit smoke test with 128 physical primaries. Use a dedicated neutral geantino source and all-step observer. Verify particle identity, one primary per event from the origin, direction and unchanged straight path, unique event IDs and matching direction hashes across **1,000,000 rays per world**. Require fresh compact/library-matched overlap receipts, clean winding and navigator logs, and serial versus multithreaded replay. The six logs in `docs/validation/joint-transport/README.md:57–71` predate the correction and contain winding errors. `pilot.py:82–99,144–146` supplies guards, not new passing evidence.\n- **Budget and masks.** For each positive path segment use the pre-step material and sum `ds/GetRadlen()` and `ds/GetNuclearInterLength()` separately. Assign exactly one owner from placement ancestry, distinguishing pipe wall and vacuum, tracker sensitive and passive, signal fixture 17, ECAL 10/11, HCAL 13/16 and 14, F1 15, and world. Include internal air, exclude only top-world air from detector totals. Record it separately for full path closure. Check finite positive scales, nonnegative finite lengths, unclassified volume count, repeated zero steps, path to known world exit, and component sums against an independent total. Compare a subset to the existing 12 m TGeo trace with matched cuts and material tables, accounting for native length differences. See `tools/joint_transport/geometry.py:98–122,137–168`, `native.py:12–55,76–88` and `tools/combined_calo/scan.py:27–59,118–145`.\n- **Pre-ECAL.** Freeze both integrals immediately before the first positive-length sensitive **LAr 10/11** step. Include upstream ECAL passive material. Record missing crossings explicitly and classify F1 separately. Check first-entry system, location and crossing mask across worlds. Compute paired differences only on common valid rays, showing masks and mismatches. Detector-only `B−A` should close to pipe plus tracker and `C−B` to fixture 17, including pre-entry portions separately. World-inclusive differences must account for displaced air. See `docs/validation/joint-transport/protocol.md:10–23` and `tools/joint_transport/native.py:12–34`.\n- **Maps and controls.** Freeze signed η range, full periodic global φ, bins, seed and sampling law. Pair ±η at fixed φ and reuse the same directions across A/B/C. Include genuine zeros in unconditional means. Report counts, crossing fractions, paired means with uncertainties, tails and sampled maxima. Keep targeted controls outside population estimators. Probe both ends at `asinh(3650/850), 31.359686°`, `2.245, 346.25°` and `2.245, 8.86°`, plus seams with offsets. The utility slot may still cross the redistribution annulus. Prior fixture-only maxima of 0.738/0.742 X₀ and 0.208/0.209 λᵢ are sampled controls, not acceptance thresholds. See `pilot.py:20–27` and `docs/validation/tracker-panels/README.md:32–59,91–111,129–139`.\n\nThis characterizes geometry only. The effective service model, unassigned jacket mass, unresolved pixel capacities, omitted supports and absent magnet limit interpretation. The issue context was reviewed through pinned `docs/design/inputs/DES-003-layout-174.md:1–18` and `DES-043-signal-panels.md`, with ADR-003/014 and DES-024/032/033/043/046. The campaign’s sampling range, numeric comparison tolerances and post-correction runtime evidence remain to be established.",
+      "redacted": "no"
+    }
+  ],
+  "native_tools": [],
+  "subagents": [],
+  "limitations": [
+    "User-visible role messages only. Assignment summaries are in the journal. No private state or tool output retained. Execution model unverified."
+  ]
+}

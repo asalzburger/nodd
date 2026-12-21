@@ -11,7 +11,9 @@ TEXT="#486078"
 GREEN="#00776e"
 ORANGE="#cc6600"
 BLUE="#0066cc"
-GOLD="#9a8300"
+ECAL="#cccc00"
+FCAL="#99ccff"
+HCAL_TAIL="#e79d54"
 LIGHT="#e0e7ec"
 MISSING="#d5dae1"
 
@@ -73,6 +75,26 @@ def bar(f,x,y,w,limit,power=1):
         f.text(x+w*n/4,y+39,f"{value:.3g}",17,TEXT,"middle")
 
 
+def crossings(data):
+    f=Plot(1135,"Which sensitive volumes do the rays reach?",
+           "Integrated prototype C   ·   Fraction of 100 rays per bin crossing at least one sensitive placement in each subsystem")
+    for i,(key,title) in enumerate([("tracker","Tracker"),("ecal","ECAL"),("hcal","HCAL"),("fcal","FCAL")]):
+        x,y=118+866*(i%2),191+418*(i//2)
+        w,h=732,319
+        f.text(x,y-26,title,25,bold=True)
+        f.text(x-38,y-22,"φ",18,TEXT,"end",True)
+        image(f,x,y,w,h,list(zip(*data["crossings"][key])),100)
+        for a in range(0,361,90):
+            f.text(x-13,y+h-a*h/360+6,str(a)+"°",18,TEXT,"end")
+        for e in range(-5,6):
+            f.text(x+(e+5)*w/10,y+h+24,e,18,TEXT,"middle")
+        f.text(x+w+16,y+h+24,"η",19,INK,"start",True)
+    bar(f,390,986,1020,100)
+    f.text(1440,998,"%",20,TEXT)
+    f.text(58,1085,"A crossing requires positive path length. Multiple layers count once per ray. These fractions describe geometry only.",21,INK,bold=True)
+    return f.end()
+
+
 def atlas(data):
     f=Plot(1190,"Material seen from the interaction point",
            "Integrated prototype C   ·   1,000,000 neutral geantinos   ·   100 directions per bin   ·   Both ends at fixed global φ")
@@ -87,7 +109,7 @@ def atlas(data):
         high=max(max(r) for r in d)
         limit=math.ceil(high*10)/10 if high<10 else math.ceil(high/5)*5
         f.text(x,y-32,title+"    /    "+unit,25,bold=True)
-        f.text(x-13,y-10,"φ",18,TEXT,"end",True)
+        f.text(x-38,y-22,"φ",18,TEXT,"end",True)
         image(f,x,y,w,h,list(zip(*d)),limit,power)
         for a in range(0,361,90):
             f.text(x-13,y+h-a*h/360+6,str(a)+"°",18,TEXT,"end")
@@ -129,7 +151,11 @@ def graph(f,x,y,title,series,xlo,xhi,ticks,label,positive=True):
     f.text(x,y-65,title,25,bold=True)
     dx=x
     for name,c,_ in series:
-        f.rect(dx,y-41,23,5,c)
+        if name in ("HCAL 1st percentile","B tracker"):
+            f.rect(dx,y-41,10,5,c)
+            f.rect(dx+14,y-41,9,5,c)
+        else:
+            f.rect(dx,y-41,23,5,c)
         f.text(dx+31,y-32,name,18,TEXT,bold=True)
         dx+=57+10.8*len(name)
     for j in range(5):
@@ -140,7 +166,7 @@ def graph(f,x,y,title,series,xlo,xhi,ticks,label,positive=True):
         f.rect(u,y,1,h,LIGHT if v!=0 else "#8295a5")
         f.text(u,y+h+26,f"{v:g}",18,TEXT,"middle")
     f.text(x+w,y+h+53,label,18,TEXT,"end",True)
-    for _,c,a in series:
+    for name,c,a in series:
         path=[]
         move=True
         for j,z in enumerate(a):
@@ -150,7 +176,8 @@ def graph(f,x,y,title,series,xlo,xhi,ticks,label,positive=True):
             u=x+w*((j+.5)/len(a) if positive else j/(len(a)-1))
             path.append(f'{"M" if move else "L"}{u:.2f} {y+h-h*z/ymax:.2f}')
             move=False
-        f.s.append(f'<path d="{" ".join(path)}" fill="none" stroke="{c}" stroke-width="3" stroke-linejoin="round"/>')
+        dash=' stroke-dasharray="8 6"' if name in ("HCAL 1st percentile","B tracker") else ""
+        f.s.append(f'<path d="{" ".join(path)}" fill="none" stroke="{c}" stroke-width="3.5" stroke-linejoin="round"{dash}/>')
 
 
 def profiles(data):
@@ -159,15 +186,15 @@ def profiles(data):
     m,u=data["mean"],data["upstream"]
     ticks=range(-5,6)
     series=[
-        ("Upstream additions    /    X₀", [("Pipe + tracker",BLUE,m["tracker"][0]),("Signal fixture",GREEN,m["signals"][0])]),
+        ("Pipe, tracker and signals along the full path    /    X₀", [("Pipe + tracker",BLUE,m["tracker"][0]),("Signal fixture",GREEN,m["signals"][0])]),
         ("Before sensitive LAr    /    X₀",[(name,c,u[k]["mean_X0"]) for k,name,c in
            [("C","C integrated",GREEN),("B","B tracker",BLUE),("A","A calo",ORANGE)]]),
-        ("Electromagnetic and forward depth    /    X₀",[("ECAL",GOLD,m["ecal"][0]),("FCAL",BLUE,m["fcal"][0])]),
+        ("Electromagnetic and forward depth    /    X₀",[("ECAL",ECAL,m["ecal"][0]),("FCAL",FCAL,m["fcal"][0])]),
         ("Nuclear interaction depth    /    λᵢ",[("Detector",INK,m["detector"][1]),("HCAL",ORANGE,m["hcal"][1]),
-                                                  ("HCAL 1st percentile",GREEN,data["hcal_p01_lambda"])])]
+                                                  ("HCAL 1st percentile",HCAL_TAIL,data["hcal_p01_lambda"])])]
     for i,(title,lines) in enumerate(series):
         graph(f,116+862*(i%2),222+479*(i//2),title,lines,-5,5,ticks,"signed η")
-    f.text(58,1125,"The upper right panel includes only rays entering sensitive LAr. Upstream additions at left cover the entire path, even beyond that entrance.",20,INK,bold=True)
+    f.text(58,1125,"The upper right panel includes only rays entering sensitive LAr. The left panel includes all signal material along each ray, even beyond that entrance.",20,INK,bold=True)
     f.text(58,1163,"Lines show arithmetic means unless labelled. The lower tail is taken over directions. A separate fine scan resolves seams narrower than a grid interval.",20,TEXT)
     return f.end()
 
@@ -189,7 +216,7 @@ def seams(targets):
 def render(folder=OUT):
     data=json.loads((folder/"maps.json").read_text())
     target=json.loads((folder/"targets.json").read_text())
-    return dict(atlas=atlas(data),services=service(data),profiles=profiles(data),seams=seams(target))
+    return dict(atlas=atlas(data),crossings=crossings(data),services=service(data),profiles=profiles(data),seams=seams(target))
 
 
 if __name__=="__main__":

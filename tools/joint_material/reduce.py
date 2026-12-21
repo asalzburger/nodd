@@ -113,6 +113,32 @@ def summaries(a):
     return info
 
 
+def coverage(a):
+    # Calorimeter-only quantities stay comparable even where upstream
+    # services hide thin calorimeter directions in the full detector sum.
+    ids=(10,11,13,14,15,16)
+    active=(a[:,37].astype(np.uint32)&sum(1<<i for i in ids))!=0
+    depth=a[:,13:24:2].sum(axis=1)
+    low=depth<1
+    i,j=np.where(low.reshape(N,N))
+    minimum=int(np.argmin(depth))
+    eta=np.abs(np.repeat(ETA,N))
+    bounds=(0,1.25,1.6,2.9,3.25,3.6,4.,5.)
+    bands=[]
+    for lo,hi in zip(bounds,bounds[1:]):
+        m=(eta>=lo)&(eta<hi)
+        lar=m&(a[:,30]>0)
+        bands.append(dict(abs_eta=[lo,hi],n=int(m.sum()),no_sensitive=int((m&~active).sum()),
+                          below_one=int((m&low).sum()),pre_X0=stats(a[lar,26]),
+                          signals_X0=stats(a[m,10]),calo_lambda=stats(depth[m])))
+    return dict(no_sensitive=int((~active).sum()),below_one=int(low.sum()),
+                below_one_missed=int((low&~active).sum()),bands=bands,
+                below_one_phi_deg=np.round(PHI[np.unique(j)],5).tolist(),
+                below_one_abs_eta=([float(abs(ETA[i]).min()),float(abs(ETA[i]).max())] if i.size else []),
+                minimum=dict(eta=float(ETA[minimum//N]),phi_deg=float(PHI[minimum%N]),
+                             calo_lambda=float(depth[minimum])))
+
+
 def binned(x,ybins=100,xbins=100,how="mean",mask=None):
     # Native order is eta then phi. Map rows run from negative to positive eta.
     def blocks(a):
@@ -144,6 +170,14 @@ def maps(cases):
                entries=np.rint(binned(valid)*100).astype(int).tolist(),
                signal_max_X0=array(binned(c[:,10],how="max")))
     mean={key:[array(profile(val[:,0])),array(profile(val[:,1]))] for key,val in data.items()}
+    for i,key in enumerate(ROLES):
+        if key not in mean:
+            mean[key]=[array(profile(c[:,2*i+k])) for k in range(2)]
+    mask=c[:,37].astype(np.uint32)
+    crossings={}
+    for key,ids in dict(tracker=range(1,8),ecal=(10,11),hcal=(13,14,16),fcal=(15,)).items():
+        hit=(mask & sum(1<<i for i in ids))!=0
+        crossings[key]=np.rint(binned(hit)*100).astype(int).tolist()
     upstream={}
     for case,rows in zip("ABC",cases,strict=True):
         ok=rows[:,30]>0
@@ -155,7 +189,7 @@ def maps(cases):
     for side in (-1,1):
         x=c[:,10].reshape(N,N)[(ETA*side>=1.6)&(ETA*side<2.6)][::side]
         detail.append(array(x.reshape(50,2,200,5).max(axis=(1,3))))
-    return dict(atlas=atlas,mean=mean,upstream=upstream,service_max_X0=detail,
+    return dict(atlas=atlas,crossings=crossings,mean=mean,upstream=upstream,service_max_X0=detail,
                 hcal_p01_lambda=array(np.quantile(data["hcal"][:,1].reshape(200,-1),.01,axis=1)))
 
 
@@ -206,6 +240,30 @@ def main():
     a,b,c=full
     report["pairs"]={"B-A":paired(a,b,values(b)["tracker"],b[:,40:42]),
                      "C-B":paired(b,c,c[:,10:12],c[:,28:30])}
+    for key,rows in zip("ABC",full,strict=True):
+        report["cases"][key]["regular"]["coverage"]=coverage(rows)
+        mask=rows[:,37].astype(np.uint32)
+        report["cases"][key]["regular"]["sensitive_directions"]={
+            i:int(((mask & (1<<i))!=0).sum()) for i,_ in report["cases"][key]["scan"]["placements"]}
+    signal=c[:,10]
+    valid=(c[:,30]>0)
+    report["signal_coverage"]=dict(positive=stats(signal[signal>0]),
+        before=stats(c[valid & (c[:,28]>0),28]),no_ecal=int(((signal>0)&~valid).sum()),
+        above_half=int((signal>.5).sum()),after=int((valid&(signal>c[:,28]+1e-9)).sum()))
+    report["navigation_differences"]={}
+    for key,x,y in [("B-A",a,b),("C-B",b,c)]:
+        changed=x[:,37].astype(np.uint32)^y[:,37].astype(np.uint32)
+        report["navigation_differences"][key]=dict(
+            calo_mask=int(((changed & 0xfc00)!=0).sum()),
+            thin_mask=int(((x[:,13:24:2].sum(axis=1)<1)!=(y[:,13:24:2].sum(axis=1)<1)).sum()),
+            tracker_mask=int(((changed & 0xfe)!=0).sum()),
+            max_calo_depth_delta=np.max(np.abs(x[:,13:24:2].sum(axis=1)-y[:,13:24:2].sum(axis=1))).item())
+    for key,rows in zip("ABC",full,strict=True):
+        i=np.flatnonzero(rows[:,36])
+        report["cases"][key]["regular"]["zero_step_events"]=dict(
+            number=len(i),max_per_event=int(rows[:,36].max()),
+            first_20=[dict(event=int(j),eta=round(float(ETA[j//N]),3),
+                           phi_deg=round(float(PHI[j%N]),2),steps=int(rows[j,36])) for j in i[:20]])
     report["signal_peaks"]=[peak(np.where(np.repeat(ETA*side>0,N),c[:,10],-1.)) for side in (-1,1)]
     report["sides"]={s:summaries(x)["material"]["signals"] for s,x in
                      [("negative",c[:M//2]),("positive",c[M//2:])]}
