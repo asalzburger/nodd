@@ -4,8 +4,8 @@
   "title": "Joint DD4hep tracker and calorimeter transport pilot",
   "recorded_at": "2026-12-21T09:25:00Z",
   "started_at": null,
-  "ended_at": null,
-  "status": "open",
+  "ended_at": "2026-12-21T10:35:49Z",
+  "status": "closed",
   "collection": "contemporaneous",
   "completeness": "partial",
   "limitations": [
@@ -25,12 +25,23 @@
       "ff48bc280624eeb73b321cfe605d4e1c98f885a9",
       "f010e819d05713ca757815b1f526a6a00136a76b",
       "8362b0a89c08227cc969b585a6837917a8c44217",
-      "060f309f8b66de50bf50414d44a8595a4eaebeaa"
+      "060f309f8b66de50bf50414d44a8595a4eaebeaa",
+      "64b43d5e0a84730bb4f456ed5d0de6f1df29b51a",
+      "59372589dbe4397c7344a9dd95891dbcc8922f3a"
     ],
     "changed_files": [
+      "README.md",
+      "docs/README.md",
       "docs/software-inventory.md",
+      "docs/validation/joint-transport/README.md",
+      "docs/validation/joint-transport/coverage.png",
+      "docs/validation/joint-transport/coverage.svg",
+      "docs/validation/joint-transport/events.png",
+      "docs/validation/joint-transport/events.svg",
+      "docs/validation/joint-transport/projections.json",
       "docs/validation/joint-transport/protocol.md",
       "docs/validation/joint-transport/reproduce.md",
+      "docs/validation/joint-transport/results.json",
       "interactions/pr-0180.json",
       "interactions/pr-0180/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a297bd-f5a5-78e3-8d9b-3e4c6c7b645d.json",
       "interactions/pr-0180/turns/01a297eb-5984-77d3-8392-74ab3eee8973--01a297eb-59f3-79b3-8534-d2bda82aef60.json",
@@ -40,6 +51,7 @@
       "logs/design/SESSION-2026-12-21-joint-transport.md",
       "logs/usage/USAGE-2026-12-21-joint-transport.json",
       "project/tracking.json",
+      "reference/manifest.yaml",
       "software/inventory.json",
       "tools/joint_transport/Audit.cpp",
       "tools/joint_transport/CMakeLists.txt",
@@ -51,7 +63,8 @@
       "tools/joint_transport/results.py",
       "tools/joint_transport/steering.py",
       "tools/joint_transport/test_geometry.py",
-      "tools/joint_transport/test_pilot.py"
+      "tools/joint_transport/test_pilot.py",
+      "tools/joint_transport/test_results.py"
     ]
   },
   "work": {
@@ -170,6 +183,24 @@
       "status": "PASS",
       "exit_code": 0,
       "result": "Four closed turns recovered and imported once after a dry run."
+    },
+    {
+      "command": "software/env/run.sh python3 -B tools/joint_transport/native.py A/B/C",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Three independent native screens. See the checked results."
+    },
+    {
+      "command": "software/env/run.sh python3 -B tools/joint_transport/pilot.py and readback.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Three main runs and three controls passed readback."
+    },
+    {
+      "command": "python3 -B tools/joint_transport/results.py and figures.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Compared saved hits, checked storage receipts and rendered two SVG and PNG pairs."
     }
   ]
 }

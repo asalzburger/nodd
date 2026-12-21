@@ -45,7 +45,38 @@ The A control passed all 128 events and the two C commissioning prefixes
 matched 16 saved event fingerprints. The first C prefix spent much of
 startup in production-cut table construction. Reusing the world cuts on
 one region of repeated carrier roots preserved the A and C control hits.
-Native scans and full B and C event validation are tracked on this PR.
+The three native screens found no overlaps at 0.001 mm. All 384 main
+events passed readback with 339,895 saved hits in total. A, B and C
+contributed 104,622, 116,683 and 118,590 respectively. All 13 readouts
+were populated in both joint samples. All 160 control fingerprints
+matched the corresponding main events. The initial failed A launch and
+an extra A commissioning run are excluded from the comparison. The
+[report](../../docs/validation/joint-transport/README.md) gives the
+checks and both pairs of SVG and PNG figures.
+
+Every accepted log contains 153 ROOT vertex reordering errors, including
+the A control. No Geant4 navigator diagnostics were observed. The
+one-worker results do not predict four-worker setup. A sample of the
+four-worker C run showed production-cut table setup before the map hook.
+The first C observer stream opened after about 596 s of 618 s total.
+
+The separate monitor recorded free space and campaign size approximately
+every 30 s, including the concurrent native screens. Free space reached
+a low of 170.5 GiB as system swap grew. The lowest five-second DDSim
+reading in the six retained samples was 178.0 GiB. The joint directory
+contained 2.41 GiB after readback and the filesystem had 179.3 GiB free.
+The campaign monitor stopped after readback. The next stage needs a
+separate physics study with adequate statistics.
+
+The joint suite includes 13 offline tests, including replay of both
+figures. The related calorimeter, tracker, logging, inventory and usage
+suites passed, totalling 158 Python tests plus two dashboard checks.
+The token site rejected reuse of a stale output and a destination outside
+the site tree. A fresh build under `_site/token-site-pr180-final` passed.
+The session, project, inventory, interaction and usage validators passed.
+Initial CI required the
+PR tracking records. The updated draft passed those checks before the
+results were published.
 
 ## Changes and revision links
 
