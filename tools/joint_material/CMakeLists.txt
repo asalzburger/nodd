@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(nODDMaterialBudget LANGUAGES CXX)
+find_package(DD4hep 1.38 REQUIRED CONFIG COMPONENTS DDG4)
+find_package(Geant4 REQUIRED)
+add_executable(nodd-material Scan.cpp)
+target_compile_features(nodd-material PRIVATE cxx_std_20)
+target_include_directories(nodd-material PRIVATE ${Geant4_INCLUDE_DIRS})
+target_link_libraries(nodd-material PRIVATE DD4hep::DDG4 ${Geant4_LIBRARIES})
