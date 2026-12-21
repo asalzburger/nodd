@@ -1,4 +1,5 @@
 """Check the published pilot and replay both figures without the native stack."""
+import math
 import unittest
 from xml.etree import ElementTree
 
@@ -16,7 +17,11 @@ class ReportTest(unittest.TestCase):
 
     def test_main_samples(self):
         self.assertEqual(self.data["systems"], systems("C"))
-        self.assertEqual(self.data["points"], [list(p) for p in POINTS])
+        # macOS and Linux libm can differ by a few last bits in asinh,
+        # cosh and trigonometric projections. The discrete grid is exact.
+        for row, (name, eta, phi) in zip(self.data["points"], POINTS, strict=True):
+            self.assertEqual([row[0],row[2]], [name,phi])
+            self.assertAlmostEqual(row[1], eta, delta=4*math.ulp(eta))
         self.assertEqual(set(self.data["cases"]), set("ABC"))
         for case, sample in self.data["cases"].items():
             run = sample["run"]
@@ -53,7 +58,15 @@ class ReportTest(unittest.TestCase):
             self.assertGreater(s["root_bytes"], 0)
 
     def test_displays(self):
-        self.assertEqual([p["primary"] for p in self.panels], [primaries()[i] for i in VIEWS])
+        reference = primaries()
+        for view, idx in zip(self.panels, VIEWS, strict=True):
+            actual, expected = view["primary"], reference[idx]
+            self.assertEqual(actual.keys(), expected.keys())
+            for key, value in expected.items():
+                if key in {"eta","px","py","pz","momentum_GeV"}:
+                    self.assertAlmostEqual(actual[key], value, delta=8*math.ulp(value))
+                else:
+                    self.assertEqual(actual[key], value)
         for panel in self.panels:
             self.assertTrue(0 < len(panel["bins"]) <= panel["hits"]-panel["outside"])
             for sid,z,r,energy in panel["bins"]:
