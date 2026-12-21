@@ -4,8 +4,8 @@
   "title": "Correct HCAL Barrel face winding before joint transport",
   "recorded_at": "2026-12-21T10:56:34Z",
   "started_at": null,
-  "ended_at": null,
-  "status": "open",
+  "ended_at": "2026-12-21T12:00:06Z",
+  "status": "closed",
   "collection": "contemporaneous",
   "completeness": "partial",
   "limitations": [
@@ -23,11 +23,20 @@
     "initial_changes": [],
     "result_commits": [
       "3553d412ba6c3afaa33fc1c2f5aeaca6752ba042",
-      "07ac2bf7516c1d7114578464803f63828dff5513"
+      "07ac2bf7516c1d7114578464803f63828dff5513",
+      "2f762dc305db0282cd0edc61ba7d2de014161e4d",
+      "5eb5900f8a1f76ca7be88168138899d3439e9ef2",
+      "0706eb1ca280ff1f2a16d9f54bfb60cf0382f292"
     ],
     "changed_files": [
       ".github/workflows/validation.yml",
       "docs/README.md",
+      "docs/software-inventory.md",
+      "docs/validation/joint-transport/README.md",
+      "docs/validation/joint-transport/protocol.md",
+      "docs/validation/joint-transport/reproduce.md",
+      "docs/validation/joint-transport/results.json",
+      "docs/validation/joint-transport/winding.json",
       "interactions/pr-0179.json",
       "interactions/pr-0179/turns/01a261c2-8913-7eb2-b327-6a09859b4540--01a28944-07dc-7070-b2c1-96c3e43b4f20.json",
       "interactions/pr-0180.json",
@@ -48,7 +57,9 @@
       "tools/joint_transport/native.py",
       "tools/joint_transport/pilot.py",
       "tools/joint_transport/results.py",
-      "tools/joint_transport/test_pilot.py"
+      "tools/joint_transport/test_pilot.py",
+      "tools/joint_transport/test_results.py",
+      "tools/joint_transport/winding.py"
     ]
   },
   "work": {
@@ -79,5 +90,42 @@
     }
   ],
   "usage": [],
-  "checks": []
+  "checks": [
+    {
+      "command": "c++ -std=c++20 -Wall -Wextra -Werror prototypes/hcal_response/test_arb8.cpp",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Clockwise, counterclockwise, mirrored and malformed inputs checked."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/joint_transport",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "15 joint tests passed including the winding receipt and SVG replay."
+    },
+    {
+      "command": "software/env/run.sh python3 -B tools/joint_transport/winding.py before and after",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "All 153 native HCAL solids matched exactly. Zero corrected winding diagnostics."
+    },
+    {
+      "command": "software/env/run.sh python3 -B tools/joint_transport/native.py A, B and C --force",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "All three fresh overlap reports matched the originals."
+    },
+    {
+      "command": "python3 -B tools/joint_transport/winding.py compare",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "All 544 saved-hit fingerprints matched across revisions."
+    },
+    {
+      "command": "python3 -B tools/session_logging/session_log.py validate",
+      "status": "PASS",
+      "exit_code": 0,
+      "result": "Closed turns accounted for under their original session owners."
+    }
+  ]
 }

@@ -59,3 +59,24 @@ into their own journals after dry runs and synchronized with their PRs.
 Including the four previously recorded pilot turns gives 398,542,405
 tokens across 70 distinct completed turns. The active follow-up and the
 separate material study are outside that total.
+
+## Final winding results
+
+At 3553d412 the A control, A main and the two single-worker C runs
+completed successfully. The B and C main samples ran at 5eb5900f
+with identical binary and input hashes for the corresponding systems.
+The [comparison](../../docs/validation/joint-transport/winding.json)
+records six identical before/after populations, 544 matched fingerprints
+and zero reordering diagnostics across all corrected runs. The three
+overlap reports are byte-identical. Both SVGs regenerated unchanged.
+
+The HCAL, stepped Barrel and service-entry suites passed 50 tests, plus
+15 joint tests and the standalone C++ winding test. The added Linux CI
+job initially caught last-bit differences in the analytical direction
+and momentum calculations. A small floating-point allowance for those
+derived quantities fixed portability. Saved-hit comparisons remain exact.
+
+The separate storage monitor recorded 179.3 GiB at startup, 167.5 GiB
+at its lowest sample and 178.1 GiB after readback. The minimum during
+the six DDSim runs was 176.4 GiB. Raw samples and logs remain local.
+The user subsequently requested the material campaign, tracked separately.
